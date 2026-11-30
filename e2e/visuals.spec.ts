@@ -81,11 +81,6 @@ for (const tema of [
   'moonlit',
   'ledger',
   'manga',
-  'sakura',
-  'loto',
-  'ukiyo',
-  'vinilo',
-  'karesansui',
 ]) {
   test(`${tema}: home y biblioteca`, async ({ page }) => {
     await page.addInitScript((t) => localStorage.setItem('sakura_theme', t), tema);
@@ -103,5 +98,37 @@ for (const tema of [
     await page.mouse.move(0, 0);
     await page.waitForTimeout(250);
     await expect(page).toHaveScreenshot(`${tema}-library.png`, opciones);
+  });
+}
+
+// Los cinco temas nuevos se comprueban por estructura, no por píxel: sus
+// referencias se generaron en una máquina local y el rasterizado de fuentes
+// cambia entre runners de Windows. La captura se toma igual para revisión
+// manual, pero la aserción es del DOM, que es estable en cualquier entorno.
+const temasNuevos = [
+  { id: 'sakura', home: '.sakura-home-arbol svg', lib: '.sakura-mock-panel' },
+  { id: 'loto', home: '.loto-triptico-home', lib: '.loto-library' },
+  { id: 'ukiyo', home: '.ukiyo-ola-home', lib: '.ukiyo-library' },
+  { id: 'vinilo', home: '.vinilo-3d-home', lib: '.vinilo-library' },
+  { id: 'karesansui', home: '.karesansui-home', lib: '.karesansui-library' },
+];
+
+for (const tema of temasNuevos) {
+  test(`${tema.id}: home y biblioteca propias`, async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem('sakura_theme', t), tema.id);
+    await page.goto('/');
+    await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+    await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', tema.id);
+
+    await page.getByRole('tab', { name: /Inicio/ }).click();
+    await expect(page.locator(tema.home)).toBeVisible();
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: `test-results/referencia-${tema.id}-home.png` });
+
+    await page.getByRole('tab', { name: /Biblioteca/ }).click();
+    await expect(page.locator(tema.lib)).toBeVisible();
+    await expect(page.locator('[data-track-id]')).toHaveCount(6);
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: `test-results/referencia-${tema.id}-library.png` });
   });
 }

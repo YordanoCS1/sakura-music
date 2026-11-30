@@ -4,6 +4,9 @@ Todos los cambios destacables de este proyecto se registran aquí. El formato si
 
 ## [2.0.0] - 2026-11-25
 
+### Corregido
+- **E2E estable en CI**: los cinco temas nuevos se comprueban por estructura (selectores de Home/biblioteca y número de pistas) y siguen generando capturas de referencia para revisión manual, pero ya no comparan píxeles: las bases se generaron en una máquina y el rasterizado de fuentes varía entre runners de Windows (CI #83 falló sólo en `windows-latest`). Los ocho temas históricos conservan sus snapshots de píxel.
+
 ### Cambiado
 - **Hardening de Rust**: se eliminaron los cinco `unwrap()` de producción (cuatro en `scanner.rs` y uno en `lib.rs`) usando `ok_or_else` y `unwrap_or_else`, para que los archivos sin tags o las rutas sin padre devuelvan error en vez de abortar. Se agregaron dos tests con un MP3 sin etiquetas y un archivo corrupto: 57 tests Rust en `sakura_desktop_lib` (antes 55).
 - **Snapshots de los cinco temas nuevos**: `visuals.spec.ts` pasa de 8 a 13 temas, con `*-home-win32.png` y `*-library-win32.png` para Sakura, Loto, Ukiyo, Vinilo y Karesansui. Los 13 snapshots pasan sin diferencias.
