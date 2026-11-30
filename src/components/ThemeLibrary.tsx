@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { CSSProperties, MouseEvent } from 'react';
 import { ChevronLeft, Folder, FolderOpen, Layers, Pencil, Trash2 } from 'lucide-react';
 import type { FolderExplorerData, ScannedTrack, ThemeMode } from '../types';
@@ -62,6 +63,9 @@ export default function ThemeLibrary({
   onPrevious,
   onStop,
 }: ThemeLibraryProps) {
+  const [tamaSeleccionada, setTamaSeleccionada] = useState<ScannedTrack | null>(null);
+  const [filtroArcade, setFiltroArcade] = useState('todas');
+  const [filtroZine, setFiltroZine] = useState('todo');
   const props: ThemeLibraryProps = {
     theme,
     tracks,
@@ -106,7 +110,9 @@ export default function ThemeLibrary({
     theme !== 'loto' &&
     theme !== 'ukiyo' &&
     theme !== 'vinilo' &&
-    theme !== 'karesansui'
+    theme !== 'karesansui' &&
+    theme !== 'arcade' &&
+    theme !== 'zine'
   ) {
     return null;
   }
@@ -1040,50 +1046,6 @@ export default function ThemeLibrary({
     );
   }
 
-  if (theme === 'kawaii') {
-    return (
-      <div className="kawaii-library">
-        {encabezado}
-        {selectorCarpetas}
-        {vistaTracks.length === 0 ? (
-          vacio
-        ) : (
-          <div className="kawaii-jardin">
-            <span className="kawaii-arco-arriba" aria-hidden="true" />
-            {vistaTracks.map((track, i) => (
-              <article
-                key={track.id}
-                data-track-id={track.id}
-                className={`kawaii-nube-amiga ${activeTrack?.id === track.id ? 'is-active' : ''}`}
-                style={
-                  {
-                    '--c': ['#ff2e88', '#8b5cf6', '#22d3ee', '#ff6ec7'][i % 4],
-                  } as React.CSSProperties
-                }
-              >
-                <button
-                  type="button"
-                  onClick={() => onPlayTrack(track)}
-                  onDoubleClick={() => onPresentTrack?.(track)}
-                >
-                  <span className="kawaii-foto">
-                    {portadaDe(track)}
-                    <span className="kawaii-ojitos">✦ ✧ ✦</span>
-                  </span>
-                  <strong>{track.title}</strong>
-                  <small>
-                    {track.artist} · {track.album}
-                  </small>
-                </button>
-                <div className="kawaii-acc">{acciones(track)}</div>
-              </article>
-            ))}
-          </div>
-        )}
-      </div>
-    );
-  }
-
   if (theme === 'sakura') {
     return (
       <SakuraLibrary
@@ -1151,6 +1113,188 @@ export default function ThemeLibrary({
         vacio={vacio}
         acciones={acciones}
       />
+    );
+  }
+
+  if (theme === 'kawaii') {
+    const enPantalla = tamaSeleccionada ?? vistaTracks[0];
+    return (
+      <div className="sakura-library">
+        <header className="sakura-lib-cabecera">
+          <div>
+            <small>◕ · BIBLIOTECA VIVA</small>
+            <h1>Tus criaturas musicales</h1>
+          </div>
+          {navCarpetas}
+          <span className="sakura-lib-count">{total} criaturas</span>
+        </header>
+        {selectorCarpetas}
+        {vistaTracks.length === 0 ? (
+          vacio
+        ) : (
+          <div className="tama-biblioteca">
+            <aside className="tama-pantalla">
+              <span className="tama-pantalla-label">PANTALLA PRINCIPAL</span>
+              <div className="tama-lcd">
+                <span className="tama-cara">{activeTrack ? '(◕‿◕)' : '(‑‿‑ )'}</span>
+                <small>{enPantalla ? `SONANDO · ${enPantalla.title}` : 'ESPERANDO CRIATURA'}</small>
+              </div>
+              <div className="tama-pantalla-acciones">{acciones(enPantalla)}</div>
+            </aside>
+            <ol className="tama-lista">
+              {vistaTracks.map((track, i) => (
+                <li
+                  key={track.id}
+                  data-track-id={track.id}
+                  className={`tama-fila ${tamaSeleccionada?.id === track.id ? 'is-activa' : ''}`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTamaSeleccionada(track);
+                      onPlayTrack(track);
+                    }}
+                    onDoubleClick={() => onPresentTrack?.(track)}
+                  >
+                    <span className="tama-avatar" aria-hidden="true">
+                      {['♪', '✿', '☁', '✦', '★', '♡'][i % 6]}
+                    </span>
+                    <span className="tama-datos">
+                      <strong>{track.title}</strong>
+                      <small>
+                        {track.artist} · {track.album}
+                      </small>
+                    </span>
+                    <span className="tama-dur">{track.duration_str}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (theme === 'arcade') {
+    const filtradas = vistaTracks.filter(
+      (t) =>
+        filtroArcade === 'todas' || ` ${t.genre} ${t.album} `.toLowerCase().includes(filtroArcade),
+    );
+    return (
+      <div className="sakura-library">
+        <header className="sakura-lib-cabecera">
+          <div>
+            <small>★ · BIBLIOTECA ARCADE</small>
+            <h1>Cartuchos de Sakura</h1>
+          </div>
+          {navCarpetas}
+          <span className="sakura-lib-count">{total} cartuchos</span>
+        </header>
+        {selectorCarpetas}
+        {vistaTracks.length === 0 ? (
+          vacio
+        ) : (
+          <div className="arcade-biblioteca">
+            <div className="arcade-filtros">
+              {['todas', 'pop', 'chill', 'rock'].map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  className={filtroArcade === f ? 'is-activo' : ''}
+                  onClick={() => setFiltroArcade(f)}
+                >
+                  {f.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <div className="arcade-cartuchos">
+              {filtradas.map((track, i) => (
+                <article
+                  key={track.id}
+                  data-track-id={track.id}
+                  className={`arcade-cartucho ${activeTrack?.id === track.id ? 'is-activo' : ''}`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => onPlayTrack(track)}
+                    onDoubleClick={() => onPresentTrack?.(track)}
+                  >
+                    <span className="arcade-portada" aria-hidden="true">
+                      {portadaDe(track)}
+                    </span>
+                    <strong>{track.title}</strong>
+                    <small>
+                      {track.artist} · {track.album}
+                    </small>
+                    <span className="arcade-num">NIVEL {String(i + 1).padStart(2, '0')}</span>
+                  </button>
+                  <div className="arcade-acc">{acciones(track)}</div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (theme === 'zine') {
+    const filtradas = vistaTracks.filter(
+      (t) => filtroZine === 'todo' || `${t.genre} ${t.album}`.toLowerCase().includes(filtroZine),
+    );
+    return (
+      <div className="sakura-library">
+        <header className="sakura-lib-cabecera">
+          <div>
+            <small>✦ · ZINE SONORA</small>
+            <h1>Viñetas de música</h1>
+          </div>
+          {navCarpetas}
+          <span className="sakura-lib-count">{total} recortes</span>
+        </header>
+        {selectorCarpetas}
+        {vistaTracks.length === 0 ? (
+          vacio
+        ) : (
+          <div className="zine-biblioteca">
+            <div className="zine-tabs">
+              {['todo', 'pop', 'chill', 'rock'].map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  className={filtroZine === f ? 'is-activo' : ''}
+                  onClick={() => setFiltroZine(f)}
+                >
+                  {f.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <div className="zine-rejilla">
+              {filtradas.map((track) => (
+                <article
+                  key={track.id}
+                  data-track-id={track.id}
+                  className={`zine-bloque ${activeTrack?.id === track.id ? 'is-activo' : ''}`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => onPlayTrack(track)}
+                    onDoubleClick={() => onPresentTrack?.(track)}
+                  >
+                    <span className="zine-portada">{portadaDe(track)}</span>
+                    <strong>{track.title}</strong>
+                    <small>
+                      {track.artist} · {track.duration_str}
+                    </small>
+                  </button>
+                  <div className="zine-acc">{acciones(track)}</div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
     );
   }
 

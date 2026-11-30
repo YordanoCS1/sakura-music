@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Diario de pegatinas</title>
+<style>
+@font-face { font-family:'Jakarta'; src:url('../../../public/fonts/plus-jakarta-sans-latin.woff2') format('woff2'); }
+@font-face { font-family:'Mono'; src:url('../../../public/fonts/jetbrains-mono-latin.woff2') format('woff2'); }
+@font-face { font-family:'Cormorant'; src:url('../../../public/fonts/cormorant-garamond-latin.woff2') format('woff2'); }
+:root { --papel:#FDF6EF; --tinta:#3A2B3D; --pink:#FF6FA4; --menta:#8FE3C6; --lila:#C9A7F5; --cinta:#F6D365; }
+* { box-sizing:border-box; }
+body { margin:0; background:#e9dfe8; color:var(--tinta); font-family:'Jakarta',sans-serif; padding:26px; }
+.libro { max-width:1120px; margin:0 auto; background:var(--papel); border-radius:8px 22px 22px 8px; box-shadow:18px 18px 0 rgba(58,43,61,.12); padding:36px 42px; position:relative; overflow:hidden; }
+.libro::before { content:''; position:absolute; inset-block:0; inset-inline-start:26px; inline-size:2px; background:rgba(255,111,164,.28); }
+.cab { display:flex; align-items:baseline; justify-content:space-between; gap:16px; border-bottom:1px dashed rgba(58,43,61,.25); padding-bottom:12px; margin-bottom:24px; }
+.cab b { font:600 12px 'Mono',monospace; letter-spacing:.16em; color:var(--pink); }
+.cab h1 { font:400 clamp(30px,4vw,48px)/1 'Cormorant',serif; margin:6px 0 0; }
+.hero { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; margin-bottom:26px; }
+h2 { font:400 clamp(38px,5vw,64px)/1 'Cormorant',serif; margin:0 0 12px; }
+.hero p { color:#6b5d70; max-width:40ch; }
+.acciones { display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+button { font-family:inherit; cursor:pointer; }
+.acciones button { padding:10px 18px; border:1px solid var(--tinta); border-radius:999px; background:var(--tinta); color:var(--papel); }
+.acciones button.sec { background:transparent; color:var(--tinta); }
+.collage { position:relative; min-block-size:260px; }
+.papelito { position:absolute; padding:16px; border-radius:4px; box-shadow:4px 6px 14px rgba(58,43,61,.15); transform:rotate(-6deg); }
+.papelito.uno { background:var(--pink); color:#fff; inset-block-start:10px; inset-inline-start:4%; }
+.papelito.dos { background:var(--menta); inset-block-start:70px; inset-inline-end:6%; transform:rotate(7deg); font-size:34px; }
+.papelito.tres { background:var(--lila); inset-block-start:150px; inset-inline-start:24%; transform:rotate(-3deg); font-size:26px; }
+.pestañas { display:flex; gap:8px; margin-bottom:18px; }
+.pestañas button { padding:7px 14px; border:1px solid rgba(58,43,61,.25); border-radius:999px; background:transparent; color:var(--tinta); font:11px 'Mono',monospace; }
+.pestañas button.is-active { background:var(--tinta); color:var(--papel); }
+.album { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:26px; align-items:start; }
+.sticker { position:relative; padding:14px; background:#fff; border-radius:12px; box-shadow:4px 6px 0 rgba(58,43,61,.14); transform:rotate(var(--r,-2deg)); cursor:pointer; transition:transform .25s, box-shadow .25s; }
+.sticker:nth-child(even) { --r:3deg; }
+.sticker:nth-child(3n) { --r:-4deg; }
+.sticker:hover { transform:rotate(0) translateY(-6px); box-shadow:6px 10px 0 rgba(58,43,61,.18); }
+.sticker .cinta { position:absolute; inset-block-start:-12px; inset-inline-start:50%; transform:translateX(-50%) rotate(-4deg); inline-size:64px; block-size:22px; background:var(--cinta); opacity:.85; }
+.sticker .figura { aspect-ratio:1; display:grid; place-items:center; border-radius:50%; background:var(--c,var(--pink)); color:#fff; font:36px 'Cormorant',serif; margin-block-end:10px; }
+.sticker strong { display:block; font-size:14px; }
+.sticker small { color:#8a7c8c; font-size:10px; }
+.sticker .reverso { display:none; margin-block-start:8px; padding-block-start:8px; border-block-start:1px dashed rgba(58,43,61,.2); font:10px 'Mono',monospace; color:#6b5d70; }
+.sticker.is-peeled .reverso { display:block; }
+.sticker.is-peeled { transform:rotate(0) scale(1.04); box-shadow:8px 12px 0 rgba(255,111,164,.25); }
+.nota { margin-top:22px; font:10px 'Mono',monospace; color:#9b8f9e; }
+@media (max-width:760px) { .hero { grid-template-columns:1fr; } .libro { padding:26px 20px; } }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="libro">
+  <div class="cab"><div><b>DIARIO DE MÚSICA</b><h1>Biblioteca Primaveral</h1></div><b>6 PEGATINAS</b></div>
+  <div class="hero">
+    <div>
+      <h2>Cada canción merece un lugar en la página.</h2>
+      <p>Un diario de pegatinas: DESPEGA una para ver sus datos, cambia de página y ordena tu colección como en un álbum de papel.</p>
+      <div class="acciones"><button>Abrir el diario</button><button class="sec">Buscar música</button></div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="papelito uno">♡ MÚSICA TIERNA</div>
+      <div class="papelito dos">✿</div>
+      <div class="papelito tres">✦ 6 amigos</div>
+    </div>
+  </div>
+  <div class="pestañas" id="pestañas"><button class="is-active" data-p="todas">TODAS</button><button data-p="favoritas">FAVORITAS</button><button data-p="recientes">RECIENTES</button></div>
+  <div class="album" id="album"></div>
+  <div class="nota">MOCKUP INTERACTIVO · haz clic en una pegatina para despegarla</div>
+</div>
+<script>
+const pistas=[
+ ['Gurenge','LiSA','#FF6FA4'],['Lilac','Queen','#8FE3C6'],['Kaze','Sakura','#C9A7F5'],
+ ['Aoi','Aimer','#F6D365'],['Hana','Kenshi','#FF6FA4'],['Yuki','YUI','#8FE3C6']];
+const caja=document.getElementById('album');
+function render(filtro='todas'){
+  caja.innerHTML='';
+  pistas.forEach((p,i)=>{
+    if(filtro==='favoritas'&&i%2) return;
+    if(filtro==='recientes'&&i<3) return;
+    const el=document.createElement('article');
+    el.className='sticker'; el.style.setProperty('--c',p[2]);
+    el.innerHTML=`<span class="cinta"></span><div class="figura">${['♡','✿','✦','☻','★','♪'][i]}</div><strong>${p[0]}</strong><small>${p[1]}</small><div class="reverso">ÁLBUM 0${i+1} · 3:20 · FLAC</div>`;
+    el.addEventListener('click',()=>el.classList.toggle('is-peeled'));
+    caja.appendChild(el);
+  });
+}
+render();
+document.getElementById('pestañas').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#pestañas button').forEach(b=>b.classList.remove('is-active'));
+  e.target.classList.add('is-active'); render(e.target.dataset.p);
+});
+</script>
+</body>
+</html>

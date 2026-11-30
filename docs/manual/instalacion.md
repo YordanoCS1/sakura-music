@@ -82,7 +82,7 @@ nuevo. No perdés tags ni audio.
    descargue su primera canción en el formato que prefiera.
 4. En **Cola** vea el porcentaje, velocidad y ETA; al terminar, la canción
    aparece sola en Biblioteca.
-5. En **Ajustes** seleccione uno de los 19 temas y ajuste los efectos visuales;
+5. En **Ajustes** seleccione uno de los 21 temas y ajuste los efectos visuales;
    en **Ajustes → Sistema** puede verificar la base y vaciar la papelera.
 
 ## Control remoto desde el celular

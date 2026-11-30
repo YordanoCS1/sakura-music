@@ -34,6 +34,8 @@ const ARQUETIPOS: Arquetipo[] = [
   'ukiyo',
   'vinilo',
   'karesansui',
+  'arcade',
+  'zine',
 ];
 
 function esValido(dato: unknown): dato is TemaPersonalizado {
@@ -92,6 +94,8 @@ const TEMAS_OFICIALES: ThemeMode[] = [
   'ukiyo',
   'vinilo',
   'karesansui',
+  'arcade',
+  'zine',
 ];
 
 export function baseDelTema(id: string, temas = temasPersonalizados()): ThemeMode {

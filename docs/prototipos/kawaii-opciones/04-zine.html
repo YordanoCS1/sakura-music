@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zine pastel brutalis</title>
+<style>
+@font-face { font-family:'Jakarta'; src:url('../../../public/fonts/plus-jakarta-sans-latin.woff2') format('woff2'); }
+@font-face { font-family:'Mono'; src:url('../../../public/fonts/jetbrains-mono-latin.woff2') format('woff2'); }
+@font-face { font-family:'Fraunces'; src:url('../../../public/fonts/fraunces-latin-variable.woff2') format('woff2-variations'); font-weight:100 900; }
+:root { --papel:#F7F3ED; --negro:#14100F; --pink:#FF2E88; --azul:#2E5BFF; --amarillo:#FFE14D; --menta:#7BE8B5; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--papel); color:var(--negro); font-family:'Jakarta',sans-serif; padding:24px; }
+.marco { max-width:1160px; margin:0 auto; border:4px solid var(--negro); background:#fff; }
+.cab { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px; border-bottom:4px solid var(--negro); font:700 11px 'Mono',monospace; letter-spacing:.16em; }
+.cab b { background:var(--pink); color:#fff; padding:4px 8px; }
+.cinta { overflow:hidden; white-space:nowrap; background:var(--amarillo); border-bottom:4px solid var(--negro); padding:6px 0; font:800 12px 'Mono',monospace; }
+.cinta span { display:inline-block; animation:correr 9s linear infinite; }
+@keyframes correr { from { transform:translateX(100%); } to { transform:translateX(-100%); } }
+.hero { display:grid; grid-template-columns:1.1fr .9fr; gap:0; border-bottom:4px solid var(--negro); }
+.izq { padding:34px 32px; }
+h1 { font:900 clamp(56px,8vw,104px)/.85 'Fraunces',serif; letter-spacing:-.06em; margin:0 0 18px; }
+h1 mark { background:var(--pink); color:#fff; padding:0 10px; }
+.izq p { max-width:44ch; font-weight:600; }
+button { font-family:inherit; cursor:pointer; }
+.cta { margin-block-start:20px; padding:14px 22px; border:4px solid var(--negro); background:var(--azul); color:#fff; font-weight:900; box-shadow:7px 7px 0 var(--negro); }
+.der { background:var(--menta); border-inline-start:4px solid var(--negro); display:grid; place-items:center; position:relative; overflow:hidden; }
+.sol { inline-size:230px; block-size:230px; border-radius:50%; background:var(--pink); border:6px solid var(--negro); box-shadow:14px 14px 0 var(--negro); display:grid; place-items:center; font:900 90px 'Fraunces',serif; color:#fff; transform:rotate(-8deg); }
+.recorte { position:absolute; inset-block-start:18px; inset-inline-end:20px; padding:8px 12px; background:var(--amarillo); border:3px solid var(--negro); font:800 11px 'Mono',monospace; transform:rotate(6deg); }
+.tabs { display:flex; gap:0; border-bottom:4px solid var(--negro); flex-wrap:wrap; }
+.tabs button { padding:12px 18px; border:0; border-inline-end:4px solid var(--negro); background:#fff; font:800 12px 'Mono',monospace; }
+.tabs button.is-active { background:var(--negro); color:#fff; }
+.rejilla { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); }
+.bloque { padding:18px; border-inline-end:4px solid var(--negro); border-block-end:4px solid var(--negro); background:var(--c,#fff); cursor:pointer; transition:transform .15s; }
+.bloque:hover { transform:translate(-3px,-3px); box-shadow:7px 7px 0 var(--negro); z-index:2; }
+.bloque.is-on { box-shadow:inset 0 0 0 6px var(--negro); }
+.portada { aspect-ratio:1; display:grid; place-items:center; border:4px solid var(--negro); background:#fff; font:900 50px 'Fraunces',serif; margin-block-end:12px; }
+.bloque strong { display:block; font:900 19px 'Fraunces',serif; }
+.bloque small { font:700 10px 'Mono',monospace; }
+.pie { padding:12px 18px; font:700 10px 'Mono',monospace; border-top:4px solid var(--negro); }
+@media (max-width:760px) { .hero { grid-template-columns:1fr; } .der { border-inline-start:0; border-block-start:4px solid var(--negro); min-block-size:260px; } }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="marco">
+  <div class="cab"><span>さくら ZINE · EDICIÓN 01</span><b>VIÑETAS SONORAS</b></div>
+  <div class="cinta"><span>★★ HANAMI BEATS ★ MÚSICA DE BOLSILLO ★ SAKURA RUSH ★★</span></div>
+  <div class="hero">
+    <div class="izq"><h1>¡MÚSICA<br><mark>BOMBA!</mark></h1><p>Una zine de bolsillo: recortes duros, tipografía gigante y colores que no piden permiso. Cada pista es una viñeta.</p><button class="cta" id="cta">VER LAS VIÑETAS →</button></div>
+    <div class="der"><span class="recorte">¡NUEVO!</span><div class="sol">桜</div></div>
+  </div>
+  <div class="tabs" id="tabs"><button class="is-active" data-t="todas">TODO</button><button data-t="pop">POP</button><button data-t="chill">CHILL</button><button data-t="rock">ROCK</button></div>
+  <div class="rejilla" id="rejilla"></div>
+  <div class="pie">MOCKUP INTERACTIVO · pestañas y bloques seleccionables</div>
+</div>
+<script>
+const pistas=[['Gurenge','LiSA','pop','#FF2E88'],['Lilac','Queen','rock','#7BE8B5'],['Kaze','Sakura','chill','#2E5BFF'],['Aoi','Aimer','pop','#FFE14D'],['Hana','Kenshi','rock','#FF2E88'],['Yuki','YUI','chill','#7BE8B5']];
+const caja=document.getElementById('rejilla');
+function render(t='todas'){
+  caja.innerHTML='';
+  pistas.filter(p=>t==='todas'||p[2]===t).forEach((p,i)=>{
+    const el=document.createElement('article'); el.className='bloque'; el.style.setProperty('--c',p[3]);
+    el.innerHTML=`<div class="portada">${['★','♪','✦','☻','✿','♫'][i]}</div><strong>${p[0]}</strong><small>${p[1]} · ${p[2].toUpperCase()}</small>`;
+    el.addEventListener('click',()=>el.classList.toggle('is-on'));
+    caja.appendChild(el);
+  });
+}
+render();
+document.getElementById('tabs').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('is-active'));
+  e.target.classList.add('is-active'); render(e.target.dataset.t);
+});
+document.getElementById('cta').addEventListener('click',()=>document.getElementById('rejilla').scrollIntoView({behavior:'smooth'}));
+</script>
+</body>
+</html>

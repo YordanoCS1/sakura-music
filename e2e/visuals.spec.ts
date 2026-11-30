@@ -111,6 +111,9 @@ const temasNuevos = [
   { id: 'ukiyo', home: '.ukiyo-ola-home', lib: '.ukiyo-library' },
   { id: 'vinilo', home: '.vinilo-3d-home', lib: '.vinilo-library' },
   { id: 'karesansui', home: '.karesansui-home', lib: '.karesansui-library' },
+  { id: 'kawaii', home: '.tama-home', lib: '.tama-biblioteca' },
+  { id: 'arcade', home: '.arcade-home', lib: '.arcade-biblioteca' },
+  { id: 'zine', home: '.zine-home', lib: '.zine-biblioteca' },
 ];
 
 for (const tema of temasNuevos) {

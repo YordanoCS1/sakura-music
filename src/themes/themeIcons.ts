@@ -115,13 +115,13 @@ export const ICONOS_TEMA: Record<string, Record<AppTab, string>> = {
     stats: '陣',
   },
   kawaii: {
-    home: '♡',
-    library: '✿',
+    home: '◕',
+    library: '♫',
     search: '⌕',
     queue: '☁',
-    settings: '♡',
+    settings: '⚙',
     playlists: '♬',
-    stats: '♡',
+    stats: '◉',
   },
   manga: {
     home: '話',
@@ -131,6 +131,24 @@ export const ICONOS_TEMA: Record<string, Record<AppTab, string>> = {
     settings: '設',
     playlists: '目',
     stats: '漫',
+  },
+  arcade: {
+    home: '★',
+    library: '▣',
+    search: '⌕',
+    queue: '≡',
+    settings: '⚙',
+    playlists: '♫',
+    stats: '◈',
+  },
+  zine: {
+    home: '✦',
+    library: '▤',
+    search: '⌕',
+    queue: '≡',
+    settings: '✎',
+    playlists: '♫',
+    stats: '✷',
   },
 };
 
@@ -148,6 +166,8 @@ export const ESTILO_ICONOS: Record<string, 'kanji' | 'symbol' | 'mono'> = {
   moonlit: 'symbol',
   shonen: 'symbol',
   kawaii: 'symbol',
+  arcade: 'symbol',
+  zine: 'symbol',
   manga: 'kanji',
   space: 'symbol',
 };

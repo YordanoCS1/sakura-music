@@ -25,6 +25,8 @@ export default function ThemeHome({
   const [imagen, setImagen] = useState<string | null>(() => localStorage.getItem(CLAVE_IMAGEN));
   const [portada, setPortada] = useState<string | null>(() => localStorage.getItem(CLAVE_PORTADA));
   const [error, setError] = useState<string | null>(null);
+  const [animoKawaii, setAnimoKawaii] = useState<'idle' | 'happy' | 'sleep' | 'love'>('idle');
+  const [jugandoArcade, setJugandoArcade] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   if (
@@ -46,7 +48,9 @@ export default function ThemeHome({
     theme !== 'loto' &&
     theme !== 'ukiyo' &&
     theme !== 'vinilo' &&
-    theme !== 'karesansui'
+    theme !== 'karesansui' &&
+    theme !== 'arcade' &&
+    theme !== 'zine'
   ) {
     return null;
   }
@@ -845,32 +849,124 @@ export default function ThemeHome({
   }
 
   if (theme === 'kawaii') {
+    const destacada = tracks[0];
+    const estados = {
+      idle: ['(◕‿◕)', 'ESPERANDO · PULSA A / B / C'],
+      happy: ['(◕‿◕)', 'FELIZ · SONANDO'],
+      sleep: ['(‑‿‑ )', 'SUEÑO · PAUSA'],
+      love: ['(♥‿♥)', 'ENAMORADO · FAVORITO'],
+    };
     return (
-      <div className="kawaii-home">
-        <div className="kawaii-nubes" aria-hidden="true">
-          <span className="kawaii-nube s1" />
-          <span className="kawaii-nube s2" />
-          <span className="kawaii-arco" />
-        </div>
-        <div className="kawaii-panel">
-          <div className="kawaii-cara-grande" aria-hidden="true">
-            <span>♡</span>
-          </div>
-          <span className="kawaii-kicker">KAWAII · MÚSICA TIERNA</span>
-          <h1>¡Escuche con una sonrisa!</h1>
+      <div className="tama-home">
+        <div className="tama-copia">
+          <span className="tama-kicker">◕ · MÚSICA CON VIDA</span>
+          <h1>Tu música tiene vida.</h1>
           <p>
-            Colores pastel, caritas felices y pura ternura. Su biblioteca es un parque donde cada
-            canción es un amigo nuevo.
+            Un reproductor-tamagotchi: cada pista es una criatura. Pulsa los botones para cambiar su
+            ánimo y elige una canción para verla en pantalla.
           </p>
-          <div className="kawaii-acciones">
-            <button type="button" onClick={() => onNavigate('library')}>
-              Abrir biblioteca
+          <div className="tama-botones">
+            <button type="button" onClick={() => setAnimoKawaii('happy')} aria-label="Poner feliz">
+              A
+            </button>
+            <button
+              type="button"
+              onClick={() => setAnimoKawaii('sleep')}
+              aria-label="Poner a dormir"
+            >
+              B
+            </button>
+            <button
+              type="button"
+              onClick={() => setAnimoKawaii('love')}
+              aria-label="Poner enamorado"
+            >
+              C
+            </button>
+          </div>
+          <div className="tama-acciones">
+            <button type="button" className="is-primary" onClick={() => onNavigate('library')}>
+              Abrir biblioteca <ArrowRight className="w-4 h-4" />
             </button>
             <button type="button" onClick={() => onNavigate('search')}>
-              Buscar música
+              <Search className="w-4 h-4" /> Buscar música
             </button>
           </div>
-          <p className="kawaii-dato">{trackCount} amigos · pura ternura</p>
+        </div>
+        <div className="tama-dispositivo">
+          <div className="tama-lcd">
+            <span className="tama-cara">{estados[animoKawaii][0]}</span>
+            <small>
+              {animoKawaii === 'idle' && destacada
+                ? `LISTA PARA ${destacada.title}`
+                : estados[animoKawaii][1]}
+            </small>
+          </div>
+          <div className="tama-pie">SAKURA PET · {trackCount} CRIATURAS</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (theme === 'arcade') {
+    return (
+      <div className="arcade-home">
+        <div className="arcade-marquesina">
+          <span>★ HANAMI BEATS ★ FLOR DE PÉTALOS ★ SAKURA RUSH ★</span>
+        </div>
+        <div className="arcade-cuerpo">
+          <div>
+            <h1>
+              LA MÚSICA ES UN <em>JUEGO</em>
+            </h1>
+            <p>Seis pistas, seis cartuchos. Pulsa el botón, elige un cartucho y sube de nivel.</p>
+            <div className="arcade-acciones">
+              <button type="button" onClick={() => onNavigate('library')}>
+                Explorar cartuchos <ArrowRight className="w-4 h-4" />
+              </button>
+              <button type="button" onClick={() => onNavigate('search')}>
+                <Search className="w-4 h-4" /> Buscar música
+              </button>
+            </div>
+          </div>
+          <button
+            type="button"
+            className={`arcade-boton ${jugandoArcade ? 'is-on' : ''}`}
+            onClick={() => setJugandoArcade((v) => !v)}
+          >
+            {jugandoArcade ? 'PAUSA ⏸' : 'PULSA PLAY'}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (theme === 'zine') {
+    return (
+      <div className="zine-home">
+        <div className="zine-cab">
+          <span>さくら ZINE · EDICIÓN 01</span>
+          <b>VIÑETAS SONORAS</b>
+        </div>
+        <div className="zine-cinta">
+          <span>★★ HANAMI BEATS ★ MÚSICA DE BOLSILLO ★ SAKURA RUSH ★★</span>
+        </div>
+        <div className="zine-cuerpo">
+          <div>
+            <h1>
+              ¡MÚSICA <mark>BOMBA!</mark>
+            </h1>
+            <p>
+              Una zine de bolsillo: recortes duros, tipografía gigante y colores que no piden
+              permiso. Cada pista es una viñeta.
+            </p>
+            <button type="button" onClick={() => onNavigate('library')}>
+              Ver las viñetas <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+          <div className="zine-sol" aria-hidden="true">
+            桜
+          </div>
         </div>
       </div>
     );

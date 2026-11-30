@@ -1,0 +1,676 @@
+/* ==========================================================================
+   KAWAII (TAMAGOTCHI), ARCADE y ZINE · tres identidades nuevas
+   Importado al final de App.css.
+   ========================================================================== */
+
+/* ── Bases de tema ── */
+.app-shell[data-skin='kawaii'] {
+  --m3-surface: #fff7f0;
+  --m3-primary: #ff6b6b;
+  background: #efe7f3;
+  color: #35293d;
+}
+.app-shell[data-skin='arcade'] {
+  --m3-surface: #2a1840;
+  --m3-primary: #ff3d9a;
+  background: #1b0f2b;
+  color: #fff4fa;
+}
+.app-shell[data-skin='zine'] {
+  --m3-surface: #ffffff;
+  --m3-primary: #ff2e88;
+  background: #f7f3ed;
+  color: #14100f;
+}
+
+.app-shell[data-skin='kawaii'] .sakura-lib-cabecera,
+.app-shell[data-skin='arcade'] .sakura-lib-cabecera,
+.app-shell[data-skin='zine'] .sakura-lib-cabecera {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid currentColor;
+}
+.app-shell[data-skin='arcade'] .sakura-lib-cabecera small {
+  color: #4de8ff;
+}
+.app-shell[data-skin='zine'] .sakura-lib-cabecera small {
+  color: #ff2e88;
+}
+.app-shell[data-skin='kawaii'] .sakura-lib-cabecera small {
+  color: #e5547e;
+}
+.app-shell[data-skin='arcade'] .sakura-lib-count,
+.app-shell[data-skin='zine'] .sakura-lib-count,
+.app-shell[data-skin='kawaii'] .sakura-lib-count {
+  font:
+    11px 'JetBrains Mono',
+    monospace;
+  opacity: 0.8;
+}
+
+/* ── HOME TAMAGOTCHI ── */
+.tama-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 40px;
+  align-items: center;
+  min-height: 560px;
+  padding: 40px;
+  border: 4px solid #ffd1e8;
+  border-radius: 40px;
+  background: linear-gradient(160deg, #fffaf6, #ffeaf4);
+}
+.tama-kicker {
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.2em;
+  color: #e5547e;
+}
+.tama-home h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 5cqi, 66px);
+  line-height: 1;
+  margin: 12px 0;
+}
+.tama-home p {
+  max-width: 46ch;
+  color: #6f6077;
+}
+.tama-botones {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+.tama-botones button {
+  inline-size: 50px;
+  block-size: 50px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #ff6b6b;
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
+}
+.tama-botones button:nth-child(2) {
+  background: #a78bfa;
+}
+.tama-botones button:nth-child(3) {
+  background: #8ff0c9;
+  color: #35293d;
+}
+.tama-acciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.tama-acciones button {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid #35293d;
+  background: transparent;
+  color: #35293d;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tama-acciones button.is-primary {
+  background: #35293d;
+  color: #fff7f0;
+}
+.tama-dispositivo {
+  inline-size: min(100%, 340px);
+  margin: 0 auto;
+  padding: 26px 24px 18px;
+  border-radius: 48% 48% 42% 42% / 16% 16% 30% 30%;
+  border: 4px solid #fff;
+  background: radial-gradient(circle at 35% 20%, #fff, #ffd1e8);
+  box-shadow: 0 26px 50px rgba(90, 50, 80, 0.22);
+}
+.tama-lcd {
+  block-size: 210px;
+  border-radius: 18px;
+  background: #1d1b2a;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.7);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  color: #8ff0c9;
+  font-family: 'JetBrains Mono', monospace;
+  position: relative;
+  overflow: hidden;
+}
+.tama-lcd::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(143, 240, 201, 0.04) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+.tama-cara {
+  font-size: 70px;
+  line-height: 1;
+}
+.tama-lcd small {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.tama-pie {
+  text-align: center;
+  margin-top: 14px;
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  color: #9a6a7d;
+}
+
+/* ── HOME ARCADE ── */
+.arcade-home {
+  max-inline-size: 1180px;
+  margin: 0 auto;
+  padding: 26px;
+  border: 3px solid #ff3d9a;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 70% 10%, rgba(77, 232, 255, 0.15), transparent 40%), #2a1840;
+  color: #fff4fa;
+  box-shadow: 10px 10px 0 #ff3d9a;
+}
+.arcade-marquesina {
+  overflow: hidden;
+  white-space: nowrap;
+  border-block: 2px solid #4de8ff;
+  padding: 6px 0;
+  margin-bottom: 24px;
+  font:
+    11px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.18em;
+  color: #4de8ff;
+}
+.arcade-marquesina span,
+.zine-cinta span {
+  display: inline-block;
+  animation: correr-arcade 12s linear infinite;
+}
+@keyframes correr-arcade {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+.arcade-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr);
+  gap: 30px;
+  align-items: center;
+}
+.arcade-home h1 {
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(46px, 6vw, 84px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  margin: 0 0 14px;
+}
+.arcade-home h1 em {
+  font-style: normal;
+  color: #d6ff5c;
+  -webkit-text-stroke: 2px #ff3d9a;
+}
+.arcade-home p {
+  color: #d9c4e8;
+  max-width: 46ch;
+}
+.arcade-acciones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.arcade-acciones button {
+  padding: 12px 20px;
+  border: 3px solid #fff4fa;
+  border-radius: 999px;
+  background: #ff3d9a;
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 5px 5px 0 #4de8ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.arcade-acciones button + button {
+  background: transparent;
+  color: #4de8ff;
+  border-color: #4de8ff;
+  box-shadow: 5px 5px 0 #ff3d9a;
+}
+.arcade-boton {
+  inline-size: min(100%, 230px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 12px solid #4de8ff;
+  background: radial-gradient(circle at 35% 30%, #ff3d9a, #a4105b);
+  color: #fff;
+  font-weight: 900;
+  box-shadow:
+    0 0 0 8px #1b0f2b,
+    0 0 40px #ff3d9a;
+}
+.arcade-boton.is-on {
+  background: radial-gradient(circle at 35% 30%, #d6ff5c, #3f8c00);
+  color: #14100f;
+  border-color: #d6ff5c;
+  box-shadow:
+    0 0 0 8px #1b0f2b,
+    0 0 60px #d6ff5c;
+}
+
+/* ── HOME ZINE ── */
+.zine-home {
+  max-inline-size: 1160px;
+  margin: 0 auto;
+  border: 4px solid #14100f;
+  background: #fff;
+  color: #14100f;
+}
+.zine-cab {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 4px solid #14100f;
+  font:
+    700 11px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.16em;
+}
+.zine-cab b {
+  background: #ff2e88;
+  color: #fff;
+  padding: 4px 8px;
+}
+.zine-cinta {
+  overflow: hidden;
+  white-space: nowrap;
+  background: #ffe14d;
+  border-bottom: 4px solid #14100f;
+  padding: 6px 0;
+  font:
+    800 12px 'JetBrains Mono',
+    monospace;
+}
+.zine-cuerpo {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  border-bottom: 4px solid #14100f;
+}
+.zine-cuerpo > div:first-child {
+  padding: 34px 32px;
+}
+.zine-home h1 {
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(56px, 8vw, 104px);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  margin: 0 0 18px;
+}
+.zine-home h1 mark {
+  background: #ff2e88;
+  color: #fff;
+  padding: 0 10px;
+}
+.zine-home p {
+  max-width: 44ch;
+  font-weight: 600;
+}
+.zine-home button {
+  margin-top: 20px;
+  padding: 14px 22px;
+  border: 4px solid #14100f;
+  background: #2e5bff;
+  color: #fff;
+  font-weight: 900;
+  box-shadow: 7px 7px 0 #14100f;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.zine-sol {
+  background: #7be8b5;
+  border-inline-start: 4px solid #14100f;
+  display: grid;
+  place-items: center;
+  min-block-size: 320px;
+}
+.zine-sol::before {
+  content: '';
+  inline-size: 230px;
+  block-size: 230px;
+  border-radius: 50%;
+  background: #ff2e88;
+  border: 6px solid #14100f;
+  box-shadow: 14px 14px 0 #14100f;
+  position: absolute;
+}
+.zine-sol {
+  font:
+    900 90px 'Fraunces Variable',
+    serif;
+  color: #fff;
+  position: relative;
+}
+
+/* ── BIBLIOTECA TAMAGOTCHI ── */
+.tama-biblioteca {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 30px;
+  align-items: start;
+}
+.tama-pantalla {
+  position: sticky;
+  inset-block-start: 16px;
+  padding: 24px;
+  border: 1px solid rgba(53, 41, 61, 0.14);
+  border-radius: 24px;
+  background: #fff;
+}
+.tama-pantalla-label {
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.16em;
+  color: #9a6a7d;
+}
+.tama-pantalla .tama-lcd {
+  margin-block: 14px;
+}
+.tama-pantalla-acciones {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.tama-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tama-fila {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid rgba(53, 41, 61, 0.12);
+  border-radius: 14px;
+  background: #fff;
+  margin-block-end: 8px;
+  transition: transform 0.18s ease;
+}
+.tama-fila:hover {
+  transform: translateX(4px);
+}
+.tama-fila.is-activa {
+  border-color: #ff6b6b;
+  box-shadow: 3px 3px 0 #ff6b6b;
+}
+.tama-fila button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tama-avatar {
+  inline-size: 42px;
+  block-size: 42px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffd1e8;
+  color: #a4105b;
+  font-size: 20px;
+}
+.tama-datos {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+.tama-datos strong {
+  font-size: 14px;
+}
+.tama-datos small {
+  color: #8b7a91;
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+}
+.tama-dur {
+  margin-inline-start: auto;
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  color: #8b7a91;
+}
+
+/* ── BIBLIOTECA ARCADE ── */
+.arcade-biblioteca {
+  padding: 10px 0 40px;
+}
+.arcade-filtros,
+.zine-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.arcade-filtros button {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid #4de8ff;
+  background: transparent;
+  color: #4de8ff;
+  font:
+    700 11px 'JetBrains Mono',
+    monospace;
+  cursor: pointer;
+}
+.arcade-filtros button.is-activo {
+  background: #4de8ff;
+  color: #1b0f2b;
+}
+.arcade-cartuchos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+.arcade-cartucho {
+  padding: 14px;
+  border: 3px solid #d6ff5c;
+  border-radius: 12px;
+  background: #20102f;
+  transition: transform 0.2s ease;
+}
+.arcade-cartucho:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+.arcade-cartucho.is-activo {
+  border-color: #ff3d9a;
+  box-shadow: 5px 5px 0 #ff3d9a;
+}
+.arcade-cartucho button {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff4fa;
+  text-align: left;
+  cursor: pointer;
+}
+.arcade-portada {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #ff3d9a, #4de8ff);
+  color: #1b0f2b;
+  font:
+    900 40px 'Fraunces Variable',
+    serif;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.arcade-portada img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.arcade-cartucho strong {
+  font-size: 15px;
+}
+.arcade-cartucho small {
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  color: #b79cc9;
+}
+.arcade-num {
+  font:
+    9px 'JetBrains Mono',
+    monospace;
+  color: #d6ff5c;
+}
+.arcade-acc {
+  margin-block-start: 10px;
+  gap: 5px;
+}
+
+/* ── BIBLIOTECA ZINE ── */
+.zine-tabs button {
+  padding: 12px 18px;
+  border: 0;
+  border-inline-end: 4px solid #14100f;
+  border-block-end: 4px solid #14100f;
+  background: #fff;
+  font:
+    800 12px 'JetBrains Mono',
+    monospace;
+  cursor: pointer;
+}
+.zine-tabs button.is-activo {
+  background: #14100f;
+  color: #fff;
+}
+.zine-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+.zine-bloque {
+  padding: 18px;
+  border-inline-end: 4px solid #14100f;
+  border-block-end: 4px solid #14100f;
+  background: #ff2e88;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.zine-bloque:nth-child(even) {
+  background: #7be8b5;
+}
+.zine-bloque:nth-child(3n) {
+  background: #2e5bff;
+}
+.zine-bloque:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 #14100f;
+  z-index: 2;
+}
+.zine-bloque.is-activo {
+  box-shadow: inset 0 0 0 6px #14100f;
+}
+.zine-bloque button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #14100f;
+  text-align: left;
+  cursor: pointer;
+}
+.zine-portada {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 4px solid #14100f;
+  background: #fff;
+  font:
+    900 50px 'Fraunces Variable',
+    serif;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.zine-portada img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.zine-bloque strong {
+  font:
+    900 19px 'Fraunces Variable',
+    serif;
+}
+.zine-bloque small {
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+}
+.zine-acc {
+  margin-block-start: 10px;
+  gap: 5px;
+}
+
+@media (max-width: 900px) {
+  .tama-home,
+  .arcade-cuerpo,
+  .zine-cuerpo,
+  .tama-biblioteca {
+    grid-template-columns: 1fr;
+  }
+  .zine-sol {
+    border-inline-start: 0;
+    border-block-start: 4px solid #14100f;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade-marquesina span,
+  .zine-cinta span {
+    animation: none !important;
+  }
+  * {
+    transition: none !important;
+  }
+}

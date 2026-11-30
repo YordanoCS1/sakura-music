@@ -13,7 +13,9 @@ export const SWATCHES: Partial<Record<string, string>> = {
   shonen: '#ff6b1a',
   ghost: '#67e8f9',
   samurai: '#c9a961',
-  kawaii: '#ff9ec4',
+  kawaii: '#ff6b6b',
+  arcade: '#ff3d9a',
+  zine: '#ff2e88',
   manga: '#d62828',
   sakura: '#e54d86',
   loto: '#d4af37',
@@ -35,7 +37,9 @@ export const PREVIEWS: Partial<Record<string, [string, string, string]>> = {
   shonen: ['#fff6e8', '#ff6b1a', '#ffb800'],
   ghost: ['#0a1018', '#67e8f9', '#7a9ba8'],
   samurai: ['#1a1512', '#c9a961', '#b7352a'],
-  kawaii: ['#fff7fb', '#ff9ec4', '#9ee0c8'],
+  kawaii: ['#fff7f0', '#ffd1e8', '#1d1b2a'],
+  arcade: ['#1b0f2b', '#ff3d9a', '#4de8ff'],
+  zine: ['#f7f3ed', '#ff2e88', '#14100f'],
   manga: ['#fbfaf7', '#101010', '#d62828'],
   sakura: ['#fff5f8', '#e54d86', '#ff9cc0'],
   loto: ['#180b10', '#d4af37', '#6e1120'],
@@ -57,7 +61,9 @@ export const GLIFOS: Partial<Record<string, string>> = {
   shonen: '⚡',
   ghost: '☻',
   samurai: '侍',
-  kawaii: '♡',
+  kawaii: '◕',
+  arcade: '★',
+  zine: '✦',
   manga: '漫',
   sakura: '桜',
   loto: '蓮',
@@ -66,7 +72,7 @@ export const GLIFOS: Partial<Record<string, string>> = {
   karesansui: '石',
 };
 
-/** Los 19 temas oficiales, todos con vistas estructurales propias. */
+/** Los 21 temas oficiales, todos con vistas estructurales propias. */
 export const TEMAS_PROPIOS = new Set([
   'space',
   'sumie',
@@ -87,4 +93,6 @@ export const TEMAS_PROPIOS = new Set([
   'ukiyo',
   'vinilo',
   'karesansui',
+  'arcade',
+  'zine',
 ]);

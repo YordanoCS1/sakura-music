@@ -68,3 +68,11 @@ importa al final de `App.css`. Como en el ADR 0019, `data-theme` sigue fijo en
 > rama de cerezo dibujada sobre fondo oscuro y tarjetas enmarcadas en oro.
 > El hero cambió la foto por un cerezo dibujado en SVG. La decisión original
 > se conserva; el ADR no se reescribe.
+
+---
+
+> **Actualización (2026-11-30):** el catálogo pasó de 19 a **21 temas propios**.
+> Kawaii fue rediseñado como reproductor-tamagotchi y se sumaron dos temas nuevos:
+> `arcade` (máquina de jugar con cartuchos) y `zine` (fanzine de recortes con
+> tipografía gigante), ambos con Home y biblioteca propios. Las cifras anteriores
+> se conservan como parte del histórico de la decisión.

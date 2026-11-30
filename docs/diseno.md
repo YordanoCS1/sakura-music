@@ -1,6 +1,6 @@
 # Sistema de diseño
 
-Sakura Music usa **19 temas, todos propios**: ningún tema oficial es genérico.
+Sakura Music usa **21 temas, todos propios**: ningún tema oficial es genérico.
 Cada uno redefine la estructura completa con `ThemeLibrary`/`ThemeHome`/
 `ThemeNav`. El tema por defecto es **Estudio** (`space`), una consola de mezcla
 con medidores VU. La vista genérica `LibraryTab`/`ZenTopNav` sigue en el código
@@ -142,7 +142,7 @@ No se usan `gray-*` de Tailwind: los neutros salen de `ink-*` para que un cambio
 ### Paleta por tema
 
 La paleta de cada tema es un conjunto de variables, no una lista de clases: los
-19 temas propios pueden cambiar fondo, tipografía, borde y sombra además del
+21 temas propios pueden cambiar fondo, tipografía, borde y sombra además del
 acento. Por eso las superficies se leen siempre desde `--m3-*` y `--theme-*`, y
 los componentes usan `accent-*` para seguir el tema sin duplicar estilos. La
 paleta de comandos (`CommandPalette`, ⌘K) y los diálogos se estilizan con esos
@@ -159,7 +159,7 @@ teclado.
 
 Siempre se respeta `prefers-reduced-motion`. El glifo del splash hace un
 handoff continuo al logo de la navegación con
-`view-transition-name: sakura-glifo`, aplicable a los 19 temas (Estudio usa
+`view-transition-name: sakura-glifo`, aplicable a los 21 temas (Estudio usa
 `t-estudio` y Manga la transición de página `t-manga`).
 
 ## Forma y elevación

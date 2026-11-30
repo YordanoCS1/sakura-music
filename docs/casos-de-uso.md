@@ -302,7 +302,7 @@ Tabla).
 
 **Flujo principal**
 
-1. La app ofrece **19 temas, todos propios**: **Estudio** (`space`, "Consola de
+1. La app ofrece **21 temas, todos propios**: **Estudio** (`space`, "Consola de
    mezcla y medidores VU") y Sumi-e, Byōbu, Shōji, Origami, Swiss, Sumi Ink,
    Moonlit, Ledger, Shōnen, Fantasmas, Samurái, Kawaii, **Manga**, **Sakura**,
    **Loto Imperial**, **La Gran Ola**, **Tocadiscos 3D** y **Karesansui**. En

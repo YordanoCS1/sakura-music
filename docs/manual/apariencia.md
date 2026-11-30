@@ -1,6 +1,6 @@
 # Apariencia
 
-Sakura Music 2.0 ofrece **19 temas visuales, todos propios con estructura
+Sakura Music 2.0 ofrece **21 temas visuales, todos propios con estructura
 completa**: ningún tema oficial es genérico. Seleccione el que desee en **Ajustes →
 Diseño Visual**; el cambio es inmediato y se recuerda al reabrir la app.
 
@@ -51,7 +51,7 @@ hover y estado activo se derivan en OKLCH desde el color de acento de cada tema,
 para que la paleta sea coherente sin valores escritos a mano.
 
 También puede crear los tuyos con el **generador de temas**: elegís un
-arquetipo entre los 19 propios (Estudio, Manga y los cinco nuevos también están disponibles), ajustás colores
+arquetipo entre los 21 propios (Estudio, Manga y los cinco nuevos también están disponibles), ajustás colores
 y el CSS se inyecta en runtime sin tocar archivos del proyecto. Los temas
 generados se guardan en `localStorage` (`sakura_temas_personalizados`) y aparecen
 en el selector.
@@ -126,7 +126,7 @@ entrar, el glifo del splash pasa a la navegación con una transición continua
 `Ctrl+K` / `⌘K` abre la paleta de comandos: sirve para navegar entre pestañas,
 cambiar de tema, controlar la reproducción y buscar pistas. Usá **↑↓** para
 moverte, **↵** para ejecutar y **esc** para cerrar. La paleta toma el estilo del
-tema activo, incluidos los 19 propios.
+tema activo, incluidos los 21 propios.
 
 ## Vistas de biblioteca
 
@@ -145,14 +145,14 @@ En la **vista genérica**, hoy reservada como fallback para temas importados,
 | **Luz (Glow)** | Portadas con resplandor ambiental |
 | **Portadas** | Galería de carátulas |
 
-La vista se persiste en `sakura_view_mode`. En los **19 temas propios** no hay
+La vista se persiste en `sakura_view_mode`. En los **21 temas propios** no hay
 switcher de nueve vistas: cada tema dibuja su propia biblioteca estructural (en
 Estudio, canales con fader y VU), con Home, cabecera, Buscar, Cola, ajustes y
 diálogos a juego.
 
 ## Qué cambia y qué no
 
-Con 19 temas, al cambiar de tema cambian la paleta, la tipografía, los componentes
+Con 21 temas, al cambiar de tema cambian la paleta, la tipografía, los componentes
 y —en todos los oficiales— la estructura completa de cada pantalla. Aun así:
 
 | Sí | No |
@@ -169,7 +169,7 @@ y —en todos los oficiales— la estructura completa de cada pantalla. Aun así
 | La preferencia no se guarda | `localStorage` bloqueado por el WebView | Limpiá los datos del sitio en WebView2 y vuelva a elegir |
 | Las partículas no aparecen | Están apagadas en Ajustes | Activá **Efectos atmosféricos de partículas** |
 | Texto poco legible en algún modal | Superficie heredada de estilos viejos | Reportalo: los modales nuevos usan las superficies claras del tema activo |
-| Un tema no cambia la estructura | Está usando un tema importado, que cae en la vista genérica | Seleccione uno de los 19 temas oficiales: todos traen Home, biblioteca y diálogos propios, incluido Estudio (`space`) |
+| Un tema no cambia la estructura | Está usando un tema importado, que cae en la vista genérica | Seleccione uno de los 21 temas oficiales: todos traen Home, biblioteca y diálogos propios, incluido Estudio (`space`) |
 
 Más en [problemas.md](problemas.md) y en [../nuevas-funciones.md](../nuevas-funciones.md).
 

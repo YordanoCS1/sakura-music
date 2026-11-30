@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kawaii Arcade</title>
+<style>
+@font-face { font-family:'Jakarta'; src:url('../../../public/fonts/plus-jakarta-sans-latin.woff2') format('woff2'); }
+@font-face { font-family:'Mono'; src:url('../../../public/fonts/jetbrains-mono-latin.woff2') format('woff2'); }
+@font-face { font-family:'Fraunces'; src:url('../../../public/fonts/fraunces-latin-variable.woff2') format('woff2-variations'); font-weight:100 900; }
+:root { --bg:#1B0F2B; --panel:#2A1840; --pink:#FF3D9A; --cyan:#4DE8FF; --lime:#D6FF5C; --cream:#FFF4FA; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--cream); font-family:'Jakarta',sans-serif; padding:24px; min-height:100vh; }
+.top { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; }
+.brand { font:800 22px 'Jakarta',sans-serif; letter-spacing:-.04em; }
+.brand b { color:var(--pink); }
+.creditos { font:11px 'Mono',monospace; color:var(--cyan); }
+.pantalla { position:relative; max-width:1180px; margin:0 auto; padding:26px; border:3px solid var(--pink); border-radius:24px; background:radial-gradient(circle at 70% 10%,rgba(77,232,255,.15),transparent 40%),var(--panel); box-shadow:10px 10px 0 var(--pink); }
+.marquesina { overflow:hidden; white-space:nowrap; border-block:2px solid var(--cyan); padding:6px 0; margin-bottom:22px; font:11px 'Mono',monospace; letter-spacing:.18em; color:var(--cyan); }
+.marquesina span { display:inline-block; animation:correr 12s linear infinite; }
+@keyframes correr { from { transform:translateX(100%); } to { transform:translateX(-100%); } }
+.home { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; }
+h1 { font:900 clamp(46px,6vw,86px)/.95 'Fraunces',serif; letter-spacing:-.05em; margin:0 0 14px; }
+h1 em { font-style:normal; color:var(--lime); -webkit-text-stroke:2px var(--pink); }
+.copy { color:#d9c4e8; max-width:44ch; }
+.acciones { display:flex; gap:12px; margin-top:22px; flex-wrap:wrap; }
+button { font-family:inherit; cursor:pointer; }
+.acciones button { padding:12px 20px; border:3px solid var(--cream); border-radius:999px; background:var(--pink); color:var(--cream); font-weight:800; box-shadow:5px 5px 0 var(--cyan); }
+.acciones button.sec { background:transparent; color:var(--cyan); border-color:var(--cyan); box-shadow:5px 5px 0 var(--pink); }
+.arcade { display:grid; place-items:center; gap:16px; }
+.boton-jugar { inline-size:230px; block-size:230px; border-radius:50%; border:12px solid var(--cyan); background:radial-gradient(circle at 35% 30%,var(--pink),#a4105b); color:var(--cream); font:900 20px 'Jakarta',sans-serif; box-shadow:0 0 0 8px var(--bg),0 0 40px var(--pink),inset 0 -12px 0 rgba(0,0,0,.3); transition:transform .15s; }
+.boton-jugar:active { transform:scale(.94); }
+.is-playing .boton-jugar { background:radial-gradient(circle at 35% 30%,var(--lime),#3f8c00); color:#14100f; border-color:var(--lime); box-shadow:0 0 0 8px var(--bg),0 0 60px var(--lime); }
+.cara { display:flex; gap:22px; align-items:center; font:700 14px 'Mono',monospace; color:var(--lime); }
+.ojos { display:flex; gap:14px; }
+.ojos i { inline-size:18px; block-size:18px; background:var(--cream); border-radius:50%; display:block; box-shadow:0 0 14px var(--cyan); }
+.is-playing .ojos i { block-size:8px; border-radius:8px 8px 0 0; }
+.eq { display:flex; gap:4px; align-items:flex-end; block-size:26px; }
+.eq i { inline-size:5px; block-size:8px; background:var(--cyan); display:block; }
+.is-playing .eq i { animation:sube .7s ease-in-out infinite alternate; }
+.is-playing .eq i:nth-child(2) { animation-delay:.1s; }
+.is-playing .eq i:nth-child(3) { animation-delay:.2s; }
+.is-playing .eq i:nth-child(4) { animation-delay:.3s; }
+@keyframes sube { to { block-size:26px; background:var(--lime); } }
+.seccion { margin-top:30px; }
+.filtros { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+.filtros button { padding:7px 14px; border-radius:999px; border:2px solid var(--cyan); background:transparent; color:var(--cyan); font:700 11px 'Mono',monospace; }
+.filtros button.is-active { background:var(--cyan); color:var(--bg); }
+.cartuchos { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:16px; }
+.cartucho { padding:14px; border:3px solid var(--lime); border-radius:12px; background:#20102f; transition:transform .2s; }
+.cartucho:hover { transform:translateY(-6px) rotate(-1deg); }
+.cartucho.is-selected { border-color:var(--pink); box-shadow:5px 5px 0 var(--pink); }
+.tapa { aspect-ratio:1; display:grid; place-items:center; border-radius:6px; background:linear-gradient(145deg,var(--pink),var(--cyan)); font:900 40px 'Fraunces',serif; color:var(--bg); margin-bottom:10px; }
+.cartucho strong { display:block; font-size:15px; }
+.cartucho small { font:10px 'Mono',monospace; color:#b79cc9; }
+.pie { margin-top:18px; font:10px 'Mono',monospace; color:#9d82ae; }
+@media (max-width:760px) { .home { grid-template-columns:1fr; } .boton-jugar { inline-size:180px; block-size:180px; } }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="top"><div class="brand">さくら <b>ARCADE</b></div><div class="creditos">INSERT COIN · 6 CANCIONES</div></div>
+<div class="pantalla">
+  <div class="marquesina"><span>★ HANAMI BEATS ★ FLOR DE PÉTALOS ★ SAKURA RUSH ★</span></div>
+  <div class="home">
+    <div>
+      <h1>LA MÚSICA<br>ES UN <em>JUEGO</em></h1>
+      <p class="copy">Seis pistas, seis cartuchos. Pulsa el botón, elige un cartucho y sube el nivel de tu biblioteca.</p>
+      <div class="acciones"><button id="explorar">Explorar cartuchos →</button><button class="sec">Buscar música</button></div>
+    </div>
+    <div class="arcade">
+      <button class="boton-jugar" id="jugar">PULSA<br>PLAY</button>
+      <div class="cara"><span class="ojos"><i></i><i></i></span><span id="estado">EN ESPERA</span><span class="eq"><i></i><i></i><i></i><i></i></span></div>
+    </div>
+  </div>
+  <div class="seccion">
+    <div class="filtros" id="filtros"><button class="is-active" data-f="todas">TODAS</button><button data-f="pop">POP</button><button data-f="chill">CHILL</button><button data-f="rock">ROCK</button></div>
+    <div class="cartuchos" id="cartuchos"></div>
+  </div>
+  <div class="pie">MOCKUP INTERACTIVO · clic en PLAY y en los cartuchos</div>
+</div>
+<script>
+const pistas=[
+ ['Gurenge','LiSA','pop'],['Lilac','Queen','rock'],['Kaze','Sakura','chill'],
+ ['Aoi','Aimer','pop'],['Hana','Kenshi','rock'],['Yuki','YUI','chill']];
+const caja=document.getElementById('cartuchos');
+function render(f='todas'){
+  caja.innerHTML='';
+  pistas.filter(p=>f==='todas'||p[2]===f).forEach((p,i)=>{
+    const el=document.createElement('article');
+    el.className='cartucho'; el.dataset.id=i;
+    el.innerHTML=`<div class="tapa">${['★','♪','✦','☻','✿','♫'][i]}</div><strong>${p[0]}</strong><small>${p[1]} · ${p[2].toUpperCase()}</small>`;
+    el.addEventListener('click',()=>{
+      document.querySelectorAll('.cartucho').forEach(c=>c.classList.remove('is-selected'));
+      el.classList.add('is-selected');
+      document.getElementById('estado').textContent='CARGANDO: '+p[0];
+      document.body.classList.add('is-playing');
+    });
+    caja.appendChild(el);
+  });
+}
+render();
+document.getElementById('filtros').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#filtros button').forEach(b=>b.classList.remove('is-active'));
+  e.target.classList.add('is-active'); render(e.target.dataset.f);
+});
+document.getElementById('jugar').addEventListener('click',()=>{
+  const activo=document.body.classList.toggle('is-playing');
+  const b=document.getElementById('jugar');
+  b.innerHTML=activo?'PAUSA<br>⏸':'PULSA<br>PLAY';
+  document.getElementById('estado').textContent=activo?'SONANDO':'EN ESPERA';
+});
+document.getElementById('explorar').addEventListener('click',()=>document.querySelector('.cartuchos').scrollIntoView({behavior:'smooth'}));
+</script>
+</body>
+</html>

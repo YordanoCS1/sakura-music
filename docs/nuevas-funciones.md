@@ -59,7 +59,7 @@ transición `t-estudio`. Paleta: grafito `#15181a`, panel `#1d2226`, ámbar
 `#f0a23c`, verde LED `#7ee081` y texto `#f2ede6`, con tipografía monospace.
 Mantiene `data-theme="space"` fijo y aplica también `data-skin="space"`. Sumó
 los snapshots `space-home-win32.png` y `space-library-win32.png` y el badge
-**PROPIO** en la galería. Los 19 temas oficiales son propios: `LibraryTab` y
+**PROPIO** en la galería. Los 21 temas oficiales son propios: `LibraryTab` y
 `ZenTopNav` quedan como fallback para temas importados.
 
 ## Cinco temas nuevos con biblioteca propia

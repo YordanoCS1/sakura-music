@@ -3,7 +3,7 @@
 Guía práctica para sumar una apariencia nueva a Sakura Music. La regla central
 es la del [ADR 0019](adr/0019-temas-propios-estructurales.md), ampliada en el
 [ADR 0022](adr/0022-cinco-temas-con-biblioteca-propia.md): **un tema propio no es
-una paleta nueva, es una estructura nueva**. Hay 19 temas oficiales y ninguno
+una paleta nueva, es una estructura nueva**. Hay 21 temas oficiales y ninguno
 puede reutilizar la biblioteca de otro con otro color.
 
 Si el objetivo es sólo probar colores, use el generador de temas de

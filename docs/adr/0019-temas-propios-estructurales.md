@@ -64,3 +64,11 @@ El glifo del splash y el logo de la nav comparten
 > `vinilo` y `karesansui`, con Home y biblioteca de estructura propia, por lo que
 > hoy son **19 temas propios**. Las cifras anteriores se conservan como parte del
 > histórico de la decisión.
+
+---
+
+> **Actualización (2026-11-30):** el catálogo pasó de 19 a **21 temas propios**.
+> Kawaii fue rediseñado como reproductor-tamagotchi y se sumaron dos temas nuevos:
+> `arcade` (máquina de jugar con cartuchos) y `zine` (fanzine de recortes con
+> tipografía gigante), ambos con Home y biblioteca propios. Las cifras anteriores
+> se conservan como parte del histórico de la decisión.

@@ -180,7 +180,9 @@ export type ThemeMode =
   | 'loto'
   | 'ukiyo'
   | 'vinilo'
-  | 'karesansui';
+  | 'karesansui'
+  | 'arcade'
+  | 'zine';
 
 export interface ThemeOption {
   id: string;

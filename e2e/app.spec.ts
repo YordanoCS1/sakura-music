@@ -500,7 +500,20 @@ test('los temas propios usan vistas propias sin el selector de 9 vistas', async 
     { id: 'samurai', nombre: 'Samurái' },
     { id: 'kawaii', nombre: 'Kawaii' },
     { id: 'manga', nombre: 'Manga' },
+    { id: 'arcade', nombre: 'Kawaii Arcade' },
+    { id: 'zine', nombre: 'Zine Pastel' },
   ];
+  const homeDe = (id: string) =>
+    (({ kawaii: 'tama-home', arcade: 'arcade-home', zine: 'zine-home' }) as Record<string, string>)[
+      id
+    ] ?? `${id}-home`;
+  const libDe = (id: string) =>
+    (
+      ({ kawaii: 'sakura-library', arcade: 'sakura-library', zine: 'sakura-library' }) as Record<
+        string,
+        string
+      >
+    )[id] ?? `${id}-library`;
 
   for (const tema of temas) {
     await page.getByRole('tab', { name: /Ajustes/ }).click();
@@ -512,11 +525,11 @@ test('los temas propios usan vistas propias sin el selector de 9 vistas', async 
     await expect(page.locator('.titlebar-brand-badge')).toContainText(tema.nombre);
 
     await page.getByRole('tab', { name: /Inicio/ }).click();
-    await expect(page.locator(`.${tema.id}-home`)).toBeVisible();
+    await expect(page.locator(`.${homeDe(tema.id)}`)).toBeVisible();
     await expect(page.locator('.lt-view-select')).toBeHidden();
 
     await page.getByRole('tab', { name: /Biblioteca/ }).click();
-    await expect(page.locator(`.${tema.id}-library`)).toBeVisible();
+    await expect(page.locator(`.${libDe(tema.id)}`)).toBeVisible();
     await expect(page.locator('.lt-view-select')).toBeHidden();
     await expect(page.getByRole('button', { name: /Todas juntas/ })).toBeVisible();
     await expect(page.getByRole('button', { name: /Edición en lote/ })).toBeVisible();
@@ -857,19 +870,22 @@ test('la galería de temas aplica una apariencia', async ({ page }) => {
 
   const galeria = page.getByRole('dialog', { name: 'Galería de temas' });
   await expect(galeria).toBeVisible();
-  await expect(galeria.locator('.galeria-tema')).toHaveCount(19);
+  await expect(galeria.locator('.galeria-tema')).toHaveCount(21);
   await galeria.locator('.galeria-tema', { hasText: 'Manga' }).click();
   await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', 'manga');
   await expect(galeria).toHaveCount(0);
 });
 
-test('los cinco temas nuevos conservan home y biblioteca propias', async ({ page }) => {
+test('los ocho temas nuevos conservan home y biblioteca propias', async ({ page }) => {
   const temas = [
     { id: 'sakura', home: '.sakura-home', lib: '.sakura-library' },
     { id: 'loto', home: '.loto-triptico-home', lib: '.loto-library' },
     { id: 'ukiyo', home: '.ukiyo-ola-home', lib: '.ukiyo-library' },
     { id: 'vinilo', home: '.vinilo-3d-home', lib: '.vinilo-library' },
     { id: 'karesansui', home: '.karesansui-home', lib: '.karesansui-library' },
+    { id: 'kawaii', home: '.tama-home', lib: '.sakura-library' },
+    { id: 'arcade', home: '.arcade-home', lib: '.sakura-library' },
+    { id: 'zine', home: '.zine-home', lib: '.sakura-library' },
   ];
   for (const tema of temas) {
     await page.addInitScript((id) => localStorage.setItem('sakura_theme', id), tema.id);
