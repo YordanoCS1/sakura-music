@@ -5,6 +5,9 @@ Todos los cambios destacables de este proyecto se registran aquí. El formato si
 ## [2.0.0] - 2026-11-25
 
 ### Cambiado
+- **Hardening de Rust**: se eliminaron los cinco `unwrap()` de producción (cuatro en `scanner.rs` y uno en `lib.rs`) usando `ok_or_else` y `unwrap_or_else`, para que los archivos sin tags o las rutas sin padre devuelvan error en vez de abortar. Se agregaron dos tests con un MP3 sin etiquetas y un archivo corrupto: 57 tests Rust en `sakura_desktop_lib` (antes 55).
+- **Snapshots de los cinco temas nuevos**: `visuals.spec.ts` pasa de 8 a 13 temas, con `*-home-win32.png` y `*-library-win32.png` para Sakura, Loto, Ukiyo, Vinilo y Karesansui. Los 13 snapshots pasan sin diferencias.
+- **`ThemeLibrary.tsx` partido por tema**: los cinco temas nuevos viven ahora en `src/components/library/ThemesNuevos.tsx` y `ThemeLibrary` sólo los invoca. El archivo pasa de 1.601 a 1.195 líneas y el nuevo módulo tiene 511; el CSS y el markup no cambiaron (verificado por los 13 snapshots).
 - **Sólo Música y Álbumes**: se quitaron las categorías *Artistas*, *Listas* y *Físico* junto con su lógica de agrupación, favoritos y chips de formato. La vista queda con dos pestañas, dos columnas y la selección de grupos de álbumes intacta. Verificado: 2 categorías y 3 grupos al elegir *Álbumes*.
 - **Grupos visibles en la vista woodland**: se compactó la portada de las tarjetas de álbum/artista para que el enlace *Ver grupo →* quede por encima del reproductor; antes quedaba tapado y parecía que la opción no existía.
 - **Selección de grupos en la biblioteca woodland**: al elegir *Álbumes* o *Artistas* ahora se puede abrir un grupo y ver sus pistas, con un botón *← Todos los álbumes/artistas* para volver. Las tarjetas de grupo muestran *Ver grupo →* y el título de la sección pasa a ser el nombre del grupo. Verificado: 3 álbumes → 4 pistas en el primero y regreso a los 3 grupos.

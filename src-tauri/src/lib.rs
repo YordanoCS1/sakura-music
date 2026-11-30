@@ -1195,7 +1195,13 @@ fn guardar_imagen(
         (destino, "la carpeta elegida")
     } else if !probe.as_os_str().is_empty() && std::fs::write(&probe, b"ok").is_ok() {
         let _ = std::fs::remove_file(&probe);
-        (probe.parent().unwrap().to_path_buf(), "Descargas")
+        (
+            probe
+                .parent()
+                .unwrap_or_else(|| Path::new("."))
+                .to_path_buf(),
+            "Descargas",
+        )
     } else {
         let alternativa = paths::ensure_data_dir().join("exports");
         std::fs::create_dir_all(&alternativa)

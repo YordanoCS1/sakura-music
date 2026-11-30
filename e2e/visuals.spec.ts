@@ -81,6 +81,11 @@ for (const tema of [
   'moonlit',
   'ledger',
   'manga',
+  'sakura',
+  'loto',
+  'ukiyo',
+  'vinilo',
+  'karesansui',
 ]) {
   test(`${tema}: home y biblioteca`, async ({ page }) => {
     await page.addInitScript((t) => localStorage.setItem('sakura_theme', t), tema);

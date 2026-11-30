@@ -351,17 +351,16 @@ pub fn update_track_tags(
         .map_err(|e| format!("Error al leer tags: {}", e))?;
 
     // Un archivo sin tags no tiene bloque que editar: crear el del tipo detectado.
-    let tag = match tagged_file.primary_tag_mut() {
-        Some(primary) => primary,
-        None => {
-            if tagged_file.first_tag_mut().is_some() {
-                tagged_file.first_tag_mut().unwrap()
-            } else {
-                tagged_file.insert_tag(lofty::tag::Tag::new(tag_type));
-                tagged_file.primary_tag_mut().unwrap()
-            }
-        }
-    };
+    // Se comprueba con lambdas inmutables para no solapar préstamos mutables.
+    if tagged_file.primary_tag().is_none() && tagged_file.first_tag().is_none() {
+        tagged_file.insert_tag(lofty::tag::Tag::new(tag_type));
+    }
+    let tag = if tagged_file.primary_tag().is_some() {
+        tagged_file.primary_tag_mut()
+    } else {
+        tagged_file.first_tag_mut()
+    }
+    .ok_or_else(|| "No se pudo obtener el bloque de tags del archivo".to_string())?;
 
     // 3. Aplicar campos de texto: se conserva el criterio de la v1 en Python,
     // pero escribiendo los tipos nativos de Lofty en vez de cadenas.
@@ -536,15 +535,22 @@ pub fn update_batch_tags(
             }
         };
 
-        let tag = match tagged_file.primary_tag_mut() {
-            Some(primary) => primary,
+        if tagged_file.primary_tag().is_none() && tagged_file.first_tag().is_none() {
+            tagged_file.insert_tag(lofty::tag::Tag::new(tag_type));
+        }
+        let tag = if tagged_file.primary_tag().is_some() {
+            tagged_file.primary_tag_mut()
+        } else {
+            tagged_file.first_tag_mut()
+        };
+        let tag = match tag {
+            Some(tag) => tag,
             None => {
-                if tagged_file.first_tag_mut().is_some() {
-                    tagged_file.first_tag_mut().unwrap()
-                } else {
-                    tagged_file.insert_tag(lofty::tag::Tag::new(tag_type));
-                    tagged_file.primary_tag_mut().unwrap()
-                }
+                errors.push(format!(
+                    "{}: no se pudo obtener el bloque de tags",
+                    path_str
+                ));
+                continue;
             }
         };
 
@@ -709,6 +715,94 @@ mod tests {
         let decoded = image::open(&thumb_path).unwrap();
         assert!(decoded.width() <= 256 && decoded.height() <= 256);
 
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    fn dir_temporal(nombre: &str) -> std::path::PathBuf {
+        let dir = std::env::current_dir()
+            .unwrap()
+            .join("target")
+            .join("test-tmp")
+            .join(format!(
+                "sakura-hardening-{}-{}-{}",
+                nombre,
+                std::process::id(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_nanos()
+            ));
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    /// Un MP3 sin bloque ID3: el código debe crear el tag en vez de hacer panic.
+    #[test]
+    fn edita_tags_de_archivo_sin_etiquetas() {
+        let dir = dir_temporal("sin-tags");
+        let ruta = dir.join("sin-tags.mp3");
+        let mut frame = vec![0u8; 417];
+        frame[0] = 0xff;
+        frame[1] = 0xfb;
+        frame[2] = 0x90;
+        frame[3] = 0x64;
+        std::fs::write(&ruta, frame.repeat(8)).unwrap();
+
+        let resultado = update_track_tags(
+            ruta.to_str().unwrap(),
+            "Flor".to_string(),
+            "LiSA".to_string(),
+            "Álbum".to_string(),
+            None,
+            None,
+            None,
+            None,
+            None,
+            false,
+        );
+
+        assert!(
+            resultado.is_ok(),
+            "debió crear el bloque: {:?}",
+            resultado.err()
+        );
+        assert_eq!(resultado.unwrap().title, "Flor");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Un archivo que no es audio debe devolver error, nunca abortar el proceso.
+    #[test]
+    fn archivo_corruptor_devuelve_error_sin_panicar() {
+        let dir = dir_temporal("corrupto");
+        let ruta = dir.join("roto.mp3");
+        std::fs::write(&ruta, b"esto no es audio").unwrap();
+
+        let individual = update_track_tags(
+            ruta.to_str().unwrap(),
+            "Flor".to_string(),
+            "LiSA".to_string(),
+            "Álbum".to_string(),
+            None,
+            None,
+            None,
+            None,
+            None,
+            false,
+        );
+        assert!(individual.is_err());
+
+        let lote = update_batch_tags(
+            vec![ruta.to_str().unwrap().to_string()],
+            Some("LiSA".to_string()),
+            None,
+            None,
+            None,
+            None,
+            None,
+            false,
+        );
+        assert!(lote.updated.is_empty());
+        assert_eq!(lote.errors.len(), 1);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }
