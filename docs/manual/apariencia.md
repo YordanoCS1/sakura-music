@@ -17,9 +17,9 @@ ajustes, diálogos y transiciones propios**, igual que Estudio: no se limitan a
 recolorear la interfaz. El selector base queda fijo en `data-theme='space'` y cada tema se
 aplica con `data-skin` (en Estudio, `data-skin="space"`).
 
-El tema **Árbol de Sakura** usa una fotografía real de un cerezo en flor
-(`public/images/sakura-tree.jpg`, *Japanese Cherry Blossom Tree* de Kurt Kaiser,
-CC0 / dominio público), almacenada localmente para que la app funcione sin red.
+El tema **Árbol de Sakura** dibuja su cerezo en SVG, sin fotografía. Las flores
+de cinco pétalos y la tipografía variable se sirven desde el propio repo, así
+que la app funciona sin red y el tema se puede recolorear con tokens.
 
 `LibraryTab` y
 `ZenTopNav` siguen en el código como fallback para temas importados.
@@ -39,7 +39,7 @@ CC0 / dominio público), almacenada localmente para que la app funcione sin red.
 | **Samurái** | Lacado rojo, acero y oro, con líneas de armadura y sellos. |
 | **Kawaii** | Pastel, ternura y caritas, con formas redondeadas y colores dulces. |
 | **Manga** | Viñetas, tinta y screentone. Papel `#fbfaf7`, tinta `#101010` y un acento rojo `#d62828`. El Inicio es una portada de revista (`第 01 話`, globo de diálogo, sello 開 y línea de tiempo) y la biblioteca son páginas de viñetas con tramado halftone, globo con el título, tag **GO!** y carátulas en blanco y negro. La cabecera es negra con el glifo 漫 y la navegación lleva kanji sobre cuadrado rojo; también tiene estilo propio en Ajustes, panel "Ahora suena", playlists, paleta ⌘K, modales de metadatos, splash y transición de página `t-manga`. |
-| **Sakura** | Anillos de crecimiento: un anillo por canción con una flor de cinco pétalos que lleva la carátula en el centro; el núcleo marca la pista más reciente. El hero conserva la foto real del cerezo. |
+| **Sakura** | Réplica de la skin *Woodland Illustration*: barra de búsqueda, bloque *Bloom* a la izquierda, cerezo con librero a la derecha, cinco categorías enmarcadas y tarjetas de pistas. Incluye búsqueda local y filtro por sección. Sin fotografía. |
 | **Loto Imperial** | Tríptico de seda carmesí y oro: aletas laterales con kanji 蓮, rollos con varillas doradas y sellos. |
 | **La Gran Ola** | Rollo lateral de estampas apaisadas con ola SVG, cartucho de título y sello rojo 波. Se desliza en horizontal. |
 | **Tocadiscos 3D** | Estantería analógica: fundas inclinadas, discos que asoman al pasar el mouse, etiqueta *● SONANDO* y plato giratorio con la pista activa. |

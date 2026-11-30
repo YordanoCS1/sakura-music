@@ -64,6 +64,7 @@ importa al final de `App.css`. Como en el ADR 0019, `data-theme` sigue fijo en
 ---
 
 > **Nota (2026-11-26):** la biblioteca de `sakura` se rediseñó después de esta
-> decisión: pasó del jardín en zigzag a **anillos de crecimiento por canción**,
-> con un anillo y una flor por pista en vez de una rama. La metáfora del cerezo
-> y la foto real del hero se conservan.
+> decisión: pasó del jardín en zigzag a una **biblioteca woodland ilustrada**:
+> rama de cerezo dibujada sobre fondo oscuro y tarjetas enmarcadas en oro.
+> El hero cambió la foto por un cerezo dibujado en SVG. La decisión original
+> se conserva; el ADR no se reescribe.

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>02 · Precision Studio Sakura</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; overflow: hidden; font-family: 'Segoe UI', system-ui, sans-serif; background: #fcf9fa; color: #1f1118; display: flex; flex-direction: column; }
+    .bar { height: 54px; border-bottom: 1px solid #eedce4; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; background: #fff; }
+    .chips { display: flex; gap: 6px; }
+    .chips button { border: 1px solid #ead3dd; background: #fff; padding: 5px 12px; border-radius: 8px; font-size: 12px; color: #6e3f52; cursor: pointer; }
+    .chips button.on { background: #1f1118; color: #fff; border-color: #1f1118; }
+    .wrap { flex: 1; overflow: auto; padding: 26px 40px; max-width: 1100px; width: 100%; margin: 0 auto; }
+    .head { display: grid; grid-template-columns: 40px 1.6fr 1fr 90px 70px; padding: 8px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #9c6a7d; border-bottom: 1px solid #eedce4; }
+    .tr { display: grid; grid-template-columns: 40px 1.6fr 1fr 90px 70px; align-items: center; padding: 11px 14px; border-bottom: 1px solid #f6eaef; font-size: 13px; cursor: pointer; }
+    .tr:hover { background: #fff0f6; }
+    .tr.on { background: #ffe4ef; color: #b81d59; font-weight: 600; }
+    .tr .t { display: flex; align-items: center; gap: 12px; }
+    .sq { width: 34px; height: 34px; border-radius: 6px; background: linear-gradient(135deg, #ff70a6, #d6306c); flex: none; }
+    .mono { font-family: Consolas, monospace; font-size: 12px; color: #8c5a6d; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <strong style="font-size:15px">Biblioteca</strong>
+      <span class="mono" style="background:#fdf2f6;padding:3px 8px;border-radius:6px;color:#d6306c">142 pistas</span>
+    </div>
+    <div class="chips">
+      <button class="on">Todo</button><button>Carpetas</button><button>Favoritas</button><button>Edición en lote</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="head"><span>#</span><span>Título / Artista</span><span>Álbum</span><span>Formato</span><span>Dur.</span></div>
+    <div class="tr on"><span class="mono">01</span><div class="t"><div class="sq"></div><div><div>Sakura Biyori</div><div style="font-size:11px;opacity:.75">Mai Hoshino</div></div></div><span>Primavera 2026</span><span class="mono">FLAC</span><span class="mono">4:18</span></div>
+    <div class="tr"><span class="mono">02</span><div class="t"><div class="sq"></div><div><div>Midnight Pretenders</div><div style="font-size:11px;color:#8c5a6d">Tomoko Aran</div></div></div><span>Fuyukukan</span><span class="mono">FLAC</span><span class="mono">5:45</span></div>
+    <div class="tr"><span class="mono">03</span><div class="t"><div class="sq"></div><div><div>Idol</div><div style="font-size:11px;color:#8c5a6d">YOASOBI</div></div></div><span>The Book 3</span><span class="mono">OPUS</span><span class="mono">3:33</span></div>
+    <div class="tr"><span class="mono">04</span><div class="t"><div class="sq"></div><div><div>Haru</div><div style="font-size:11px;color:#8c5a6d">Yorushika</div></div></div><span>Frieren OST</span><span class="mono">FLAC</span><span class="mono">4:25</span></div>
+    <div class="tr"><span class="mono">05</span><div class="t"><div class="sq"></div><div><div>Stay With Me</div><div style="font-size:11px;color:#8c5a6d">Miki Matsubara</div></div></div><span>Pocket Park</span><span class="mono">MP3</span><span class="mono">5:12</span></div>
+  </main>
+</body>
+</html>

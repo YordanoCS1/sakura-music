@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>4 diseños modernos · Biblioteca Sakura (sin foto)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 36px; background: #0c0a0d; color: #f7f2f5; font-family: 'Segoe UI', system-ui, sans-serif; }
+    header { max-width: 1280px; margin: 0 auto 28px; }
+    h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.02em; }
+    p { margin: 0; color: #a899a3; font-size: 14px; }
+    .grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 24px; }
+    .card { display: block; text-decoration: none; color: inherit; border: 1px solid #2b2128; border-radius: 16px; overflow: hidden; background: #151116; transition: transform .2s, border-color .2s; }
+    .card:hover { transform: translateY(-5px); border-color: #ff5e99; }
+    .vista { position: relative; height: 270px; overflow: hidden; background: #000; }
+    .vista iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 720px; border: 0; transform: scale(0.385); transform-origin: top left; pointer-events: none; }
+    .pie { padding: 16px 20px; }
+    .pie strong { display: block; font-size: 16px; margin-bottom: 4px; color: #ffe4ef; }
+    .pie small { color: #a899a3; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>✨ 4 diseños modernos para Biblioteca Sakura (sin foto)</h1>
+    <p>Limpios, actuales, sin imágenes de fondo ni adornos recargados. Hacé clic en cualquiera para verlo en grande.</p>
+  </header>
+  <div class="grid">
+    <a class="card" href="01-spatial-glass.html" target="_blank">
+      <div class="vista"><iframe src="01-spatial-glass.html" loading="lazy"></iframe></div>
+      <div class="pie"><strong>01 · Spatial Glass (macOS / Apple Music)</strong><small>Sidebar de cristal + lista limpia con carátulas nítidas y onda activa</small></div>
+    </a>
+    <a class="card" href="02-linear-sakura.html" target="_blank">
+      <div class="vista"><iframe src="02-linear-sakura.html" loading="lazy"></iframe></div>
+      <div class="pie"><strong>02 · Precision Studio (Estilo Linear)</strong><small>Minimalismo extremo: bordes de 1px, tipografía monoespaciada y ultra limpio</small></div>
+    </a>
+    <a class="card" href="03-yozakura-mesh.html" target="_blank">
+      <div class="vista"><iframe src="03-yozakura-mesh.html" loading="lazy"></iframe></div>
+      <div class="pie"><strong>03 · Yozakura Mesh (Oscuro Iridescente)</strong><small>Obsidiana + malla rosa/violeta, tarjeta "Sonando" a la izquierda y grilla a la derecha</small></div>
+    </a>
+    <a class="card" href="04-neo-editorial.html" target="_blank">
+      <div class="vista"><iframe src="04-neo-editorial.html" loading="lazy"></iframe></div>
+      <div class="pie"><strong>04 · Neo-Editorial Tokio</strong><small>Álbumes destacados arriba + lista compacta de 2 columnas abajo</small></div>
+    </a>
+  </div>
+</body>
+</html>

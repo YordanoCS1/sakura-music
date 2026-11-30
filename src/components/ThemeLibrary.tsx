@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { CSSProperties, MouseEvent } from 'react';
 import { ChevronLeft, Folder, FolderOpen, Layers, Pencil, Trash2 } from 'lucide-react';
 import type { FolderExplorerData, ScannedTrack, ThemeMode } from '../types';
@@ -49,6 +50,9 @@ export default function ThemeLibrary({
   onRequestDelete,
   onOpenBatch,
 }: ThemeLibraryProps) {
+  const [seccionSakura, setSeccionSakura] = useState('Música');
+  const [consultaSakura, setConsultaSakura] = useState('');
+  const [grupoSakura, setGrupoSakura] = useState<string | null>(null);
   if (
     theme !== 'sumie' &&
     theme !== 'byobu' &&
@@ -1036,93 +1040,245 @@ export default function ThemeLibrary({
   }
 
   if (theme === 'sakura') {
+    const categorias = [
+      ['Música', '♪'],
+      ['Álbumes', '▤'],
+    ];
     const activa = vistaTracks.find((t) => t.id === activeTrack?.id) ?? vistaTracks[0];
-    return (
-      <div className="sakura-library">
-        <section className="sakura-hero">
-          <div className="sakura-hero-foto" aria-hidden="true" />
-          <div className="sakura-hero-texto">
-            <span className="sakura-hero-kicker">桜 · HANAMI ROOM</span>
-            <h1>Biblioteca Primaveral</h1>
-            <p>{total} flores en tu jardín ·cada pista florece bajo el cerezo.</p>
-            <div className="sakura-hero-nav">{navCarpetas}</div>
-          </div>
-          {activa && (
-            <div className="sakura-hero-medallon">
-              <span className="sakura-petalos" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
+    const coincidentes = vistaTracks.filter((t) =>
+      `${t.title} ${t.artist} ${t.album}`.toLowerCase().includes(consultaSakura.toLowerCase()),
+    );
+    const agrupar = (clave: (t: ScannedTrack) => string) => {
+      const mapa = new Map<string, ScannedTrack[]>();
+      for (const t of coincidentes) {
+        const k = clave(t) || 'Sin datos';
+        mapa.set(k, [...(mapa.get(k) ?? []), t]);
+      }
+      return [...mapa.entries()];
+    };
+    const esGrupo = seccionSakura === 'Álbumes';
+    const grupos = esGrupo ? agrupar((t) => t.album) : [];
+    const lista = coincidentes;
+
+    const portada = (track: ScannedTrack) =>
+      track.cover_url ? (
+        <img src={getCoverSrc(track.cover_url)} alt="" loading="lazy" />
+      ) : (
+        <span className="sakura-mock-portada-flor" aria-hidden="true">
+          桜
+        </span>
+      );
+
+    const tarjeta = (track: ScannedTrack, i: number) => (
+      <article
+        key={track.id}
+        data-track-id={track.id}
+        className={`sakura-mock-card ${activeTrack?.id === track.id ? 'is-active' : ''}`}
+      >
+        <button
+          type="button"
+          onClick={() => onPlayTrack(track)}
+          onDoubleClick={() => onPresentTrack?.(track)}
+        >
+          <span className="sakura-mock-portada">{portada(track)}</span>
+          {activeTrack?.id === track.id && (
+            <span className="sakura-mock-estado">
+              {isPlaying ? '⏸ SONANDO' : '▶ SELECCIONADA'}
+              <span className="sakura-mock-progreso">
                 <i />
               </span>
-              {activa.cover_url ? (
-                <img src={getCoverSrc(activa.cover_url)} alt="" />
-              ) : (
-                <span aria-hidden="true">桜</span>
-              )}
-              <small>{activa.title}</small>
-            </div>
+            </span>
           )}
-        </section>
+          <strong>
+            {String(i + 1).padStart(2, '0')} · {track.title}
+          </strong>
+          <small>
+            {track.artist} · {track.album}
+          </small>
+        </button>
+        <div className="sakura-mock-acc">{acciones(track)}</div>
+      </article>
+    );
 
-        {selectorCarpetas}
-        {vistaTracks.length === 0 ? (
-          vacio
-        ) : (
-          <div className="sakura-jardin">
-            {vistaTracks.map((track, i) => (
-              <article
-                key={track.id}
-                data-track-id={track.id}
-                className={`sakura-flor ${activeTrack?.id === track.id ? 'is-active' : ''}`}
-                style={
-                  {
-                    '--flor': i,
-                    '--ang': `${(i * 47) % 360}deg`,
-                    '--radio': `${70 + (i % 12) * 24}px`,
-                  } as React.CSSProperties
-                }
+    return (
+      <div className="sakura-library">
+        <div className="sakura-mock-panel">
+          <div className="sakura-mock-top">
+            <div className="sakura-mock-search">
+              <span aria-hidden="true">⌕</span>
+              <input
+                type="search"
+                value={consultaSakura}
+                onChange={(e) => setConsultaSakura(e.target.value)}
+                placeholder="Filtrar esta vista"
+                aria-label="Filtrar la biblioteca"
+              />
+            </div>
+            <span className="sakura-mock-count">{total} pistas</span>
+          </div>
+
+          <div className="sakura-mock-escena">
+            <aside className="sakura-mock-bloom">
+              <span className="sakura-mock-mini">{activa ? portada(activa) : '桜'}</span>
+              <span className="sakura-mock-kicker">BLOOM</span>
+              <p>
+                Cherry blossom aesthetic. Un jardín nocturno con {total} pistas listas para
+                florecer.
+              </p>
+              <button type="button" onClick={onShowAll}>
+                Moodboard →
+              </button>
+            </aside>
+            <aside className="sakura-mock-arbol" aria-hidden="true">
+              <svg viewBox="0 0 560 300" role="presentation">
+                <defs>
+                  <g id="sakura-mock-flor">
+                    <ellipse cx="0" cy="-7" rx="4.5" ry="7.5" fill="#ffc4dd" />
+                    <ellipse
+                      cx="0"
+                      cy="-7"
+                      rx="4.5"
+                      ry="7.5"
+                      fill="#ffd9e8"
+                      transform="rotate(72)"
+                    />
+                    <ellipse
+                      cx="0"
+                      cy="-7"
+                      rx="4.5"
+                      ry="7.5"
+                      fill="#ffc4dd"
+                      transform="rotate(144)"
+                    />
+                    <ellipse
+                      cx="0"
+                      cy="-7"
+                      rx="4.5"
+                      ry="7.5"
+                      fill="#ffd9e8"
+                      transform="rotate(216)"
+                    />
+                    <ellipse
+                      cx="0"
+                      cy="-7"
+                      rx="4.5"
+                      ry="7.5"
+                      fill="#ffc4dd"
+                      transform="rotate(288)"
+                    />
+                    <circle r="2.5" fill="#fff" />
+                  </g>
+                </defs>
+                <g className="sakura-mock-librero">
+                  <rect x="300" y="40" width="250" height="250" rx="6" />
+                  <path d="M300 120 H550 M300 200 H550" />
+                  <g className="sakura-mock-libros">
+                    <rect x="316" y="58" width="14" height="58" />
+                    <rect x="334" y="64" width="10" height="52" />
+                    <rect x="348" y="54" width="16" height="62" />
+                    <rect x="368" y="68" width="12" height="48" />
+                    <rect x="420" y="60" width="13" height="56" />
+                    <rect x="438" y="66" width="9" height="50" />
+                    <rect x="452" y="56" width="15" height="60" />
+                    <rect x="316" y="140" width="12" height="56" />
+                    <rect x="332" y="148" width="16" height="48" />
+                    <rect x="352" y="136" width="10" height="60" />
+                    <rect x="430" y="142" width="14" height="54" />
+                    <rect x="448" y="150" width="10" height="46" />
+                  </g>
+                </g>
+                <g className="sakura-mock-ramas">
+                  <path d="M210 300 C205 230 190 190 165 150" />
+                  <path d="M190 210 C145 170 105 150 65 130" />
+                  <path d="M165 150 C135 110 110 85 80 55" />
+                  <path d="M165 150 C215 110 255 85 300 65" />
+                  <path d="M210 300 C255 250 290 225 340 205" />
+                </g>
+                <g className="sakura-mock-flores">
+                  {[
+                    [165, 150],
+                    [135, 115],
+                    [105, 85],
+                    [80, 55],
+                    [65, 130],
+                    [110, 145],
+                    [300, 65],
+                    [260, 85],
+                    [225, 105],
+                    [340, 205],
+                    [300, 220],
+                    [255, 235],
+                    [190, 210],
+                    [210, 250],
+                    [120, 180],
+                    [245, 145],
+                  ].map(([x, y], i) => (
+                    <use key={i} href="#sakura-mock-flor" x={x} y={y} />
+                  ))}
+                </g>
+              </svg>
+            </aside>
+          </div>
+
+          <div className="sakura-mock-categorias">
+            {categorias.map(([nombre, icono]) => (
+              <button
+                key={nombre}
+                type="button"
+                className={seccionSakura === nombre ? 'is-activo' : ''}
+                onClick={() => {
+                  setSeccionSakura(nombre);
+                  setGrupoSakura(null);
+                }}
               >
-                <button
-                  type="button"
-                  className="sakura-flor-btn"
-                  onClick={() => onPlayTrack(track)}
-                  onDoubleClick={() => onPresentTrack?.(track)}
-                >
-                  <span className="sakura-flor-cover">
-                    {/* Los pétalos son decoración: sólo se renderizan en la
-                        primera fila para no crear miles de nodos animados. */}
-                    {i < 12 && (
-                      <span className="sakura-petalos" aria-hidden="true">
-                        <i />
-                        <i />
-                        <i />
-                        <i />
-                        <i />
-                      </span>
-                    )}
-                    {track.cover_url ? (
-                      <img src={getCoverSrc(track.cover_url)} alt="" />
-                    ) : (
-                      <span className="sakura-flor-mark" aria-hidden="true">
-                        桜
-                      </span>
-                    )}
-                  </span>
-                  <span className="sakura-flor-info">
-                    <small className="sakura-flor-num">FLOR {String(i + 1).padStart(2, '0')}</small>
-                    <strong>{track.title}</strong>
-                    <small className="sakura-flor-sub">
-                      {track.artist} · {track.album} · {track.duration_str}
-                    </small>
-                  </span>
-                </button>
-                <div className="sakura-flor-acc">{acciones(track)}</div>
-              </article>
+                <span className="sakura-mock-marco" aria-hidden="true">
+                  {icono}
+                </span>
+                <small>{nombre}</small>
+              </button>
             ))}
           </div>
-        )}
+
+          <div className="sakura-mock-seccion">
+            <div className="sakura-mock-titulo-seccion">
+              <h2>{grupoSakura ?? seccionSakura}</h2>
+              {grupoSakura && (
+                <button type="button" onClick={() => setGrupoSakura(null)}>
+                  ← Todos los {seccionSakura.toLowerCase()}
+                </button>
+              )}
+            </div>
+            {esGrupo ? (
+              grupos.length === 0 ? (
+                vacio
+              ) : grupoSakura ? (
+                <div className="sakura-mock-cards">
+                  {(grupos.find(([nombre]) => nombre === grupoSakura)?.[1] ?? []).map((t, i) =>
+                    tarjeta(t, i),
+                  )}
+                </div>
+              ) : (
+                <div className="sakura-mock-cards">
+                  {grupos.map(([nombre, items]) => (
+                    <article key={nombre} className="sakura-mock-card sakura-mock-grupo">
+                      <button type="button" onClick={() => setGrupoSakura(nombre)}>
+                        <span className="sakura-mock-portada">{portada(items[0])}</span>
+                        <strong>{nombre}</strong>
+                        <small>{items.length} pistas</small>
+                        <span className="sakura-mock-abrir">Ver grupo →</span>
+                      </button>
+                    </article>
+                  ))}
+                </div>
+              )
+            ) : lista.length === 0 ? (
+              vacio
+            ) : (
+              <div className="sakura-mock-cards">{lista.map(tarjeta)}</div>
+            )}
+          </div>
+          {selectorCarpetas}
+        </div>
       </div>
     );
   }

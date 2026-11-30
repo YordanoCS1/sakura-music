@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>04 · Neo-Editorial Tokio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; overflow: auto; font-family: 'Segoe UI', system-ui, sans-serif; background: #fff8fa; color: #261019; padding: 30px 44px; }
+    .top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #efd6e0; padding-bottom: 16px; margin-bottom: 22px; }
+    .top h1 { font-family: Georgia, serif; font-size: 40px; font-weight: 400; margin: 0; letter-spacing: -.02em; }
+    .destacados { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 26px; }
+    .album { background: #fff; border: 1px solid #f2dce5; border-radius: 18px; padding: 14px; display: flex; gap: 14px; align-items: center; box-shadow: 0 8px 24px rgba(130,40,78,.05); }
+    .album .art { width: 76px; height: 76px; border-radius: 12px; background: linear-gradient(135deg, #ff70a6, #be185d); flex: none; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+    .item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 12px; border-bottom: 1px solid #f7e9ef; }
+    .item:hover { background: #fff0f6; }
+    .item.on { background: #ffe4ef; font-weight: 600; color: #b81d59; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div><small style="color:#d6306c;letter-spacing:.2em;font-weight:700">SAKURA · COLECCIÓN</small><h1>Biblioteca</h1></div>
+    <div style="display:flex;gap:8px;font-size:12px">
+      <span style="background:#261019;color:#fff;padding:7px 14px;border-radius:999px">Todas</span>
+      <span style="background:#fff;border:1px solid #efd6e0;padding:7px 14px;border-radius:999px">Carpetas</span>
+      <span style="background:#fff;border:1px solid #efd6e0;padding:7px 14px;border-radius:999px">Favoritas</span>
+    </div>
+  </header>
+  <section class="destacados">
+    <div class="album"><div class="art"></div><div><small style="color:#d6306c">RECIENTE</small><strong style="display:block">Primavera 2026</strong><small style="color:#7a3b52">Mai Hoshino · 12 pistas</small></div></div>
+    <div class="album"><div class="art"></div><div><small style="color:#d6306c">FAVORITO</small><strong style="display:block">Frieren OST</strong><small style="color:#7a3b52">Evan Call · 24 pistas</small></div></div>
+    <div class="album"><div class="art"></div><div><small style="color:#d6306c">LOSSLESS</small><strong style="display:block">For You (1982)</strong><small style="color:#7a3b52">Tatsuro Yamashita</small></div></div>
+  </section>
+  <section class="cols">
+    <div class="item on"><span>01 · Sakura Biyori — Mai Hoshino</span><small>4:18</small></div>
+    <div class="item"><span>02 · Haru — Yorushika</span><small>4:25</small></div>
+    <div class="item"><span>03 · Sparkle — Tatsuro Yamashita</span><small>4:13</small></div>
+    <div class="item"><span>04 · Suzume — RADWIMPS</span><small>3:58</small></div>
+    <div class="item"><span>05 · Plastic Love — Mariya Takeuchi</span><small>4:53</small></div>
+    <div class="item"><span>06 · Idol — YOASOBI</span><small>3:33</small></div>
+  </section>
+</body>
+</html>

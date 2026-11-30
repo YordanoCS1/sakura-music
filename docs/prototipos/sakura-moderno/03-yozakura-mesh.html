@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>03 · Yozakura Mesh (Oscuro)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; height: 100vh; overflow: hidden; font-family: 'Segoe UI', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 77, 148, .22), transparent 44%),
+        radial-gradient(circle at 82% 78%, rgba(168, 85, 247, .2), transparent 46%),
+        #0b070c;
+      color: #f9eff4; display: grid; grid-template-columns: 330px 1fr; gap: 24px; padding: 28px;
+    }
+    .now {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,130,185,.2); border-radius: 26px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .big-cov { width: 100%; aspect-ratio: 1; border-radius: 18px; background: linear-gradient(135deg, #ff5e99, #7c3aed); box-shadow: 0 20px 44px rgba(255,94,153,.28); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; align-content: start; overflow: auto; }
+    .c {
+      background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.08); border-radius: 18px;
+      padding: 14px; display: flex; align-items: center; gap: 12px; transition: border-color .2s, background .2s; cursor: pointer;
+    }
+    .c:hover, .c.on { background: rgba(255,94,153,.14); border-color: rgba(255,94,153,.65); }
+    .c .th { width: 50px; height: 50px; border-radius: 12px; background: linear-gradient(135deg, #ff7eb3, #9333ea); flex: none; }
+    .c small { color: #b59aa8; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <aside class="now">
+    <div>
+      <small style="color:#ff7eb3;letter-spacing:.18em;font-weight:700">YOZAKURA · SONANDO</small>
+      <div class="big-cov" style="margin:16px 0"></div>
+      <h2 style="margin:0 0 4px;font-size:22px">Sakura Biyori</h2>
+      <p style="margin:0;color:#b59aa8;font-size:13px">Mai Hoshino · FLAC 24-bit</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)">
+      <span style="font-size:12px;color:#b59aa8">2:14 / 4:18</span>
+      <strong style="color:#ff7eb3">◀◀ &nbsp; ⏸ &nbsp; ▶▶</strong>
+    </div>
+  </aside>
+  <main style="display:flex;flex-direction:column;gap:16px;overflow:hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h1 style="margin:0;font-size:26px">Biblioteca Nocturna</h1>
+      <span style="background:rgba(255,94,153,.16);color:#ff9ec4;padding:6px 14px;border-radius:999px;font-size:12px">142 pistas</span>
+    </div>
+    <div class="cards">
+      <div class="c on"><div class="th"></div><div><strong>Sakura Biyori</strong><br><small>Mai Hoshino · 4:18</small></div></div>
+      <div class="c"><div class="th"></div><div><strong>Viento en Yoshino</strong><br><small>Koto Trio · 3:52</small></div></div>
+      <div class="c"><div class="th"></div><div><strong>Night Dancer</strong><br><small>imase · 3:31</small></div></div>
+      <div class="c"><div class="th"></div><div><strong>Yoru ni Kakeru</strong><br><small>YOASOBI · 4:21</small></div></div>
+      <div class="c"><div class="th"></div><div><strong>Haruka</strong><br><small>Aimer · 4:04</small></div></div>
+      <div class="c"><div class="th"></div><div><strong>Lemon</strong><br><small>Kenshi Yonezu · 4:16</small></div></div>
+    </div>
+  </main>
+</body>
+</html>

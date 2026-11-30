@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>02 · Editorial Tokio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; overflow: hidden; font-family: 'Segoe UI', system-ui, sans-serif; background: #fff9fb; color: #2b131e; display: grid; grid-template-columns: 380px 1fr; }
+    .izq { position: relative; padding: 32px; background: #2d111d; color: #fff4f8; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .izq img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; }
+    .izq > * { position: relative; z-index: 2; }
+    .kanji { writing-mode: vertical-rl; font-size: 42px; font-family: Georgia, serif; opacity: .85; align-self: flex-end; }
+    .der { padding: 34px 44px; overflow: auto; }
+    .fila { display: grid; grid-template-columns: 34px 46px 1fr auto auto; gap: 16px; align-items: center; padding: 12px 10px; border-bottom: 1px solid #f2dce5; }
+    .fila:hover { background: #fff0f6; border-radius: 10px; }
+    .fila.on { background: #ffe4ef; border-radius: 10px; }
+    .mini { width: 46px; height: 46px; border-radius: 8px; background: linear-gradient(135deg, #ff7aa8, #c9336d); }
+  </style>
+</head>
+<body>
+  <aside class="izq">
+    <img src="../../../public/images/sakura-tree.jpg" alt="" />
+    <div>
+      <small style="letter-spacing:.22em;color:#ff9ec4">CASA BRUTUS · EDICIÓN SAKURA</small>
+      <h1 style="font-family:Georgia,serif;font-size:38px;font-weight:400;margin:8px 0">Biblioteca Primaveral</h1>
+    </div>
+    <div class="kanji">桜大樹</div>
+    <div style="background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:14px 16px;border-radius:14px">
+      <small style="color:#ffb8d2">SONANDO</small>
+      <div style="font-weight:700;margin-top:2px">Sakura Biyori · Mai Hoshino</div>
+    </div>
+  </aside>
+  <main class="der">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px">
+      <h2 style="margin:0;font-family:Georgia,serif;font-weight:400">Todas las piezas (142)</h2>
+      <span style="font-size:12px;color:#8c4a64">Carpetas · Álbumes · Favoritas</span>
+    </div>
+    <div class="fila on"><span>01</span><div class="mini"></div><div><strong>Sakura Biyori</strong><div style="font-size:12px;color:#8c4a64">Mai Hoshino · Hanami</div></div><span>FLAC</span><span>4:18</span></div>
+    <div class="fila"><span>02</span><div class="mini"></div><div><strong>Viento en Yoshino</strong><div style="font-size:12px;color:#8c4a64">Koto Ensemble · Kioto</div></div><span>OPUS</span><span>3:52</span></div>
+    <div class="fila"><span>03</span><div class="mini"></div><div><strong>Crepúsculo Rosa</strong><div style="font-size:12px;color:#8c4a64">Aoi Piano · Nocturno</div></div><span>FLAC</span><span>4:40</span></div>
+    <div class="fila"><span>04</span><div class="mini"></div><div><strong>Jardín de Ueno</strong><div style="font-size:12px;color:#8c4a64">Haru Quartet · Live</div></div><span>MP3</span><span>3:36</span></div>
+    <div class="fila"><span>05</span><div class="mini"></div><div><strong>Pétalos en el Río</strong><div style="font-size:12px;color:#8c4a64">Sora Ambient · 2026</div></div><span>FLAC</span><span>5:12</span></div>
+  </main>
+</body>
+</html>

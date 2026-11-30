@@ -100,28 +100,86 @@ export default function ThemeHome({
   const portadas = tracks.filter((t) => t.cover_url).slice(0, 8);
 
   if (theme === 'sakura') {
+    const destacada = tracks.find((t) => t.cover_url) ?? tracks[0];
+    const flores = [
+      [150, 170],
+      [215, 120],
+      [290, 150],
+      [360, 105],
+      [420, 155],
+      [185, 235],
+      [260, 205],
+      [335, 230],
+      [400, 215],
+      [245, 270],
+      [320, 285],
+      [375, 265],
+    ];
     return (
-      <div className="sakura-taiju-home">
-        <div className="sakura-taiju-sol" aria-hidden="true" />
-        <div className="sakura-taiju-foto" aria-hidden="true">
-          <img src="/images/sakura-tree.jpg" alt="" />
-          <span className="sakura-taiju-petalos" />
-        </div>
-        <div className="sakura-taiju-copy">
-          <span className="sakura-taiju-eyebrow">桜大樹 · JARDÍN DE CEREZOS EN FLOR</span>
-          <h1>Bajo la lluvia de pétalos</h1>
+      <div className="sakura-home">
+        <div className="sakura-home-copia">
+          <span className="sakura-home-kicker">桜 · HANAMI LOCAL</span>
+          <h1>La primavera de tu música</h1>
           <p>
-            Un cerezo vivo enmarca tu colección, los pétalos caen con la brisa y tu música florece
-            en tarjetas translúcidas ({trackCount} piezas listas).
+            Un cerezo dibujado, pétalos en calma y <strong>{trackCount}</strong> pistas floreciendo
+            en tu biblioteca.
           </p>
-          <div className="sakura-taiju-actions">
+          <div className="sakura-home-acciones">
             <button type="button" className="is-primary" onClick={() => onNavigate('library')}>
-              Explorar ramas en flor <ArrowRight className="w-4 h-4" />
+              Explorar el jardín <ArrowRight className="w-4 h-4" />
             </button>
             <button type="button" onClick={() => onNavigate('search')}>
               <Search className="w-4 h-4" /> Buscar música
             </button>
           </div>
+          {destacada && (
+            <button
+              type="button"
+              className="sakura-home-destacada"
+              onClick={() => onNavigate('library')}
+            >
+              <span className="sakura-home-destacada-cover">
+                {destacada.cover_url ? (
+                  <img src={getCoverSrc(destacada.cover_url)} alt="" />
+                ) : (
+                  <span aria-hidden="true">桜</span>
+                )}
+              </span>
+              <span className="sakura-home-destacada-texto">
+                <small>FLOR DESTACADA</small>
+                <strong>{destacada.title}</strong>
+                <em>{destacada.artist}</em>
+              </span>
+            </button>
+          )}
+        </div>
+        <div className="sakura-home-arbol" aria-hidden="true">
+          <svg viewBox="0 0 520 420" role="presentation">
+            <defs>
+              <g id="sakura-flor-svg">
+                <ellipse cx="0" cy="-13" rx="8" ry="13" fill="#ffd9e8" transform="rotate(0)" />
+                <ellipse cx="0" cy="-13" rx="8" ry="13" fill="#ffc4dd" transform="rotate(72)" />
+                <ellipse cx="0" cy="-13" rx="8" ry="13" fill="#ffd9e8" transform="rotate(144)" />
+                <ellipse cx="0" cy="-13" rx="8" ry="13" fill="#ffc4dd" transform="rotate(216)" />
+                <ellipse cx="0" cy="-13" rx="8" ry="13" fill="#ffd9e8" transform="rotate(288)" />
+                <circle r="5" fill="#fff" />
+              </g>
+            </defs>
+            <g className="sakura-troncos">
+              <path d="M268 420 C266 340 258 300 240 260" />
+              <path d="M258 330 C290 290 330 270 372 240" />
+              <path d="M250 300 C218 268 180 256 145 230" />
+              <path d="M240 260 C216 222 188 202 155 176" />
+              <path d="M372 240 C402 208 418 188 445 162" />
+              <path d="M240 260 C250 216 266 188 282 155" />
+              <path d="M300 285 C330 262 352 250 384 236" />
+            </g>
+            <g className="sakura-copas">
+              {flores.map(([x, y], i) => (
+                <use key={i} href="#sakura-flor-svg" x={x} y={y} />
+              ))}
+            </g>
+          </svg>
         </div>
       </div>
     );

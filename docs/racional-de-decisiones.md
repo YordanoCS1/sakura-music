@@ -179,7 +179,7 @@ no con la misma grilla de tarjetas en otro color:
 
 | Tema | Estructura | Motivo de la forma |
 |---|---|---|
-| `sakura` | Anillos de crecimiento: un anillo por canción, flor con carátula en cada anillo y foto real del cerezo en el hero | Cada canción tiene su propio anillo; la distancia al núcleo indica antigüedad, sin agrupar por álbum |
+| `sakura` | Cerezo SVG y biblioteca woodland ilustrada | La ilustración vectorial escala y se colorea con tokens; el bosque ilustrado diferencia la vista del resto |
 | `loto` | Tríptico de rollos de seda con aletas laterales, varillas doradas y sellos | El rollo y el oro son propios de la estética imperial |
 | `ukiyo` | Rollo lateral de estampas apaisadas con ola SVG y sello rojo | La estampa japonesa se lee en horizontal, como un pergamino que se desliza |
 | `vinilo` | Estantería de fundas con discos que asoman, inclinación 3D y plato activo | La analogía física (funda + disco + plato) es la identidad del tema |
@@ -254,24 +254,25 @@ acción antes de enviar; el fallback garantiza que el aviso nunca se pierda.
 ---
 
 <a id="s8"></a>
-## 8. Recursos locales: la foto del cerezo no se descarga
+## 8. Recursos locales: el cerezo se dibuja
 
-**Decisión.** El tema Sakura usa `public/images/sakura-tree.jpg`, una foto CC0
-guardada en el repo, en lugar del SVG del árbol o de una imagen remota.
+**Decisión.** Sakura ya no usa `public/images/sakura-tree.jpg`. El cerezo es un
+SVG en `ThemeHome.tsx` con ramas y flores, y la tipografía variable se sirve
+desde `public/fonts/`. Ninguna vista de la app referencia la foto.
 
-**Por qué.** La app es local-first: si la biblioteca funciona sin conexión, su
-apariencia también debe hacerlo. Una imagen remota introduciría una dependencia
-de red y un riesgo de que el fondo desaparezca. La foto real, además, hace que
-el cerezo se reconozca como tal de un vistazo.
+**Por qué.** La app es local-first y el vectorial escala sin coste de textura,
+se colorea con tokens y hace del cerezo un elemento del sistema de diseño, no
+un fondo. La foto ocupaba ~0.56 MB y el resultado no se percibía como propio
+del tema.
 
-**Alternativas descartadas.** SVG estilizado: se veía como un dibujo, no como un
-cerezo. URL externa: rompe el funcionamiento offline.
+**Alternativas descartadas.** Imagen remota: rompe el modo sin red. Foto local:
+peso y poca flexibilidad para recolorear.
 
-**Consecuencia.** El asset se sirve desde la propia app y su atribución queda
-registrada en `docs/manual/apariencia.md`.
+**Consecuencia.** El archivo histórico se conserva para los prototipos, pero no
+se usa en la interfaz; el test E2E ya no lo espera.
 
-**Reflejo en el código.** `public/images/sakura-tree.jpg`,
-`src/components/ThemeHome.tsx` y `docs/manual/apariencia.md`.
+**Reflejo en el código.** `src/components/ThemeHome.tsx`,
+`src/themes/styles/sakura-identidad.css` y `public/fonts/`.
 
 ---
 
@@ -609,10 +610,9 @@ Si hay poco tiempo, estas siete frases resumen casi todas las decisiones:
 <a id="s23"></a>
 ## 23. Rendimiento de Sakura
 
-**Decisión.** El tema conserva su foto real, sus pétalos y su medallón, pero
-desactiva las animaciones infinitas y el `backdrop-filter` sobre la imagen y los
-gradientes. Las flores usan `content-visibility: auto` y los pétalos sólo se
-renderizan en la primera fila. La foto pasó de 1920×1440 a 1600×1200 (0.56 MB).
+**Decisión.** El rediseño elimina la foto y las animaciones infinitas: el cerezo
+es un SVG estático y las flores se dibujan con gradientes CSS, sin `backdrop-filter`
+ni capas que se repinten cada frame.
 
 **Por qué.** Con 1000 pistas, Sakura corría a ~7 FPS (136 ms/frame) y tardaba
 4301 ms en abrir la biblioteca, contra ~58 FPS y 1230 ms de Estudio. Las
@@ -622,18 +622,16 @@ el compositor. Al desactivar todas las animaciones continuas, Sakura bajó a
 sobre un área de 760×663 px, que fuerza repintar cada frame, y el
 `backdrop-filter` aplicado sobre fondos animados.
 
-**Alternativas descartadas.** Quitar la foto (destruye la identidad del tema),
-virtualizar `ThemeLibrary` completo para los 19 temas (cambio mucho más grande)
-y mantener las animaciones tal cual (inaceptable con bibliotecas grandes).
+**Alternativas descartadas.** Mantener la foto como fondo (peso y baja flexibilidad),
+virtualizar `ThemeLibrary` completo para los 19 temas (cambio mucho más grande) y
+conservar las animaciones continuas (inaceptables con bibliotecas grandes).
 
-**Consecuencia.** Medido de nuevo: 16.4 ms/frame en Home y 16.6 en biblioteca,
-con 1000 pistas 17.9 ms/frame y 1292 ms para abrir la vista. Siguen vivas las
-animaciones de entrada (`realce-entrar`) y los cinco pétalos del medallón del
-hero. Las capturas antes/después confirmaron que el tema se reconoce igual.
+**Consecuencia.** El tema queda en ~60 FPS sin foto ni animaciones continuas.
+Las transiciones de hover son cortas y respetan `prefers-reduced-motion`.
+Las capturas de Home y biblioteca confirmaron el resultado.
 
-**Reflejo en el código.** `src/styles/sakura-rendimiento.css` (importado al final
-de `App.css`), `src/themes/styles/nuevos-5-temas-pro.css`,
-`src/components/ThemeLibrary.tsx` y `public/images/sakura-tree.jpg`.
+**Reflejo en el código.** `src/themes/styles/sakura-identidad.css` (importado al
+final de `App.css`), `src/components/ThemeHome.tsx` y `ThemeLibrary.tsx`.
 
 ---
 

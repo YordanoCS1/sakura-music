@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>05 · Tanzaku & Washi</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; overflow: auto; font-family: Georgia, serif; background: #fbf5ef; color: #331c24; padding: 28px 40px; }
+    .rama-top { height: 8px; background: #4a2a33; border-radius: 99px; margin: 18px 0 0; }
+    .tanzakus { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; padding-top: 2px; }
+    .tanzaku { background: #fff; border: 1px solid #ead8d0; border-top: 4px solid #e54d86; padding: 22px 16px; min-height: 270px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 12px 24px rgba(80,30,45,.07); position: relative; }
+    .tanzaku::before { content: ''; position: absolute; top: -18px; left: 50%; width: 2px; height: 18px; background: #e54d86; }
+    .tanzaku .v { writing-mode: vertical-rl; font-size: 20px; align-self: center; margin: 12px 0; color: #331c24; }
+    .tanzaku small { color: #8c5d6d; font-family: system-ui, sans-serif; font-size: 11px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div style="display:flex;justify-content:space-between;align-items:baseline">
+    <div><small style="color:#c9336d;letter-spacing:.2em">短冊 · TARJETAS COLGANTES DE DESEOS</small><h1 style="margin:4px 0 0;font-weight:400">Biblioteca Tanzaku</h1></div>
+    <span style="font-size:13px;color:#8c5d6d">Papel Washi · 142 piezas</span>
+  </div>
+  <div class="rama-top"></div>
+  <div class="tanzakus">
+    <div class="tanzaku"><small>01 · FLAC</small><div class="v">桜日和</div><small>Mai Hoshino · 4:18</small></div>
+    <div class="tanzaku"><small>02 · OPUS</small><div class="v">吉野の風</div><small>Koto Trio · 3:52</small></div>
+    <div class="tanzaku"><small>03 · FLAC</small><div class="v">春の夕暮</div><small>Aoi Piano · 4:40</small></div>
+    <div class="tanzaku"><small>04 · MP3</small><div class="v">上野公園</div><small>Haru · 3:36</small></div>
+    <div class="tanzaku"><small>05 · FLAC</small><div class="v">花吹雪</div><small>Yuki · 5:04</small></div>
+  </div>
+</body>
+</html>

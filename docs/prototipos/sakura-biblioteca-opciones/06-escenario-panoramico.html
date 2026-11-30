@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>06 · Escenario Panorámico</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; overflow: hidden; font-family: 'Segoe UI', system-ui, sans-serif; background: #fff7fa; color: #361423; display: flex; flex-direction: column; }
+    .escenario { flex: 1; position: relative; display: flex; align-items: center; gap: 36px; padding: 34px 48px; overflow: hidden; }
+    .escenario .fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .24; }
+    .escenario > * { position: relative; z-index: 2; }
+    .portada-grande { width: 220px; height: 220px; border-radius: 24px; background: linear-gradient(135deg, #ff6fa5, #9c1f4d); box-shadow: 0 24px 48px rgba(130,40,78,.28); flex: none; }
+    .tira { height: 210px; background: rgba(255,255,255,.88); border-top: 1px solid #f0c2d4; padding: 18px 36px; display: flex; gap: 16px; overflow-x: auto; align-items: center; }
+    .mini-card { flex: none; width: 145px; }
+    .mini-card .sq { height: 120px; border-radius: 16px; background: linear-gradient(135deg, #ffa3c5, #d6306c); margin-bottom: 8px; }
+    .mini-card strong { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-card small { color: #7a3b52; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <section class="escenario">
+    <img class="fondo" src="../../../public/images/sakura-tree.jpg" alt="" />
+    <div class="portada-grande"></div>
+    <div>
+      <small style="color:#c9336d;letter-spacing:.2em;font-weight:700">ESCENARIO HANAMI · SONANDO</small>
+      <h1 style="font-family:Georgia,serif;font-size:44px;margin:8px 0">Sakura Biyori</h1>
+      <p style="margin:0 0 16px;color:#6b3b4e">Mai Hoshino · Álbum Primavera · 4:18</p>
+      <button style="background:#e54d86;color:#fff;border:0;padding:11px 24px;border-radius:999px;font-weight:700">▶ Reproducir álbum</button>
+    </div>
+  </section>
+  <section class="tira">
+    <div class="mini-card"><div class="sq"></div><strong>Sakura Biyori</strong><small>Mai Hoshino</small></div>
+    <div class="mini-card"><div class="sq"></div><strong>Viento en Yoshino</strong><small>Koto Trio</small></div>
+    <div class="mini-card"><div class="sq"></div><strong>Crepúsculo Rosa</strong><small>Aoi Piano</small></div>
+    <div class="mini-card"><div class="sq"></div><strong>Jardín de Ueno</strong><small>Haru Quartet</small></div>
+    <div class="mini-card"><div class="sq"></div><strong>Pétalos en el Río</strong><small>Sora Ambient</small></div>
+    <div class="mini-card"><div class="sq"></div><strong>Lluvia de Abril</strong><small>Yuki</small></div>
+  </section>
+</body>
+</html>

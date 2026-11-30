@@ -865,7 +865,7 @@ test('la galería de temas aplica una apariencia', async ({ page }) => {
 
 test('los cinco temas nuevos conservan home y biblioteca propias', async ({ page }) => {
   const temas = [
-    { id: 'sakura', home: '.sakura-taiju-home', lib: '.sakura-library' },
+    { id: 'sakura', home: '.sakura-home', lib: '.sakura-library' },
     { id: 'loto', home: '.loto-triptico-home', lib: '.loto-library' },
     { id: 'ukiyo', home: '.ukiyo-ola-home', lib: '.ukiyo-library' },
     { id: 'vinilo', home: '.vinilo-3d-home', lib: '.vinilo-library' },
@@ -879,11 +879,8 @@ test('los cinco temas nuevos conservan home y biblioteca propias', async ({ page
     await page.getByRole('tab', { name: /Inicio/ }).click();
     await expect(page.locator(tema.home)).toBeVisible();
     if (tema.id === 'sakura') {
-      await expect(page.locator('.sakura-taiju-foto img')).toHaveAttribute(
-        'src',
-        '/images/sakura-tree.jpg',
-      );
-      await expect(page.locator('.sakura-taiju-foto img')).toBeVisible();
+      await expect(page.locator('.sakura-home-arbol svg')).toBeVisible();
+      await expect(page.locator('.sakura-home img[src*="sakura-tree"]')).toHaveCount(0);
     }
     await page.getByRole('tab', { name: /Biblioteca/ }).click();
     await expect(page.locator(tema.lib)).toBeVisible();

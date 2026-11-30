@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>03 · Bento Cristal</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; overflow: auto; font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(155deg, #fff8fb, #fce4ee); color: #361423; padding: 28px 36px; }
+    .bento { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .box { background: rgba(255,255,255,.88); border: 1px solid #f3cad9; border-radius: 24px; padding: 20px; box-shadow: 0 10px 28px rgba(130,40,78,.06); }
+    .hero { grid-column: span 2; grid-row: span 2; position: relative; overflow: hidden; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; min-height: 280px; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, rgba(45,14,28,.85)); }
+    .hero > div { position: relative; z-index: 2; }
+    .stat strong { font-size: 34px; display: block; color: #d6306c; }
+    .pista-bento { display: flex; align-items: center; gap: 12px; }
+    .pista-bento .ic { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #ff7aa8, #d6306c); flex: none; }
+  </style>
+</head>
+<body>
+  <div class="bento">
+    <div class="box hero">
+      <img src="../../../public/images/sakura-tree.jpg" alt="" />
+      <div>
+        <small style="letter-spacing:.18em;color:#ffc4da">BENTO HANAMI · DESTACADA</small>
+        <h1 style="margin:6px 0 4px;font-size:30px">Sakura Biyori</h1>
+        <p style="margin:0;opacity:.85;font-size:13px">Mai Hoshino · 4:18 · Reproducir ahora ▶</p>
+      </div>
+    </div>
+    <div class="box stat"><small>COLECCIÓN</small><strong>142</strong><span>pistas locales</span></div>
+    <div class="box stat"><small>FAVORITAS</small><strong>28</strong><span>flores guardadas</span></div>
+    <div class="box" style="grid-column:span 2;display:flex;align-items:center;justify-content:space-between">
+      <div><strong>Carpetas activas</strong><div style="font-size:12px;color:#7a3b52">Todas · FLAC · Favoritas · Recientes</div></div>
+      <span style="background:#e54d86;color:#fff;padding:8px 14px;border-radius:999px;font-size:12px">+ Carpeta</span>
+    </div>
+    <div class="box pista-bento"><div class="ic"></div><div><strong>Viento en Yoshino</strong><div style="font-size:12px;color:#7a3b52">3:52</div></div></div>
+    <div class="box pista-bento"><div class="ic"></div><div><strong>Crepúsculo Rosa</strong><div style="font-size:12px;color:#7a3b52">4:40</div></div></div>
+    <div class="box pista-bento"><div class="ic"></div><div><strong>Jardín de Ueno</strong><div style="font-size:12px;color:#7a3b52">3:36</div></div></div>
+    <div class="box pista-bento"><div class="ic"></div><div><strong>Lluvia de Abril</strong><div style="font-size:12px;color:#7a3b52">5:04</div></div></div>
+  </div>
+</body>
+</html>
