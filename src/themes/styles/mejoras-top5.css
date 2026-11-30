@@ -3,89 +3,104 @@
    Se importa al final de App.css para imponerse sobre los temas originales.
    ========================================================================== */
 
-/* ── 1 · SUMI INK: de rollos ilegibles a fichas de tinta horizontales ── */
+/* ── 1 · SUMI INK: de grilla de rollos a caligrafía continua ── */
 .app-shell[data-skin='sumiink'] .sumiink-rollos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
   overflow: visible;
   min-height: 0;
-  padding: 18px 4px 40px;
+  padding: 10px 0 50px;
+  border-block-start: 1px solid rgba(232, 229, 221, 0.12);
 }
 
 .app-shell[data-skin='sumiink'] .sumiink-rollo {
   position: relative;
-  inline-size: auto;
+  inline-size: 100%;
   flex-direction: row;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 10px 14px;
-  padding: 18px;
-  border: 1px solid rgba(232, 229, 221, 0.24);
-  background: #121212;
+  gap: 22px;
+  padding: 22px 18px;
+  border: 0;
+  border-block-end: 1px solid rgba(232, 229, 221, 0.14);
+  background: transparent;
+}
+
+.app-shell[data-skin='sumiink'] .sumiink-rollo::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 50% 0;
+  inline-size: 2px;
+  background: linear-gradient(180deg, rgba(232, 229, 221, 0.7), transparent);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.app-shell[data-skin='sumiink'] .sumiink-rollo.is-active::after,
+.app-shell[data-skin='sumiink'] .sumiink-rollo:hover::after {
+  opacity: 1;
 }
 
 .app-shell[data-skin='sumiink'] .sumiink-rollo-barra {
-  position: absolute;
-  inset-inline: 18px;
-  inline-size: auto;
-  block-size: 2px;
-}
-
-.app-shell[data-skin='sumiink'] .sumiink-rollo-barra:first-child {
-  inset-block-start: 0;
-}
-
-.app-shell[data-skin='sumiink'] .sumiink-rollo-barra:last-child {
-  inset-block-end: 0;
+  display: none;
 }
 
 .app-shell[data-skin='sumiink'] .sumiink-rollo-portada {
-  inline-size: 72px;
-  block-size: 72px;
+  inline-size: 68px;
+  block-size: 68px;
   flex: none;
   border-radius: 50%;
   overflow: hidden;
+  border: 1px solid rgba(232, 229, 221, 0.35);
 }
 
 .app-shell[data-skin='sumiink'] .sumiink-rollo-num {
-  position: absolute;
-  inset-block-start: 12px;
-  inset-inline-end: 16px;
+  position: static;
+  inline-size: 34px;
+  flex: none;
+  font-size: 12px;
 }
 
 .app-shell[data-skin='sumiink'] .sumiink-rollo-tit {
   writing-mode: horizontal-tb;
-  inline-size: 100%;
+  flex: 1;
+  min-inline-size: 0;
   block-size: auto;
-  font-size: 22px;
-  line-height: 1.2;
+  text-align: left;
+  font-size: clamp(26px, 3cqi, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
 .app-shell[data-skin='sumiink'] .sumiink-rollo > small {
   writing-mode: horizontal-tb;
+  flex: 0 0 190px;
   block-size: auto;
   font-size: 11px;
-  line-height: 1.4;
+  line-height: 1.5;
+  color: #9a968c;
 }
 
 .app-shell[data-skin='sumiink'] .sumiink-rollo-dur {
+  flex: none;
   font:
-    11px 'JetBrains Mono',
+    12px 'JetBrains Mono',
     monospace;
   color: #9a968c;
 }
 
 .app-shell[data-skin='sumiink'] .sumiink-rollo .theme-row-actions {
-  inline-size: 100%;
+  inline-size: auto;
+  flex: none;
   flex-direction: row;
-  justify-content: flex-start;
-  padding-block-start: 8px;
-  border-block-start: 1px solid rgba(232, 229, 221, 0.12);
+  padding: 0;
+  border: 0;
 }
 
 .app-shell[data-skin='sumiink'] .sumiink-pergamino {
-  inline-size: min(840px, 96%);
+  inline-size: min(920px, 96%);
 }
 
 .app-shell[data-skin='sumiink'] .sumiink-hoja {
@@ -114,19 +129,46 @@
   opacity: 0.8;
 }
 
-/* ── 2 · BYŌBU: el índice se abre como un díptico de dos paneles ── */
+/* ── 2 · BYŌBU: biombo de paneles verticales, no una lista ── */
 .app-shell[data-skin='byobu'] .byobu-indice {
-  display: block !important;
-  inline-size: 100%;
-  column-count: 2;
-  column-gap: 36px;
-  column-rule: 1px solid rgba(236, 227, 214, 0.14);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  column-count: initial;
+  column-rule: none;
 }
 .app-shell[data-skin='byobu'] .byobu-indice li {
-  break-inside: avoid;
+  display: block;
+  padding: 16px;
+  border: 1px solid rgba(236, 227, 214, 0.16);
+  background: linear-gradient(180deg, rgba(236, 227, 214, 0.06), transparent 60%);
+}
+.app-shell[data-skin='byobu'] .byobu-indice li:nth-child(even) {
+  background: linear-gradient(180deg, rgba(210, 72, 50, 0.08), transparent 60%);
 }
 .app-shell[data-skin='byobu'] .byobu-indice .byobu-fila {
-  padding-block: 16px !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 0 !important;
+}
+.app-shell[data-skin='byobu'] .byobu-indice .byobu-cover {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+}
+.app-shell[data-skin='byobu'] .byobu-indice .byobu-titulo {
+  font-size: 25px !important;
+  white-space: normal !important;
+}
+.app-shell[data-skin='byobu'] .byobu-indice .byobu-dur {
+  text-align: left;
+}
+.app-shell[data-skin='byobu'] .byobu-indice .theme-row-actions {
+  padding: 0;
+  border-block-start: 1px solid rgba(236, 227, 214, 0.12);
+  padding-block-start: 8px;
 }
 
 .app-shell[data-skin='byobu'] .byobu-home-kanji {
@@ -143,7 +185,53 @@
   line-height: 1.05;
 }
 
-/* ── 3 · SUMI-E: ensō hero y recortes de papel más presentes ── */
+/* ── 3 · SUMI-E: galería de pergaminos colgados a distinta altura ── */
+.app-shell[data-skin='sumie'] .sumie-rollos,
+.app-shell[data-skin='sumie'] .sumie-recortes {
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
+  overflow-x: auto;
+  padding: 46px 10px 50px;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(246, 241, 232, 0.05), transparent 45%),
+    radial-gradient(ellipse at 80% 70%, rgba(210, 72, 50, 0.04), transparent 45%);
+}
+.app-shell[data-skin='sumie'] .sumie-recorte {
+  flex: 0 0 220px;
+  min-block-size: 400px;
+  padding: 26px 18px 20px;
+}
+.app-shell[data-skin='sumie'] .sumie-recorte:nth-child(even) {
+  transform: translateY(34px) rotate(1deg);
+}
+.app-shell[data-skin='sumie'] .sumie-recorte:nth-child(3n) {
+  transform: translateY(-18px) rotate(-1deg);
+}
+.app-shell[data-skin='sumie'] .recorte-cinta {
+  inset-inline: 0;
+  inline-size: 100%;
+  block-size: 12px;
+  border-radius: 2px;
+  transform: none;
+}
+.app-shell[data-skin='sumie'] .recorte-cinta-abajo {
+  inset-block-start: auto;
+  inset-block-end: 0;
+}
+.app-shell[data-skin='sumie'] .recorte-portada {
+  block-size: 210px;
+  aspect-ratio: auto;
+}
+.app-shell[data-skin='sumie'] .recorte-play strong {
+  font-size: 26px;
+  white-space: normal;
+}
+.app-shell[data-skin='sumie'] .recorte-meta {
+  font-size: 11px;
+  white-space: normal;
+}
+
 .app-shell[data-skin='sumie'] .sumie-home-enso {
   inline-size: clamp(220px, 26cqi, 320px);
   block-size: clamp(220px, 26cqi, 320px);
@@ -160,43 +248,55 @@
   line-height: 1.05;
 }
 
-.app-shell[data-skin='sumie'] .sumie-recortes {
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 34px;
-  padding-block: 20px 60px;
-  background:
-    radial-gradient(ellipse at 20% 30%, rgba(246, 241, 232, 0.05), transparent 45%),
-    radial-gradient(ellipse at 80% 70%, rgba(210, 72, 50, 0.04), transparent 45%);
-}
-.app-shell[data-skin='sumie'] .recorte-portada {
-  block-size: 170px;
-}
-.app-shell[data-skin='sumie'] .recorte-play strong {
-  font-size: 26px;
-  white-space: normal;
-}
-
-/* ── 4 · SHŌJI: paneles aprovechados y papel con presencia ── */
+/* ── 4 · SHŌJI: paneles correderas desiguales con luna de papel ── */
 .app-shell[data-skin='shoji'] .shoji-biombo {
+  display: flex;
   min-block-size: 560px;
 }
+.app-shell[data-skin='shoji'] .shoji-panel-screen:first-child {
+  flex: 1.4 1 0;
+}
+.app-shell[data-skin='shoji'] .shoji-panel-screen::after {
+  content: '';
+  position: absolute;
+  inline-size: 190px;
+  block-size: 190px;
+  inset-inline-start: 50%;
+  inset-block-start: 14%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.85),
+    rgba(168, 68, 47, 0.08) 70%,
+    transparent 72%
+  );
+  opacity: 0.35;
+  pointer-events: none;
+}
 .app-shell[data-skin='shoji'] .shoji-panel-screen {
+  flex: 1 1 0;
+  min-inline-size: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  transition: flex 300ms ease;
   background:
     repeating-linear-gradient(0deg, rgba(90, 70, 45, 0.04) 0 1px, transparent 1px 32px), #f3ebd9;
 }
+.app-shell[data-skin='shoji'] .shoji-biombo:hover .shoji-panel-screen:not(:hover) {
+  flex: 0.7 1 0;
+}
 .app-shell[data-skin='shoji'] .shoji-panel-kanji {
-  inset-inline-end: 16px;
-  inset-block-start: 18%;
-  font-size: 180px;
+  inset-inline-end: 12px;
+  inset-block-start: 16%;
+  font-size: 170px;
   color: rgba(90, 70, 45, 0.07);
 }
 .app-shell[data-skin='shoji'] .shoji-panel-slats {
   flex: 1;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
   margin-block-start: 0;
 }
 .app-shell[data-skin='shoji'] .shoji-slata {
@@ -216,62 +316,46 @@
   inline-size: 40px;
   block-size: 40px;
   overflow: hidden;
-  border-radius: 2px;
 }
 .app-shell[data-skin='shoji'] .shoji-slata-portada img {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
 }
-.app-shell[data-skin='shoji'] .shoji-pano-num {
-  font-size: 12px;
-}
-.app-shell[data-skin='shoji'] .shoji-pano h2,
-.app-shell[data-skin='shoji'] .shoji-datos strong {
-  font-size: clamp(28px, 3cqi, 40px);
-}
 
-/* ── 5 · KAWAII: menos plantilla pastel, más lenguaje de stickers ── */
-.app-shell[data-skin='kawaii'] .kawaii-cara-grande {
-  inline-size: clamp(150px, 18cqi, 210px);
-  block-size: clamp(150px, 18cqi, 210px);
-  transform: rotate(-10deg);
-  background: linear-gradient(145deg, #7ef0d0, #22d3ee);
-  box-shadow: 0 24px 60px rgba(34, 211, 238, 0.35);
-}
-.app-shell[data-skin='kawaii'] .kawaii-cara-grande span {
-  font-size: clamp(72px, 9cqi, 110px);
-}
-.app-shell[data-skin='kawaii'] .kawaii-home h1 {
-  font-size: clamp(44px, 5.5cqi, 68px);
-  letter-spacing: -0.03em;
-  line-height: 1.02;
-}
-.app-shell[data-skin='kawaii'] .kawaii-nube.s1,
-.app-shell[data-skin='kawaii'] .kawaii-nube.s2 {
-  filter: drop-shadow(0 18px 30px rgba(139, 92, 246, 0.2));
-  transform: scale(1.25);
-}
-
+/* ── 5 · KAWAII: hoja de pegatinas, no grilla de tarjetas ── */
 .app-shell[data-skin='kawaii'] .kawaii-jardin {
-  gap: 26px;
-  padding: 44px 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 48px 34px 30px;
+  border: 3px dashed rgba(139, 92, 246, 0.3);
+  border-radius: 30px;
   background:
-    radial-gradient(circle at 12% 18%, rgba(255, 46, 136, 0.1) 0 3px, transparent 4px),
-    radial-gradient(circle at 82% 72%, rgba(34, 211, 238, 0.14) 0 4px, transparent 5px),
-    radial-gradient(circle at 48% 90%, rgba(139, 92, 246, 0.12) 0 3px, transparent 4px);
+    radial-gradient(circle at 12% 18%, rgba(255, 46, 136, 0.12) 0 3px, transparent 4px),
+    radial-gradient(circle at 82% 72%, rgba(34, 211, 238, 0.16) 0 4px, transparent 5px),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 240, 250, 0.9));
   background-size:
     120px 120px,
     180px 180px,
-    200px 200px;
+    auto;
+}
+.app-shell[data-skin='kawaii'] .kawaii-nube-amiga {
+  flex: 0 0 190px;
+  --giro: -3deg;
+  transform: rotate(var(--giro));
 }
 .app-shell[data-skin='kawaii'] .kawaii-nube-amiga:nth-child(3n + 2) {
-  border-radius: 44px 20px 44px 20px;
-  transform: rotate(1.5deg);
+  --giro: 4deg;
+  border-radius: 46px 18px 46px 18px;
 }
 .app-shell[data-skin='kawaii'] .kawaii-nube-amiga:nth-child(3n + 3) {
-  border-radius: 20px 44px 20px 44px;
-  transform: rotate(-1.5deg);
+  --giro: -5deg;
+  border-radius: 18px 46px 18px 46px;
+}
+.app-shell[data-skin='kawaii'] .kawaii-nube-amiga:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.03);
 }
 .app-shell[data-skin='kawaii'] .kawaii-foto::after {
   content: '✦';
@@ -290,4 +374,19 @@
 .app-shell[data-skin='kawaii'] .kawaii-nube-amiga small {
   font-size: 10px;
   white-space: normal;
+}
+.app-shell[data-skin='kawaii'] .kawaii-cara-grande {
+  inline-size: clamp(150px, 18cqi, 210px);
+  block-size: clamp(150px, 18cqi, 210px);
+  transform: rotate(-10deg);
+  background: linear-gradient(145deg, #7ef0d0, #22d3ee);
+  box-shadow: 0 24px 60px rgba(34, 211, 238, 0.35);
+}
+.app-shell[data-skin='kawaii'] .kawaii-cara-grande span {
+  font-size: clamp(72px, 9cqi, 110px);
+}
+.app-shell[data-skin='kawaii'] .kawaii-home h1 {
+  font-size: clamp(44px, 5.5cqi, 68px);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
 }
