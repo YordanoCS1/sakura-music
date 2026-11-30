@@ -53,6 +53,7 @@ interface ThemeSearchProps {
     thumbnail?: string | null,
   ) => void;
   onSuggestionSearch: (title: string) => void;
+  onInstallTools?: () => void;
 }
 
 const GLIFOS: Partial<Record<ThemeMode, string>> = {
@@ -108,10 +109,13 @@ export default function ThemeSearch({
   onTogglePlaylistItem,
   onTriggerDownload,
   onSuggestionSearch,
+  onInstallTools,
 }: ThemeSearchProps) {
   const [filtroDuracion, setFiltroDuracion] = useState<'todas' | 'cortas' | 'medianas' | 'largas'>(
     'todas',
   );
+  const sinHerramientas =
+    toolsStatus !== null && (!toolsStatus.ytdlp_available || !toolsStatus.ffmpeg_available);
   const resultadosVisibles = onlineResults.filter((r) =>
     pasaFiltroDuracion(r.duration, filtroDuracion),
   );
@@ -147,7 +151,7 @@ export default function ThemeSearch({
 
         <section className="manga-search-vineta">
           <form onSubmit={onSearchSubmit} className="manga-search-form">
-            <label htmlFor="manga-search-input">ESCRIBÍ EL TÍTULO O PEGÁ UN ENLACE</label>
+            <label htmlFor="manga-search-input">Título, artista o enlace</label>
             <div className="manga-search-row">
               <Search className="w-4 h-4" aria-hidden="true" />
               <input
@@ -159,7 +163,9 @@ export default function ThemeSearch({
               />
               <button
                 type="submit"
-                disabled={isSearchingOnline || isResolvingPlaylist || !onlineQuery.trim()}
+                disabled={
+                  sinHerramientas || isSearchingOnline || isResolvingPlaylist || !onlineQuery.trim()
+                }
               >
                 {isSearchingOnline || isResolvingPlaylist ? (
                   <ThemedLoader theme={theme} pequeno />
@@ -169,7 +175,7 @@ export default function ThemeSearch({
               </button>
             </div>
             <div className="manga-search-calidad">
-              <label htmlFor="manga-search-format">CALIDAD DE AUDIO</label>
+              <label htmlFor="manga-search-format">Calidad de audio</label>
               <select
                 id="manga-search-format"
                 value={downloadFormat}
@@ -188,6 +194,16 @@ export default function ThemeSearch({
                   ffmpeg {toolsStatus?.ffmpeg_available ? 'LISTO' : 'AUSENTE'}
                 </span>
               </div>
+              {sinHerramientas && (
+                <p className="manga-search-aviso" role="status">
+                  Instale yt-dlp y FFmpeg para buscar y descargar.{' '}
+                  {onInstallTools && (
+                    <button type="button" onClick={onInstallTools}>
+                      Instalar herramientas
+                    </button>
+                  )}
+                </p>
+              )}
             </div>
           </form>
         </section>
@@ -208,7 +224,7 @@ export default function ThemeSearch({
             <div className="manga-search-titulo">
               <h2>DESCARGAS EN CURSO</h2>
               <button type="button" onClick={onGoQueue}>
-                Ver cola →
+                Ver cola
               </button>
             </div>
             <div className="manga-search-lista">
@@ -356,8 +372,12 @@ export default function ThemeSearch({
                     <span className="manga-search-num">{String(i + 1).padStart(2, '0')}</span>
                     <strong>{s.titulo}</strong>
                     <small>{s.detalle}</small>
-                    <button type="button" onClick={() => onSuggestionSearch(s.titulo)}>
-                      Buscar →
+                    <button
+                      type="button"
+                      disabled={sinHerramientas}
+                      onClick={() => onSuggestionSearch(s.titulo)}
+                    >
+                      Buscar
                     </button>
                   </article>
                 ))}
@@ -386,6 +406,11 @@ export default function ThemeSearch({
             ffmpeg {toolsStatus?.ffmpeg_available ? 'listo' : 'ausente'}
           </span>
         </div>
+        {sinHerramientas && onInstallTools && (
+          <button type="button" className="tsearch-instalar" onClick={onInstallTools}>
+            Instalar yt-dlp y FFmpeg para poder buscar
+          </button>
+        )}
       </header>
 
       <section className="tsearch-form-block">
@@ -402,7 +427,9 @@ export default function ThemeSearch({
             />
             <button
               type="submit"
-              disabled={isSearchingOnline || isResolvingPlaylist || !onlineQuery.trim()}
+              disabled={
+                sinHerramientas || isSearchingOnline || isResolvingPlaylist || !onlineQuery.trim()
+              }
             >
               {isSearchingOnline || isResolvingPlaylist ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -444,7 +471,7 @@ export default function ThemeSearch({
             <DownloadCloud className="w-4 h-4" />
             <h3>Descargas en curso</h3>
             <button type="button" onClick={onGoQueue}>
-              Ver cola completa →
+              Ver cola completa
             </button>
           </div>
           <div className="tsearch-descargas-lista">

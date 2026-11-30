@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import {
   Palette,
   Sparkles,
@@ -76,9 +76,24 @@ interface SettingsTabProps {
   carpetaExportacion: string;
   onSetCarpetaExportacion: (ruta: string) => void;
   onGuardarTema: (tema: import('../themes/customThemes').TemaPersonalizado) => void;
+  seccionInicial?: Seccion;
 }
 
 type Seccion = 'tema' | 'player' | 'efectos' | 'archivos' | 'sistema';
+
+/** Cada familia tipográfica es parte de la identidad del tema. */
+const FUENTES_PREVIA: Record<string, string> = {
+  space: "'JetBrains Mono', monospace",
+  shoji: "'Cormorant Garamond', serif",
+  origami: "'Cormorant Garamond', serif",
+  swiss: "'Plus Jakarta Sans', system-ui, sans-serif",
+  manga: "'Cormorant Garamond', serif",
+  sakura: "'Fraunces Variable', 'Cormorant Garamond', serif",
+  loto: "'Cormorant Garamond', serif",
+  ukiyo: "'Cormorant Garamond', serif",
+  vinilo: "'Plus Jakarta Sans', system-ui, sans-serif",
+  karesansui: "'Cormorant Garamond', serif",
+};
 
 /** Ajustes con navegación lateral y jerarquía editorial. */
 export default function SettingsTab(props: SettingsTabProps) {
@@ -125,9 +140,13 @@ export default function SettingsTab(props: SettingsTabProps) {
     onEscucharAtajo,
     carpetaExportacion,
     onSetCarpetaExportacion,
+    seccionInicial,
   } = props;
 
-  const [seccion, setSeccion] = useState<Seccion>('tema');
+  const [seccion, setSeccion] = useState<Seccion>(seccionInicial ?? 'tema');
+  useEffect(() => {
+    if (seccionInicial) setSeccion(seccionInicial);
+  }, [seccionInicial]);
   const [jsonTema, setJsonTema] = useState('');
   const [galeriaAbierta, setGaleriaAbierta] = useState(false);
   const [ipManual, setIpManual] = useState('');
@@ -258,10 +277,14 @@ export default function SettingsTab(props: SettingsTabProps) {
               className={`set-theme ${activo ? 'is-active' : ''}`}
               style={{ '--pv-bg': f, '--pv-accent': a, '--pv-soft': s } as CSSProperties}
             >
-              <span className="set-theme-preview">
+              <span
+                className="set-theme-preview"
+                style={{ fontFamily: FUENTES_PREVIA[opcion.id] ?? undefined }}
+              >
                 <i />
                 <i />
                 <i />
+                <strong className="set-theme-preview-nombre">{opcion.nombre}</strong>
                 <b>{GLIFOS[opcion.id] ?? '桜'}</b>
               </span>
               <span className="set-theme-info">

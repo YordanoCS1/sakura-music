@@ -5,7 +5,12 @@ Todos los cambios destacables de este proyecto se registran aquí. El formato si
 ## [2.0.0] - 2026-11-25
 
 ### Corregido
+- **Ajustes ya no se cae sin IP del control remoto**: `esIpRedLocal` y `urlControlRemoto` aceptan `null`/`undefined` del IPC; antes `ip.trim()` lanzaba y aparecía la pantalla de error. Dos tests nuevos cubren el caso.
 - **E2E estable en CI**: los cinco temas nuevos se comprueban por estructura (selectores de Home/biblioteca y número de pistas) y siguen generando capturas de referencia para revisión manual, pero ya no comparan píxeles: las bases se generaron en una máquina y el rasterizado de fuentes varía entre runners de Windows (CI #83 falló sólo en `windows-latest`). Los ocho temas históricos conservan sus snapshots de píxel.
+
+### Agregado
+- **Mejoras de UX**: el transporte de la consola Estudio ahora tiene controles reales (anterior, play/pausa y detener con `aria-label`), la búsqueda se bloquea con una explicación y un botón *Instalar herramientas* cuando faltan yt-dlp/FFmpeg (abre Ajustes → Archivos), el reproductor permite alternar entre duración y tiempo restante, las tarjetas de temas en Ajustes muestran el nombre del tema con su tipografía, y los cinco temas nuevos tienen anillo de foco con contraste propio. La copia del buscador usa mayúsculas sólo donde aporta jerarquía.
+- **Tipografía fluida y container queries**: los títulos de los cinco temas nuevos usan `clamp(..., cqi, ...)` y sus bibliotecas se adaptan al ancho del panel (`container-type: inline-size`), no al de la ventana. Los ocho temas históricos no cambian de píxel (verificado: 13 snapshots siguen pasando sin regenerar).
 
 ### Cambiado
 - **Hardening de Rust**: se eliminaron los cinco `unwrap()` de producción (cuatro en `scanner.rs` y uno en `lib.rs`) usando `ok_or_else` y `unwrap_or_else`, para que los archivos sin tags o las rutas sin padre devuelvan error en vez de abortar. Se agregaron dos tests con un MP3 sin etiquetas y un archivo corrupto: 57 tests Rust en `sakura_desktop_lib` (antes 55).

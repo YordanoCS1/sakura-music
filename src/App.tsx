@@ -61,6 +61,9 @@ function formatTime(secs: number) {
 export default function App() {
   const [activeTab, setActiveTabRaw] = useState<AppTab>('library');
   const [paletaAbierta, setPaletaAbierta] = useState(false);
+  const [seccionAjustes, setSeccionAjustes] = useState<
+    'tema' | 'player' | 'efectos' | 'archivos' | 'sistema' | null
+  >(null);
   const [portadaFull, setPortadaFull] = useState(false);
   const [generadorAbierto, setGeneradorAbierto] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -552,6 +555,9 @@ export default function App() {
                 onOpenEdit={meta.openEditModal}
                 onRequestDelete={(track) => setPendingDeleteTracks([track])}
                 onOpenBatch={() => batch.openBatchModal(tracks)}
+                onTogglePlay={togglePlay}
+                onPrevious={handlePreviousTrack}
+                onStop={() => setIsPlaying(false)}
               />
             )}
 
@@ -592,6 +598,10 @@ export default function App() {
                 onDownloadSelectedPlaylist={handleDownloadSelectedPlaylist}
                 onTogglePlaylistItem={toggleSelectPlaylistItem}
                 onTriggerDownload={triggerDownload}
+                onInstallTools={() => {
+                  setSeccionAjustes('archivos');
+                  setActiveTab('settings');
+                }}
                 onSuggestionSearch={(title) => {
                   setOnlineQuery(title);
                   invoke<OnlineSearchResult[]>('search_online', { query: title })
@@ -730,6 +740,7 @@ export default function App() {
                       setScanMessage(`No se pudo limpiar la caché: ${String(error)}`);
                     }
                   }}
+                  seccionInicial={seccionAjustes ?? undefined}
                 />
               </Suspense>
             )}

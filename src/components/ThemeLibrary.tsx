@@ -31,6 +31,9 @@ export interface ThemeLibraryProps {
   onOpenEdit: (track: ScannedTrack) => void;
   onRequestDelete: (track: ScannedTrack) => void;
   onOpenBatch: () => void;
+  onTogglePlay?: () => void;
+  onPrevious?: () => void;
+  onStop?: () => void;
 }
 
 /** Biblioteca propia de los temas orientalistas: no usa las 9 vistas genéricas. */
@@ -55,6 +58,9 @@ export default function ThemeLibrary({
   onOpenEdit,
   onRequestDelete,
   onOpenBatch,
+  onTogglePlay,
+  onPrevious,
+  onStop,
 }: ThemeLibraryProps) {
   const props: ThemeLibraryProps = {
     theme,
@@ -77,6 +83,9 @@ export default function ThemeLibrary({
     onOpenEdit,
     onRequestDelete,
     onOpenBatch,
+    onTogglePlay,
+    onPrevious,
+    onStop,
   };
   if (
     theme !== 'sumie' &&
@@ -909,14 +918,25 @@ export default function ThemeLibrary({
                   <span>+3</span>
                 </div>
               </div>
-              <div className="estudio-transporte" aria-hidden="true">
-                <button type="button" title="Retroceder">
+              <div className="estudio-transporte" aria-label="Controles de reproducción">
+                <button
+                  type="button"
+                  onClick={onPrevious}
+                  aria-label="Pista anterior"
+                  title="Pista anterior"
+                >
                   ◀◀
                 </button>
-                <button type="button" className={isPlaying ? 'is-on' : ''} title="Reproducir">
+                <button
+                  type="button"
+                  className={isPlaying ? 'is-on' : ''}
+                  onClick={onTogglePlay}
+                  aria-label={isPlaying ? 'Pausar' : 'Reproducir'}
+                  title={isPlaying ? 'Pausar' : 'Reproducir'}
+                >
                   {isPlaying ? '❚❚' : '▶'}
                 </button>
-                <button type="button" title="Detener">
+                <button type="button" onClick={onStop} aria-label="Detener" title="Detener">
                   ■
                 </button>
               </div>

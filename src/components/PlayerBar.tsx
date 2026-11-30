@@ -75,6 +75,7 @@ export default function PlayerBar({
   onOpenFullscreen,
 }: PlayerBarProps) {
   const [currentTime, setCurrentTime] = useState(0);
+  const [mostrarRestante, setMostrarRestante] = useState(false);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -321,8 +322,23 @@ export default function PlayerBar({
                   aria-label="Progreso"
                 />
               </div>
-              <span className="npr-time">
-                {formatTime(duration || (activeTrack?.duration ?? 0))}
+              <span
+                className="npr-time"
+                role="button"
+                tabIndex={0}
+                onClick={() => setMostrarRestante((v) => !v)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setMostrarRestante((v) => !v);
+                  }
+                }}
+                aria-label={mostrarRestante ? 'Mostrar duración total' : 'Mostrar tiempo restante'}
+                title={mostrarRestante ? 'Mostrar duración total' : 'Mostrar tiempo restante'}
+              >
+                {mostrarRestante
+                  ? `-${formatTime(Math.max(0, (duration || (activeTrack?.duration ?? 0)) - currentTime))}`
+                  : formatTime(duration || (activeTrack?.duration ?? 0))}
               </span>
             </div>
           </div>

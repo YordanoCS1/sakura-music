@@ -2508,3 +2508,30 @@ html.splash-handoff .player-dock {
 .np-letras-wrap .np-letras {
   max-height: 260px;
 }
+
+/* Aviso cuando faltan binarios: explica y ofrece salida directa. */
+.manga-search-aviso {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: #d9c4a8;
+}
+.manga-search-aviso button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #f0a23c;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tsearch-instalar {
+  align-self: flex-start;
+  margin-top: 10px;
+  padding: 7px 14px;
+  border: 1px solid rgba(240, 162, 60, 0.5);
+  border-radius: 999px;
+  background: rgba(240, 162, 60, 0.12);
+  color: #f0a23c;
+  font-size: 11px;
+  cursor: pointer;
+}

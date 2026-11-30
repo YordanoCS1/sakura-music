@@ -7,8 +7,9 @@ export const PUERTO_REMOTO = 17342;
  * Construye la URL que se muestra y se codifica en el QR. Si se pasa el PIN,
  * el servidor lo valida, abre una sesión y redirige a la interfaz.
  */
-export function urlControlRemoto(ip: string, pin = ''): string {
-  const base = `http://${ip}:${PUERTO_REMOTO}`;
+export function urlControlRemoto(ip: string | null | undefined, pin = ''): string {
+  const destino = ip?.trim() || '127.0.0.1';
+  const base = `http://${destino}:${PUERTO_REMOTO}`;
   return pin ? `${base}/?pin=${pin}` : base;
 }
 
@@ -17,7 +18,8 @@ export function urlControlRemoto(ip: string, pin = ''): string {
  * sentido con estas direcciones: con `127.0.0.1` el celular se abriría a sí
  * mismo y con una IP pública estaríamos exponiendo el control remoto.
  */
-export function esIpRedLocal(ip: string): boolean {
+export function esIpRedLocal(ip: string | null | undefined): boolean {
+  if (!ip) return false;
   const partes = ip.trim().split('.');
   if (partes.length !== 4) return false;
   const numeros = partes.map(Number);

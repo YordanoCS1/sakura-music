@@ -22,6 +22,11 @@ describe('esIpRedLocal', () => {
       expect(esIpRedLocal(valor)).toBe(false);
     },
   );
+
+  it('rechaza una IP nula o indefinida del IPC', () => {
+    expect(esIpRedLocal(null)).toBe(false);
+    expect(esIpRedLocal(undefined)).toBe(false);
+  });
 });
 
 describe('urlControlRemoto', () => {
@@ -34,5 +39,9 @@ describe('urlControlRemoto', () => {
     expect(urlControlRemoto('192.168.1.23', '123456')).toBe(
       `http://192.168.1.23:${PUERTO_REMOTO}/?pin=123456`,
     );
+  });
+
+  it('usa localhost si el IPC todavía no entregó la IP', () => {
+    expect(urlControlRemoto(null)).toBe(`http://127.0.0.1:${PUERTO_REMOTO}`);
   });
 });

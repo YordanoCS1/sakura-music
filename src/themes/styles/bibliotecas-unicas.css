@@ -676,3 +676,41 @@
 .app-shell[data-skin='vinilo'] .vinilo-etiqueta strong {
   white-space: normal;
 }
+
+/* ── ADAPTACIÓN AL CONTENEDOR (no al viewport) ── */
+.app-shell[data-skin='loto'] .loto-library,
+.app-shell[data-skin='ukiyo'] .ukiyo-library,
+.app-shell[data-skin='vinilo'] .vinilo-library,
+.app-shell[data-skin='karesansui'] .karesansui-library {
+  container: biblioteca / inline-size;
+}
+
+.app-shell[data-skin='loto'] .loto-lib-cabecera h1,
+.app-shell[data-skin='ukiyo'] .ukiyo-lib-cabecera h1,
+.app-shell[data-skin='vinilo'] .vinilo-lib-cabecera h1,
+.app-shell[data-skin='karesansui'] .karesansui-lib-cabecera h1 {
+  font-size: clamp(26px, 3cqi, 40px);
+}
+
+.app-shell[data-skin='sakura'] .sakura-lib-cabecera h1 {
+  font-size: clamp(28px, 3cqi, 42px);
+}
+
+@container biblioteca (max-width: 820px) {
+  .loto-birobo {
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    gap: 12px;
+  }
+  .loto-rollos,
+  .vinilo-estante {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+  }
+  .ukiyo-lamina {
+    flex-basis: 240px;
+  }
+  .zen-jardin {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 22px;
+  }
+}

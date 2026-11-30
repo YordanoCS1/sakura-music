@@ -1760,3 +1760,45 @@
     grid-template-columns: repeat(2, minmax(0, 200px));
   }
 }
+
+/* Foco visible adaptado a cada superficie de los temas nuevos. */
+.app-shell[data-skin='sakura'] button:focus-visible {
+  outline: 2px solid #ff8fb8;
+  outline-offset: 3px;
+}
+.app-shell[data-skin='loto'] .loto-library button:focus-visible {
+  outline: 2px solid #f0d68a;
+  outline-offset: 3px;
+}
+.app-shell[data-skin='ukiyo'] .ukiyo-library button:focus-visible {
+  outline: 2px solid #b93829;
+  outline-offset: 3px;
+}
+.app-shell[data-skin='vinilo'] .vinilo-library button:focus-visible {
+  outline: 2px solid #ff7a52;
+  outline-offset: 3px;
+}
+.app-shell[data-skin='karesansui'] .karesansui-library button:focus-visible {
+  outline: 2px solid #3c332a;
+  outline-offset: 3px;
+}
+
+/* El panel se adapta a su ancho, no al de la ventana. */
+.app-shell[data-skin='sakura'] .sakura-library,
+.app-shell[data-skin='sakura'] .sakura-mock-panel,
+.app-shell[data-skin='sakura'] .sakura-jardin {
+  container: sakura-lib / inline-size;
+}
+
+@container sakura-lib (max-width: 900px) {
+  .sakura-mock-escena {
+    grid-template-columns: 1fr;
+  }
+  .sakura-mock-cards {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+
+.app-shell[data-skin='sakura'] .sakura-home h1 {
+  font-size: clamp(38px, 5cqi, 62px);
+}
