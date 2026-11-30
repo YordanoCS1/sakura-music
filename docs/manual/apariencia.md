@@ -37,7 +37,9 @@ que la app funciona sin red y el tema se puede recolorear con tokens.
 | **Shōnen** | Manga, energía y viñetas: ritmo de cómic, amarillo y negro. |
 | **Fantasmas** | Espectros y niebla azul, con transparencias y aire frío. |
 | **Samurái** | Lacado rojo, acero y oro, con líneas de armadura y sellos. |
-| **Kawaii** | Pastel, ternura y caritas, con formas redondeadas y colores dulces. |
+| **Kawaii** | Reproductor-tamagotchi: cada pista es una criatura. El Home muestra una concha rosa, una pantalla LCD y los botones A/B/C que cambian su ánimo; la biblioteca lista las criaturas con su pantalla principal. |
+| **Kawaii Arcade** | Máquina de jugar con marquesina, mueble arcade y botón Play. La biblioteca es una consola con pantalla CRT y cartuchos que se filtran por estilo. |
+| **Zine Pastel** | Fanzine de recortes: cinta de noticias, tipografía gigante, sombras duras y collage de viñetas pegadas con cinta. La biblioteca trae portada, índice y recortes girados. |
 | **Manga** | Viñetas, tinta y screentone. Papel `#fbfaf7`, tinta `#101010` y un acento rojo `#d62828`. El Inicio es una portada de revista (`第 01 話`, globo de diálogo, sello 開 y línea de tiempo) y la biblioteca son páginas de viñetas con tramado halftone, globo con el título, tag **GO!** y carátulas en blanco y negro. La cabecera es negra con el glifo 漫 y la navegación lleva kanji sobre cuadrado rojo; también tiene estilo propio en Ajustes, panel "Ahora suena", playlists, paleta ⌘K, modales de metadatos, splash y transición de página `t-manga`. |
 | **Sakura** | Réplica de la skin *Woodland Illustration*: barra de búsqueda, bloque *Bloom* a la izquierda, cerezo con librero a la derecha, cinco categorías enmarcadas y tarjetas de pistas. Incluye búsqueda local y filtro por sección. Sin fotografía. |
 | **Loto Imperial** | Tríptico de seda carmesí y oro: aletas laterales con kanji 蓮, rollos con varillas doradas y sellos. |
@@ -45,7 +47,7 @@ que la app funciona sin red y el tema se puede recolorear con tokens.
 | **Tocadiscos 3D** | Estantería analógica: fundas inclinadas, discos que asoman al pasar el mouse, etiqueta *● SONANDO* y plato giratorio con la pista activa. |
 | **Karesansui** | Jardín zen: arena rastrillada, piedras de paso de bordes orgánicos y una roca mayor al fondo. |
 
-Los cinco temas nuevos usan titulares con **Fraunces Variable**, una fuente
+Kawaii, Arcade y Zine usan titulares con **Fraunces Variable**, igual que los cinco temas nuevos presentados antes:, una fuente
 serif local de peso variable incluida en la app (sin conexión). Sus tonos de
 hover y estado activo se derivan en OKLCH desde el color de acento de cada tema,
 para que la paleta sea coherente sin valores escritos a mano.
@@ -80,7 +82,7 @@ Todas viven en `localStorage` y se restauran al reabrir la app:
 
 | Clave | Qué guarda |
 |---|---|
-| `sakura_theme` | Tema visual: `space` (Estudio) o `sumie`, `byobu`, `shoji`, `origami`, `swiss`, `sumiink`, `moonlit`, `ledger`, `shonen`, `ghost`, `samurai`, `kawaii`, `manga` (todos propios) |
+| `sakura_theme` | Tema visual: `space` (Estudio) o `sumie`, `byobu`, `shoji`, `origami`, `swiss`, `sumiink`, `moonlit`, `ledger`, `shonen`, `ghost`, `samurai`, `kawaii`, `arcade`, `zine`, `manga` (todos propios) |
 | `sakura_temas_personalizados` | Temas creados con el generador (arquetipo + CSS) |
 | `sakura_view_mode` | Vista de biblioteca activa en la vista genérica, hoy fallback de temas importados (`folders`, `grid`, `table`, `albums`, `mosaic`, `cds`, `tilt`, `glow`, `portadas`) |
 | `sakura_player_style` | Estilo del reproductor (`floating` / `fixed` / `mini`) |

@@ -106,14 +106,14 @@ for (const tema of [
 // cambia entre runners de Windows. La captura se toma igual para revisión
 // manual, pero la aserción es del DOM, que es estable en cualquier entorno.
 const temasNuevos = [
-  { id: 'sakura', home: '.sakura-home-arbol svg', lib: '.sakura-mock-panel' },
-  { id: 'loto', home: '.loto-triptico-home', lib: '.loto-library' },
-  { id: 'ukiyo', home: '.ukiyo-ola-home', lib: '.ukiyo-library' },
-  { id: 'vinilo', home: '.vinilo-3d-home', lib: '.vinilo-library' },
-  { id: 'karesansui', home: '.karesansui-home', lib: '.karesansui-library' },
-  { id: 'kawaii', home: '.tama-home', lib: '.tama-biblioteca' },
-  { id: 'arcade', home: '.arcade-home', lib: '.arcade-biblioteca' },
-  { id: 'zine', home: '.zine-home', lib: '.zine-biblioteca' },
+  { id: 'sakura', home: '.sakura-home-arbol svg', lib: '.sakura-mock-panel', arte: '' },
+  { id: 'loto', home: '.loto-triptico-home', lib: '.loto-library', arte: '' },
+  { id: 'ukiyo', home: '.ukiyo-ola-home', lib: '.ukiyo-library', arte: '' },
+  { id: 'vinilo', home: '.vinilo-3d-home', lib: '.vinilo-library', arte: '' },
+  { id: 'karesansui', home: '.karesansui-home', lib: '.karesansui-library', arte: '' },
+  { id: 'kawaii', home: '.tama-home', lib: '.tama-biblioteca', arte: '' },
+  { id: 'arcade', home: '.arcade-home', lib: '.arcade-library', arte: '.arcade-maquina svg' },
+  { id: 'zine', home: '.zine-home', lib: '.zine-library', arte: '.zine-arte svg' },
 ];
 
 for (const tema of temasNuevos) {
@@ -125,12 +125,22 @@ for (const tema of temasNuevos) {
 
     await page.getByRole('tab', { name: /Inicio/ }).click();
     await expect(page.locator(tema.home)).toBeVisible();
+    if (tema.arte) {
+      // El Home de cada tema nuevo lleva su propia ilustración SVG.
+      await expect(page.locator(tema.arte)).toBeVisible();
+    }
     await page.waitForTimeout(250);
     await page.screenshot({ path: `test-results/referencia-${tema.id}-home.png` });
 
     await page.getByRole('tab', { name: /Biblioteca/ }).click();
-    await expect(page.locator(tema.lib)).toBeVisible();
-    await expect(page.locator('[data-track-id]')).toHaveCount(6);
+    const selectorLib =
+      tema.id === 'arcade' || tema.id === 'zine' ? `[data-library="${tema.id}"]` : tema.lib;
+    await expect(page.locator(selectorLib).first()).toBeVisible();
+    const selectorTrack =
+      tema.id === 'arcade' || tema.id === 'zine'
+        ? `[data-library="${tema.id}"] [data-track-id]`
+        : '[data-track-id]';
+    await expect(page.locator(selectorTrack)).toHaveCount(6);
     await page.waitForTimeout(250);
     await page.screenshot({ path: `test-results/referencia-${tema.id}-library.png` });
   });

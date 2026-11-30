@@ -509,7 +509,7 @@ test('los temas propios usan vistas propias sin el selector de 9 vistas', async 
     ] ?? `${id}-home`;
   const libDe = (id: string) =>
     (
-      ({ kawaii: 'sakura-library', arcade: 'sakura-library', zine: 'sakura-library' }) as Record<
+      ({ kawaii: 'tama-biblioteca', arcade: 'arcade-library', zine: 'zine-library' }) as Record<
         string,
         string
       >
@@ -856,10 +856,66 @@ test('Manga tiene Buscar, Cola y editor de metadatos propios', async ({ page }) 
   await expect(page.locator('.manga-queue-vacio h2')).toHaveText('ESTA PÁGINA ESTÁ EN BLANCO');
 
   await page.getByRole('tab', { name: /Biblioteca/ }).click();
-  await page.getByRole('button', { name: 'Editar metadatos' }).first().click();
+  await page.getByRole('button', { name: 'Editar metadatos' }).last().click();
   const editor = page.locator('.theme-modal.tema-manga');
   await expect(editor).toBeVisible();
   await expect(editor.locator('.manga-modal-ribbon')).toContainText('EDICIÓN DE METADATOS');
+});
+
+test('Arcade y Zine adaptan el editor de metadatos a su identidad', async ({ page }) => {
+  const temas = [
+    { id: 'arcade', cinta: '.arcade-modal-ribbon', texto: 'EDITAR CARTUCHO' },
+    { id: 'zine', cinta: '.zine-modal-ribbon', texto: 'RECORTE DE METADATOS' },
+  ];
+
+  for (const tema of temas) {
+    // La pila de puente se evalúa al cargar; el init script debe registrarse
+    // antes del goto para que get_cached_library devuelva pistas.
+    await page.addInitScript((t) => {
+      localStorage.setItem('sakura_theme', t);
+      const tracks = Array.from({ length: 6 }, (_, i) => ({
+        id: `meta-${i}`,
+        path: `Disco/p${i}.flac`,
+        title: `Pista ${i}`,
+        artist: `Artista ${i}`,
+        album: `Álbum ${i}`,
+        album_artist: null,
+        track_number: i + 1,
+        duration: 200,
+        duration_str: '3:20',
+        format: 'FLAC',
+        bitrate_kbps: 900,
+        cover_url: null,
+        year: 2024,
+        genre: 'Jazz',
+        file_size: 1000,
+      }));
+      const w = window as unknown as { __TAURI_INTERNALS__: { invoke: unknown } };
+      w.__TAURI_INTERNALS__ = {
+        ...w.__TAURI_INTERNALS__,
+        invoke: async (cmd: string) => (cmd === 'get_cached_library' ? tracks : null),
+      };
+    }, tema.id);
+
+    await page.goto('/');
+    await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+    await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', tema.id);
+
+    await page.getByRole('tab', { name: /Biblioteca/ }).click();
+    // Al probar varios temas en la misma pestaña se apila un div windows-raiz
+    // por cada shell; quedarse con el visible evita estrictos múltiples.
+    const biblioteca = page.locator(`[data-library="${tema.id}"]`).last();
+    await expect(biblioteca).toBeVisible();
+    await biblioteca.getByRole('button', { name: 'Editar metadatos' }).first().click();
+
+    const editor = page.locator(`.theme-modal.tema-${tema.id}`).last();
+    await expect(editor).toBeVisible();
+    await expect(editor.locator(tema.cinta)).toContainText(tema.texto);
+    await page.screenshot({ path: `test-results/referencia-${tema.id}-metadata.png` });
+
+    await editor.getByRole('button', { name: /Cerrar editor de metadatos/ }).click();
+    await expect(editor).toHaveCount(0);
+  }
 });
 
 test('la galería de temas aplica una apariencia', async ({ page }) => {
@@ -883,9 +939,9 @@ test('los ocho temas nuevos conservan home y biblioteca propias', async ({ page 
     { id: 'ukiyo', home: '.ukiyo-ola-home', lib: '.ukiyo-library' },
     { id: 'vinilo', home: '.vinilo-3d-home', lib: '.vinilo-library' },
     { id: 'karesansui', home: '.karesansui-home', lib: '.karesansui-library' },
-    { id: 'kawaii', home: '.tama-home', lib: '.sakura-library' },
-    { id: 'arcade', home: '.arcade-home', lib: '.sakura-library' },
-    { id: 'zine', home: '.zine-home', lib: '.sakura-library' },
+    { id: 'kawaii', home: '.tama-home', lib: '[data-library="kawaii"]' },
+    { id: 'arcade', home: '.arcade-home', lib: '[data-library="arcade"]' },
+    { id: 'zine', home: '.zine-home', lib: '[data-library="zine"]' },
   ];
   for (const tema of temas) {
     await page.addInitScript((id) => localStorage.setItem('sakura_theme', id), tema.id);
@@ -900,6 +956,9 @@ test('los ocho temas nuevos conservan home y biblioteca propias', async ({ page 
     }
     await page.getByRole('tab', { name: /Biblioteca/ }).click();
     await expect(page.locator(tema.lib)).toBeVisible();
+    // Los tests de estructura y capturas de e2e/visuals.spec.ts comprueban
+    // que estos tres temas no reutilizan el mock decorativo de Sakura.
+    // Aquí solo anclamos el contenedor propio de cada uno.
   }
 });
 

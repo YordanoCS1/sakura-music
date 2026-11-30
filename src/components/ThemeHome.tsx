@@ -909,13 +909,15 @@ export default function ThemeHome({
   }
 
   if (theme === 'arcade') {
+    const destacada = tracks[0];
     return (
       <div className="arcade-home">
         <div className="arcade-marquesina">
-          <span>★ HANAMI BEATS ★ FLOR DE PÉTALOS ★ SAKURA RUSH ★</span>
+          <span>★ HANAMI BEATS ★ FLOR DE PÉTALOS ★ SAKURA RUSH ★ 1UP ★</span>
         </div>
         <div className="arcade-cuerpo">
-          <div>
+          <div className="arcade-copia">
+            <span className="arcade-kicker">1UP · INSERT COIN · 2026</span>
             <h1>
               LA MÚSICA ES UN <em>JUEGO</em>
             </h1>
@@ -928,20 +930,156 @@ export default function ThemeHome({
                 <Search className="w-4 h-4" /> Buscar música
               </button>
             </div>
+            {destacada && (
+              <button
+                type="button"
+                className="arcade-destacada"
+                onClick={() => onNavigate('library')}
+              >
+                <span className="arcade-destacada-cover">
+                  {destacada.cover_url ? (
+                    <img src={getCoverSrc(destacada.cover_url)} alt="" />
+                  ) : (
+                    <span aria-hidden="true">★</span>
+                  )}
+                </span>
+                <span className="arcade-destacada-texto">
+                  <small>MEJOR PUNTUACIÓN</small>
+                  <strong>{destacada.title}</strong>
+                  <em>{destacada.artist}</em>
+                </span>
+              </button>
+            )}
           </div>
-          <button
-            type="button"
-            className={`arcade-boton ${jugandoArcade ? 'is-on' : ''}`}
-            onClick={() => setJugandoArcade((v) => !v)}
-          >
-            {jugandoArcade ? 'PAUSA ⏸' : 'PULSA PLAY'}
-          </button>
+          <div className="arcade-maquina">
+            <svg viewBox="0 0 320 420" role="presentation" aria-hidden="true">
+              <rect
+                x="26"
+                y="14"
+                width="268"
+                height="62"
+                rx="10"
+                fill="#ff3d9a"
+                stroke="#4de8ff"
+                strokeWidth="5"
+              />
+              <text
+                x="160"
+                y="55"
+                textAnchor="middle"
+                fill="#fff4fa"
+                fontFamily="Fraunces Variable, serif"
+                fontSize="26"
+                fontWeight="900"
+              >
+                SAKURA
+              </text>
+              <path
+                d="M40 76 H280 L268 132 H52 Z"
+                fill="#3d2259"
+                stroke="#d6ff5c"
+                strokeWidth="4"
+              />
+              <rect
+                x="58"
+                y="140"
+                width="204"
+                height="150"
+                rx="12"
+                fill="#120a20"
+                stroke="#4de8ff"
+                strokeWidth="5"
+              />
+              <rect x="72" y="154" width="176" height="122" rx="8" fill="#1d1b2a" />
+              <path d="M80 162 H240 V224 H80 Z" fill="#2a1840" opacity=".6" />
+              <text
+                x="160"
+                y="192"
+                textAnchor="middle"
+                fill="#4de8ff"
+                fontFamily="monospace"
+                fontSize="13"
+              >
+                1UP 002400
+              </text>
+              <text
+                x="160"
+                y="226"
+                textAnchor="middle"
+                fill="#d6ff5c"
+                fontFamily="monospace"
+                fontSize="12"
+              >
+                INSERT COIN
+              </text>
+              <text
+                x="160"
+                y="256"
+                textAnchor="middle"
+                fill="#ff3d9a"
+                fontFamily="monospace"
+                fontSize="10"
+              >
+                ★ ★ ★
+              </text>
+              <path
+                d="M52 292 H268 L292 378 H28 Z"
+                fill="#3d2259"
+                stroke="#ff3d9a"
+                strokeWidth="5"
+              />
+              <ellipse
+                cx="96"
+                cy="330"
+                rx="30"
+                ry="14"
+                fill="#1b0f2b"
+                stroke="#4de8ff"
+                strokeWidth="3"
+              />
+              <rect x="93" y="288" width="7" height="34" rx="3" fill="#d6ff5c" />
+              <circle cx="96" cy="286" r="13" fill="#ff3d9a" stroke="#fff4fa" strokeWidth="3" />
+              <circle cx="216" cy="324" r="12" fill="#4de8ff" stroke="#fff4fa" strokeWidth="3" />
+              <circle cx="246" cy="340" r="12" fill="#ff3d9a" stroke="#fff4fa" strokeWidth="3" />
+              <rect
+                x="40"
+                y="378"
+                width="240"
+                height="26"
+                rx="6"
+                fill="#1b0f2b"
+                stroke="#d6ff5c"
+                strokeWidth="3"
+              />
+              <text
+                x="160"
+                y="396"
+                textAnchor="middle"
+                fill="#d6ff5c"
+                fontFamily="monospace"
+                fontSize="11"
+              >
+                PLAYER 1 · READY
+              </text>
+            </svg>
+            <button
+              type="button"
+              className={`arcade-boton ${jugandoArcade ? 'is-on' : ''}`}
+              onClick={() => setJugandoArcade((v) => !v)}
+              aria-label={
+                jugandoArcade ? 'Pausar máquina arcade' : 'Pulsar play en la máquina arcade'
+              }
+            >
+              {jugandoArcade ? 'PAUSA ⏸' : 'PLAY ▶'}
+            </button>
+          </div>
         </div>
       </div>
     );
   }
 
   if (theme === 'zine') {
+    const destacada = tracks[0];
     return (
       <div className="zine-home">
         <div className="zine-cab">
@@ -949,10 +1087,10 @@ export default function ThemeHome({
           <b>VIÑETAS SONORAS</b>
         </div>
         <div className="zine-cinta">
-          <span>★★ HANAMI BEATS ★ MÚSICA DE BOLSILLO ★ SAKURA RUSH ★★</span>
+          <span>★★ HANAMI BEATS ★ MÚSICA DE BOLSILLO ★ SAKURA RUSH ★ RECORTE Nº 01 ★★</span>
         </div>
         <div className="zine-cuerpo">
-          <div>
+          <div className="zine-copia">
             <h1>
               ¡MÚSICA <mark>BOMBA!</mark>
             </h1>
@@ -963,9 +1101,105 @@ export default function ThemeHome({
             <button type="button" onClick={() => onNavigate('library')}>
               Ver las viñetas <ArrowRight className="w-4 h-4" />
             </button>
+            {destacada && (
+              <button
+                type="button"
+                className="zine-destacada"
+                onClick={() => onNavigate('library')}
+              >
+                <span className="zine-destacada-cover">
+                  {destacada.cover_url ? (
+                    <img src={getCoverSrc(destacada.cover_url)} alt="" />
+                  ) : (
+                    <span aria-hidden="true">桜</span>
+                  )}
+                </span>
+                <span className="zine-destacada-texto">
+                  <small>RECORTE DE PORTADA</small>
+                  <strong>{destacada.title}</strong>
+                  <em>{destacada.artist}</em>
+                </span>
+              </button>
+            )}
           </div>
-          <div className="zine-sol" aria-hidden="true">
-            桜
+          <div className="zine-arte" aria-hidden="true">
+            <svg viewBox="0 0 420 420" role="presentation">
+              <rect
+                x="20"
+                y="18"
+                width="380"
+                height="384"
+                fill="#fffdf8"
+                stroke="#14100f"
+                strokeWidth="6"
+              />
+              <circle cx="250" cy="180" r="108" fill="#ff2e88" stroke="#14100f" strokeWidth="7" />
+              <path
+                d="M42 92 L150 60 L162 148 L54 178 Z"
+                fill="#ffe14d"
+                stroke="#14100f"
+                strokeWidth="6"
+              />
+              <path
+                d="M270 280 L392 248 L400 336 L278 364 Z"
+                fill="#7be8b5"
+                stroke="#14100f"
+                strokeWidth="6"
+              />
+              <path
+                d="M74 268 L182 250 L196 336 L88 354 Z"
+                fill="#2e5bff"
+                stroke="#14100f"
+                strokeWidth="6"
+              />
+              <g stroke="#14100f" strokeWidth="5" fill="none">
+                <circle cx="106" cy="120" r="22" />
+                <path d="M96 120 h20 M106 110 v20" />
+                <path
+                  d="M330 108 l8 18 20 2 -15 13 4 20 -17 -10 -17 10 4 -20 -15 -13 20 -2 Z"
+                  fill="#ffe14d"
+                />
+              </g>
+              <text
+                x="250"
+                y="212"
+                textAnchor="middle"
+                fill="#fffdf8"
+                fontFamily="Fraunces Variable, serif"
+                fontSize="96"
+                fontWeight="900"
+              >
+                桜
+              </text>
+              <rect
+                x="126"
+                y="26"
+                width="90"
+                height="26"
+                fill="#14100f"
+                opacity=".82"
+                transform="rotate(-4 126 26)"
+              />
+              <rect
+                x="300"
+                y="362"
+                width="90"
+                height="26"
+                fill="#14100f"
+                opacity=".82"
+                transform="rotate(-4 300 362)"
+              />
+              <text
+                x="40"
+                y="392"
+                fill="#14100f"
+                fontFamily="monospace"
+                fontSize="12"
+                fontWeight="700"
+              >
+                CORTAR · PEGAR · SONAR
+              </text>
+            </svg>
           </div>
         </div>
       </div>

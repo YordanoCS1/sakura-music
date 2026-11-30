@@ -54,7 +54,9 @@ red, y se carga bajo demanda. La declaración y los selectores viven en
 | `shonen` | Shōnen | Viñetas, rojo y negro, dinamismo de cómic |
 | `ghost` | Fantasmas | Neo-brutalismo nocturno, bordes duros y neón ácido |
 | `samurai` | Samurái | Lacado rojo/negro, textura de armadura, serif marcada |
-| `kawaii` | Kawaii | Pastel, redondeado extremo y detalles playful |
+| `kawaii` | Kawaii | **Reproductor-tamagotchi**: concha `#ffd1e8`, crema `#fff7f0`, LCD `#1d1b2a` y menta `#8ff0c9`; Home con monstruo de estado y botones A/B/C, biblioteca de criaturas con pantalla principal |
+| `arcade` | Kawaii Arcade | **Máquina de jugar**: ciruela `#1b0f2b`, rosa `#ff3d9a`, cian `#4de8ff` y lima `#d6ff5c`; Home con marquesina, mueble SVG y botón Play; biblioteca de consola CRT y cartuchos filtrables |
+| `zine` | Zine Pastel | **Fanzine de recortes**: papel `#f7f3ed`, negro `#14100f`, rosa `#ff2e88`, azul `#2e5bff` y amarillo `#ffe14d`; Home con cinta de noticias y collage SVG; biblioteca con portada, índice y recortes girados |
 | `manga` | Manga | **Revista de viñetas**: papel `#fbfaf7`, tinta `#101010`, tramado screentone y un solo acento rojo `#d62828` |
 | `sakura` | Sakura | **Woodland Illustration**: Home con un cerezo SVG; biblioteca nocturna con rama ilustrada y tarjetas enmarcadas en oro, sin fotografía |
 | `loto` | Loto Imperial | **Tríptico de seda**: rollos con varillas doradas, aletas laterales y sellos |
@@ -82,7 +84,7 @@ el encabezado `IDENTIDAD POR TEMA`.
 
 | Familia | Cantidad | Biblioteca | Navegación | Superficies |
 |---|---|---|---|---|
-| Propios (`space`, `sumie`, `byobu`, `shoji`, `origami`, `swiss`, `sumiink`, `moonlit`, `ledger`, `shonen`, `ghost`, `samurai`, `kawaii`, `manga`, `sakura`, `loto`, `ukiyo`, `vinilo`, `karesansui`) | 19 | `ThemeLibrary` propio | `ThemeHome` + `ThemeNav` propios | `data-skin={tema}`, estilos, iconos y splash propios |
+| Propios (`space`, `sumie`, `byobu`, `shoji`, `origami`, `swiss`, `sumiink`, `moonlit`, `ledger`, `shonen`, `ghost`, `samurai`, `kawaii`, `manga`, `sakura`, `loto`, `ukiyo`, `vinilo`, `karesansui`, `arcade`, `zine`) | 21 | `ThemeLibrary` propio | `ThemeHome` + `ThemeNav` propios | `data-skin={tema}`, estilos, iconos y splash propios |
 | Fallback (temas importados) | — | `LibraryTab` con 9 vistas + `VirtualizedGrid` | `ZenTopNav` | Tokens + `App.css`; ningún tema oficial la usa |
 
 ### Notas visuales de Estudio
