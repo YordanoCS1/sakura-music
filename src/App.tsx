@@ -162,6 +162,12 @@ export default function App() {
     setActiveTrackForGlow(activeTrack);
   }, [activeTrack]);
 
+  // El tema también vive en <html> para que las view transitions sepan
+  // qué identidad aplicar al barrido de root.
+  useEffect(() => {
+    document.documentElement.dataset['skin'] = temaBase;
+  }, [temaBase]);
+
   const setActiveTab = useThemeTransition(temaBase, (tab) => {
     sonidoUI(temaBase, 'click');
     setActiveTabRaw(tab);

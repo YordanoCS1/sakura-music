@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="es" data-tema="arcade">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sakura · transiciones Arcade y Zine</title>
+    <style>
+      @font-face {
+        font-family: 'Jakarta';
+        src: url('../../../public/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Fraunces';
+        src: url('../../../public/fonts/fraunces-latin-variable.woff2') format('woff2');
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: 'Mono';
+        src: url('../../../public/fonts/jetbrains-mono-latin.woff2') format('woff2');
+      }
+
+      @layer reset, base, temas, componentes, transiciones;
+
+      @layer base {
+        :root {
+          --fuente-display: 'Fraunces', Georgia, serif;
+          --fuente-ui: 'Jakarta', system-ui, sans-serif;
+          --fuente-mono: 'Mono', monospace;
+          --in-oklab: ;
+        }
+        @supports (background: linear-gradient(in oklab, white, black)) {
+          :root {
+            --in-oklab: in oklab;
+          }
+        }
+        body {
+          margin: 0;
+          min-height: 100vh;
+          padding: 26px clamp(16px, 4vw, 52px) 60px;
+          background: var(--fondo);
+          color: var(--texto);
+          font:
+            15px/1.5 var(--fuente-ui),
+            system-ui,
+            sans-serif;
+        }
+        button {
+          font: inherit;
+          color: inherit;
+          cursor: pointer;
+        }
+        :focus-visible {
+          outline: 3px solid var(--acento-2);
+          outline-offset: 3px;
+        }
+        [hidden] {
+          display: none !important;
+        }
+      }
+
+      @layer temas {
+        html[data-tema='arcade'] {
+          --fondo: #1b0f2b;
+          --superficie: #2a1840;
+          --inset: #120a20;
+          --acento: oklch(0.68 0.24 335);
+          --acento-2: oklch(0.83 0.19 210);
+          --acento-3: oklch(0.92 0.22 125);
+          --texto: #fff4fa;
+          --suave: #d9c4e8;
+          --borde: var(--acento-2);
+          --radio: 18px;
+          --sombra:
+            0 0 0 4px var(--acento), 0 30px 70px rgb(0 0 0 / 0.55);
+          --numero: '1UP';
+        }
+        html[data-tema='zine'] {
+          --fondo: #f7f3ed;
+          --superficie: #fffdf8;
+          --inset: #ffe14d;
+          --acento: oklch(0.66 0.24 5);
+          --acento-2: oklch(0.55 0.22 265);
+          --acento-3: oklch(0.93 0.19 100);
+          --texto: #14100f;
+          --suave: #3d3835;
+          --borde: #14100f;
+          --radio: 0px;
+          --sombra: 12px 12px 0 #14100f;
+          --numero: 'Nº';
+        }
+        /* Tintas derivadas: se mezclan en OKLab para no teñir de magenta los neutros. */
+        :root {
+          --acento-claro: color-mix(in oklab, var(--acento) 76%, white);
+          --acento-oscuro: color-mix(in oklab, var(--acento) 74%, black);
+          --borde-suave: color-mix(in oklab, var(--borde) 45%, transparent);
+          --superficie-alta: color-mix(in oklab, var(--superficie) 86%, white);
+          --superficie-baja: color-mix(in oklab, var(--superficie) 88%, black);
+        }
+        html[data-tema='arcade'] body {
+          background-image:
+            radial-gradient(var(--borde-suave) 1px, transparent 1px),
+            radial-gradient(circle at 78% 6%, color-mix(in oklab, var(--acento) 20%, transparent), transparent 42%);
+          background-size: 22px 22px, auto;
+        }
+        html[data-tema='zine'] body {
+          background-image: repeating-linear-gradient(
+            0deg,
+            color-mix(in oklab, var(--texto) 5%, transparent) 0 1px,
+            transparent 1px 28px
+          );
+        }
+      }
+
+      @layer componentes {
+        .cabecera {
+          display: flex;
+          align-items: end;
+          justify-content: space-between;
+          gap: 20px;
+          flex-wrap: wrap;
+          max-inline-size: 1240px;
+          margin: 0 auto 26px;
+          padding-bottom: 14px;
+          border-bottom: 3px solid var(--borde);
+        }
+        .marca {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .marca i {
+          inline-size: 34px;
+          block-size: 34px;
+          display: grid;
+          place-items: center;
+          border: 3px solid var(--borde);
+          background: var(--acento);
+          color: #14100f;
+          font: 900 17px var(--fuente-display);
+          font-style: normal;
+          transform: rotate(-6deg);
+        }
+        .marca b {
+          display: block;
+          font: 900 clamp(20px, 3vw, 30px)/1 var(--fuente-display);
+          letter-spacing: -0.04em;
+        }
+        .marca small {
+          color: var(--suave);
+          font: 10px var(--fuente-mono);
+          letter-spacing: 0.12em;
+        }
+        .selector {
+          display: flex;
+          gap: 6px;
+          padding: 5px;
+          border: 3px solid var(--borde);
+          border-radius: var(--radio);
+          background: var(--superficie);
+        }
+        .selector button {
+          padding: 9px 18px;
+          border: 0;
+          border-radius: calc(var(--radio) / 1.4);
+          background: transparent;
+          color: var(--suave);
+          font: 800 12px var(--fuente-mono);
+          letter-spacing: 0.06em;
+        }
+        .selector button[aria-pressed='true'] {
+          background: var(--acento-2);
+          color: #14100f;
+        }
+        html[data-tema='zine'] .selector button[aria-pressed='true'] {
+          color: #fffdf8;
+        }
+
+        .banco {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) 270px;
+          gap: 26px;
+          align-items: start;
+          max-inline-size: 1240px;
+          margin: 0 auto;
+        }
+        .escenario {
+          border: 4px solid var(--borde);
+          border-radius: var(--radio);
+          background: var(--superficie);
+          box-shadow: var(--sombra);
+          overflow: hidden;
+        }
+        .esc-cab {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 12px 18px;
+          border-bottom: 3px solid var(--borde);
+          background: var(--inset);
+        }
+        .esc-paso {
+          font: 700 10px var(--fuente-mono);
+          letter-spacing: 0.14em;
+          color: var(--acento-3);
+        }
+        html[data-tema='zine'] .esc-paso {
+          color: #14100f;
+        }
+        .esc-titulo {
+          font: 900 clamp(18px, 2.6vw, 26px)/1 var(--fuente-display);
+          letter-spacing: -0.03em;
+        }
+        .esc-titulo:focus {
+          outline: none;
+        }
+        .esc-titulo:focus-visible {
+          outline: 3px solid var(--acento-2);
+          outline-offset: 5px;
+        }
+        .pista {
+          padding: 14px 18px;
+          color: var(--suave);
+          font-size: 13px;
+        }
+        .vistas {
+          padding: 20px;
+          min-block-size: 430px;
+        }
+
+        /* Biblioteca: cartuchos en Arcade, recortes en Zine. */
+        .lista {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+          gap: 18px;
+          max-block-size: 420px;
+          overflow-y: auto;
+          padding: 4px;
+        }
+        .tarjeta {
+          position: relative;
+          padding: 12px;
+          border: 3px solid var(--borde);
+          border-radius: var(--radio);
+          background: var(--superficie-alta);
+          text-align: left;
+          transition:
+            transform 180ms ease,
+            box-shadow 180ms ease;
+        }
+        .tarjeta:hover:not(:disabled) {
+          transform: translateY(-5px);
+        }
+        html[data-tema='arcade'] .tarjeta:hover:not(:disabled) {
+          box-shadow: 5px 5px 0 var(--acento-2);
+        }
+        html[data-tema='zine'] .tarjeta {
+          rotate: var(--giro, 0deg);
+        }
+        html[data-tema='zine'] .tarjeta:nth-child(even) {
+          --giro: 1.4deg;
+        }
+        html[data-tema='zine'] .tarjeta:nth-child(3n) {
+          --giro: -1.6deg;
+        }
+        html[data-tema='zine'] .tarjeta:hover:not(:disabled) {
+          box-shadow: 7px 7px 0 var(--texto);
+          rotate: 0deg;
+        }
+        .tarjeta .portada {
+          display: grid;
+          place-items: center;
+          aspect-ratio: 1;
+          border: 3px solid var(--borde);
+          border-radius: calc(var(--radio) / 1.6);
+          background: var(--acento-claro);
+          overflow: hidden;
+        }
+        .tarjeta .portada svg {
+          inline-size: 100%;
+          block-size: 100%;
+          display: block;
+        }
+        .tarjeta strong,
+        .tarjeta small {
+          display: block;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .tarjeta strong {
+          margin-block-start: 9px;
+          font: 900 16px var(--fuente-display);
+          color: var(--texto);
+        }
+        .tarjeta small {
+          font: 10px var(--fuente-mono);
+          color: var(--suave);
+        }
+        .cinta {
+          position: absolute;
+          inset-block-start: -12px;
+          inset-inline-start: 50%;
+          inline-size: 64px;
+          block-size: 20px;
+          translate: -50% 0;
+          rotate: -3deg;
+          background: color-mix(in oklab, var(--texto) 78%, transparent);
+        }
+        html[data-tema='arcade'] .cinta {
+          display: none;
+        }
+        /* :has() evita una clase de estado gestionada a mano en JS. */
+        .escenario:has(.tarjeta.is-activo) {
+          border-color: var(--acento);
+        }
+        /* Reproductor. */
+        .player {
+          display: grid;
+          grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+          gap: 26px;
+          align-items: center;
+        }
+        .hero {
+          inline-size: 100%;
+          aspect-ratio: 1;
+          border: 4px solid var(--borde);
+          border-radius: calc(var(--radio) / 1.2);
+          box-shadow: 9px 9px 0 var(--acento-2);
+          overflow: hidden;
+          width: fit-content;
+          margin: 0 auto;
+        }
+        .hero svg {
+          inline-size: 100%;
+          block-size: 100%;
+          display: block;
+        }
+        .player h2 {
+          margin: 0;
+          font: 900 clamp(30px, 5vw, 60px)/0.95 var(--fuente-display);
+          letter-spacing: -0.05em;
+        }
+        .player h2 em {
+          display: block;
+          font-style: normal;
+          color: var(--acento);
+        }
+        .player .artista {
+          margin: 10px 0 0;
+          color: var(--suave);
+          font: 13px var(--fuente-mono);
+        }
+        .linea {
+          block-size: 4px;
+          margin-block: 22px;
+          border-radius: 99px;
+          background: var(--borde-suave);
+          overflow: hidden;
+        }
+        .linea i {
+          display: block;
+          block-size: 100%;
+          inline-size: 62%;
+          background: var(--acento-2);
+        }
+        .tiempos {
+          display: flex;
+          justify-content: space-between;
+          font: 10px var(--fuente-mono);
+          color: var(--suave);
+        }
+        .controles {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-block-start: 22px;
+        }
+        .controles button {
+          inline-size: 46px;
+          block-size: 46px;
+          display: grid;
+          place-items: center;
+          border: 3px solid var(--borde);
+          border-radius: 50%;
+          background: var(--superficie-alta);
+          color: var(--texto);
+          font: 900 16px var(--fuente-mono);
+        }
+        .controles button.principal {
+          inline-size: 62px;
+          block-size: 62px;
+          background: var(--acento);
+          color: #14100f;
+          box-shadow: 0 0 22px color-mix(in oklab, var(--acento) 60%, transparent);
+        }
+        .volver {
+          margin-block-start: 20px;
+          padding: 11px 18px;
+          border: 3px solid var(--borde);
+          border-radius: calc(var(--radio) / 1.4);
+          background: transparent;
+          font: 800 11px var(--fuente-mono);
+          letter-spacing: 0.08em;
+        }
+        .volver:hover {
+          background: var(--superficie-alta);
+        }
+
+        .notas {
+          border: 3px solid var(--borde);
+          border-radius: var(--radio);
+          background: var(--superficie);
+          padding: 18px;
+        }
+        .notas h2 {
+          margin: 0 0 6px;
+          font: 900 21px var(--fuente-display);
+          letter-spacing: -0.03em;
+        }
+        .notas > p {
+          margin: 0 0 18px;
+          color: var(--suave);
+          font-size: 13px;
+        }
+        .nota {
+          padding-block: 12px;
+          border-top: 1px solid var(--borde-suave);
+        }
+        .nota code {
+          display: block;
+          color: var(--acento-2);
+          font: 700 11px var(--fuente-mono);
+          margin-bottom: 4px;
+        }
+        .nota span {
+          color: var(--suave);
+          font-size: 12px;
+          line-height: 1.45;
+        }
+        .pie {
+          max-inline-size: 1240px;
+          margin: 24px auto 0;
+          color: var(--suave);
+          font: 11px var(--fuente-mono);
+        }
+      }
+
+      @layer transiciones {
+        /* La portada Seleccionada y el hero comparten UN solo nombre. */
+        .tarjeta.is-activo .portada,
+        .hero {
+          view-transition-name: portada;
+        }
+        .esc-titulo {
+          view-transition-name: titulo-vista;
+          width: fit-content;
+        }
+        ::view-transition-old(portada),
+        ::view-transition-new(portada) {
+          height: 100%;
+          object-fit: cover;
+        }
+        ::view-transition-group(portada) {
+          animation-duration: 460ms;
+        }
+        ::view-transition-group(titulo-vista) {
+          animation-duration: 260ms;
+        }
+
+        html[data-tema='arcade']::view-transition-old(root) {
+          animation: barrido-salida 240ms ease both;
+        }
+        html[data-tema='arcade']::view-transition-new(root) {
+          animation: barrido-entrada 300ms ease both;
+        }
+        @keyframes barrido-salida {
+          to {
+            opacity: 0;
+            transform: translateX(-30px) scale(0.98);
+          }
+        }
+        @keyframes barrido-entrada {
+          from {
+            opacity: 0;
+            transform: translateX(30px) scale(0.98);
+            filter: brightness(1.5);
+          }
+        }
+        html[data-tema='arcade'] ::view-transition-group(portada) {
+          animation: destello-carton 460ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+        }
+        @keyframes destello-carton {
+          0% {
+            filter: brightness(1.8);
+          }
+          55% {
+            filter: brightness(1.2);
+          }
+          100% {
+            filter: brightness(1);
+          }
+        }
+
+        html[data-tema='zine']::view-transition-old(root) {
+          animation: recorte-salida 200ms steps(3, end) both;
+        }
+        html[data-tema='zine']::view-transition-new(root) {
+          animation: recorte-entrada 260ms steps(4, end) both;
+        }
+        @keyframes recorte-salida {
+          to {
+            opacity: 0;
+            transform: rotate(2deg) translateX(-14px);
+          }
+        }
+        @keyframes recorte-entrada {
+          from {
+            opacity: 0;
+            transform: rotate(-2deg) translateX(18px);
+          }
+        }
+        html[data-tema='zine'] ::view-transition-group(portada) {
+          animation: pegar-recorte 460ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+        }
+        @keyframes pegar-recorte {
+          from {
+            transform: rotate(-9deg) scale(0.78);
+          }
+          70% {
+            transform: rotate(2deg) scale(1.03);
+          }
+          to {
+            transform: rotate(0deg) scale(1);
+          }
+        }
+
+        /* La animación activa se congela durante la view transition: se apaga
+           en la tarjeta elegida justo antes de capturar el snapshot. */
+        .tarjeta.is-activo {
+          animation: none !important;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          @supports ((animation-timeline: view()) and (animation-range: entry)) {
+            .tarjeta {
+              animation: entrar-recorte auto linear both;
+              animation-timeline: view();
+              animation-range: entry, exit;
+            }
+            @keyframes entrar-recorte {
+              entry 0% {
+                opacity: 0.3;
+                translate: 0 14px;
+              }
+              entry 100%,
+              exit 0% {
+                opacity: 1;
+                translate: 0 0;
+              }
+              exit 100% {
+                opacity: 0.3;
+                translate: 0 -14px;
+              }
+            }
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          ::view-transition-group(*),
+          ::view-transition-old(*),
+          ::view-transition-new(*) {
+            animation: none !important;
+          }
+          .tarjeta,
+          .escenario,
+          .hero {
+            animation: none !important;
+            transition: none !important;
+          }
+        }
+      }
+
+      @media (max-width: 900px) {
+        .banco {
+          grid-template-columns: 1fr;
+        }
+        .player {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="marca">
+        <i aria-hidden="true">桜</i>
+        <div>
+          <b>Banco de transiciones</b>
+          <small>SAKURA · LABORATORIO VISUAL</small>
+        </div>
+      </div>
+      <div class="selector" role="group" aria-label="Elegir tema">
+        <button type="button" data-tema="arcade" aria-pressed="true">Arcade</button>
+        <button type="button" data-tema="zine" aria-pressed="false">Zine</button>
+      </div>
+    </header>
+
+    <main class="banco">
+      <section class="escenario" aria-label="Demostración de la transición">
+        <div class="esc-cab">
+          <span class="esc-paso" id="paso">01 · BIBLIOTECA</span>
+          <strong class="esc-titulo" id="titulo-vista" tabindex="-1">Cartuchos de Sakura</strong>
+        </div>
+        <p class="pista" id="pista">Elegí una portada y mirá cómo se convierte en carátula.</p>
+        <div class="vistas">
+          <div class="lista" id="vista-lista"></div>
+          <div class="player" id="vista-player" hidden>
+            <div class="hero" id="hero"></div>
+            <div>
+              <h2 id="nombre-player"></h2>
+              <p class="artista" id="artista-player"></p>
+              <div class="linea"><i></i></div>
+              <div class="tiempos"><span>1:14</span><span>3:20</span></div>
+              <div class="controles" aria-label="Controles de reproducción">
+                <button type="button" aria-label="Pista anterior">‹</button>
+                <button type="button" class="principal" aria-label="Pausar">Ⅱ</button>
+                <button type="button" aria-label="Pista siguiente">›</button>
+              </div>
+              <button type="button" class="volver" id="volver">Volver a la biblioteca</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="notas">
+        <h2>Qué se está probando</h2>
+        <p>La misma portada existe antes y después. El navegador calcula el cambio de tamaño y posición; el resto de la vista se transforma con una identidad distinta por tema.</p>
+        <div class="nota">
+          <code>startViewTransition()</code>
+          <span>Envuelve el cambio del DOM. Si el navegador no lo soporta, la vista cambia igual, sin animación.</span>
+        </div>
+        <div class="nota">
+          <code>view-transition-name: portada</code>
+          <span>Un único elemento por estado: la tarjeta elegida y el hero. El nombre se limpia al terminar.</span>
+        </div>
+        <div class="nota">
+          <code>color-mix(in oklab, …)</code>
+          <span>Los tonos salen de un acento en OKLCH mezclado en OKLab, para que los neutros no se tiñan de rosa.</span>
+        </div>
+        <div class="nota">
+          <code>:has()</code>
+          <span>El marco y la cinta reaccionan a la tarjeta activa sin clases de estado gestionadas a mano.</span>
+        </div>
+        <div class="nota">
+          <code>animation-timeline: view()</code>
+          <span>Entrada y salida ligadas al desplazamiento, sólo si el navegador lo soporta y sin preferencia de menos movimiento.</span>
+        </div>
+      </aside>
+    </main>
+
+    <p class="pie">Abrí este archivo con doble clic: funciona sin red y sin dependencias.</p>
+
+    <script>
+      const pistas = [
+        {
+          titulo: 'Hanami Beats',
+          artista: 'Flor de Pétalos',
+          simbolo: '★',
+          a: 'oklch(0.68 0.24 335)',
+          b: 'oklch(0.83 0.19 210)',
+        },
+        {
+          titulo: 'Sakura Rush',
+          artista: 'Neón Nocturno',
+          simbolo: '◈',
+          a: 'oklch(0.83 0.19 210)',
+          b: 'oklch(0.92 0.22 125)',
+        },
+        {
+          titulo: 'Flor de Papel',
+          artista: 'Zine Sonoro',
+          simbolo: '✦',
+          a: 'oklch(0.66 0.24 5)',
+          b: 'oklch(0.93 0.19 100)',
+        },
+        {
+          titulo: 'Bolsillo Azul',
+          artista: 'Cinta Adhesiva',
+          simbolo: '✺',
+          a: 'oklch(0.55 0.22 265)',
+          b: 'oklch(0.68 0.24 335)',
+        },
+        {
+          titulo: 'Pétalo Eléctrico',
+          artista: 'Máquina 01',
+          simbolo: '❀',
+          a: 'oklch(0.92 0.22 125)',
+          b: 'oklch(0.68 0.24 335)',
+        },
+        {
+          titulo: 'Última Viñeta',
+          artista: 'Recorte Nº 06',
+          simbolo: '♪',
+          a: 'oklch(0.93 0.19 100)',
+          b: 'oklch(0.55 0.22 265)',
+        },
+      ];
+
+      const root = document.documentElement;
+      const lista = document.getElementById('vista-lista');
+      const player = document.getElementById('vista-player');
+      const hero = document.getElementById('hero');
+      const tituloVista = document.getElementById('titulo-vista');
+      const paso = document.getElementById('paso');
+      const pistaTexto = document.getElementById('pista');
+      const nombrePlayer = document.getElementById('nombre-player');
+      const artistaPlayer = document.getElementById('artista-player');
+      const volver = document.getElementById('volver');
+      const botonesTema = [...document.querySelectorAll('.selector button')];
+      let tema = 'arcade';
+      let seleccion = -1;
+
+      function portadaSvg(pista, gran) {
+        const tam = gran ? 420 : 160;
+        if (tema === 'zine') {
+          const corte = tam * 0.3;
+          return `<svg viewBox="0 0 ${tam} ${tam}" role="presentation" aria-hidden="true">
+            <rect width="${tam}" height="${tam}" fill="${pista.a}" />
+            <path d="M${tam} 0 L${tam} ${corte} L0 ${tam} L0 ${tam - corte} Z" fill="${pista.b}" />
+            <circle cx="${tam * 0.5}" cy="${tam * 0.46}" r="${tam * 0.29}" fill="none" stroke="#14100f" stroke-width="${tam * 0.02}" />
+            <text x="50%" y="62%" text-anchor="middle" fill="#fffdf8" stroke="#14100f" stroke-width="${tam * 0.018}" paint-order="stroke" font-size="${tam * 0.34}" font-family="Georgia, serif">${pista.simbolo}</text>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 ${tam} ${tam}" role="presentation" aria-hidden="true">
+          <defs>
+            <linearGradient id="g${tam}${pista.simbolo.charCodeAt(0)}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="${pista.a}" />
+              <stop offset="1" stop-color="${pista.b}" />
+            </linearGradient>
+          </defs>
+          <rect width="${tam}" height="${tam}" fill="url(#g${tam}${pista.simbolo.charCodeAt(0)})" />
+          <circle cx="${tam * 0.5}" cy="${tam * 0.46}" r="${tam * 0.29}" fill="none" stroke="#fffdf8" stroke-opacity=".85" stroke-width="${tam * 0.018}" />
+          <text x="50%" y="62%" text-anchor="middle" fill="#fffdf8" font-size="${tam * 0.34}" font-family="Georgia, serif">${pista.simbolo}</text>
+        </svg>`;
+      }
+
+      function pintarLista() {
+        lista.innerHTML = pistas
+          .map(
+            (pista, i) => `<button type="button" class="tarjeta" data-indice="${i}">
+              <span class="cinta" aria-hidden="true"></span>
+              <span class="portada">${portadaSvg(pista, false)}</span>
+              <strong>${pista.titulo}</strong>
+              <small>${pista.artista}</small>
+            </button>`,
+          )
+          .join('');
+        lista.querySelectorAll('.tarjeta').forEach((boton) => {
+          boton.addEventListener('click', () => abrir(Number(boton.dataset.indice)));
+        });
+        observarTarjetas();
+      }
+
+      function pintarPlayer(i) {
+        const pista = pistas[i];
+        hero.innerHTML = portadaSvg(pista, true);
+        // El nombre se asigna al vuelo: en detalle se llama "portada" a secas.
+        hero.style.viewTransitionName = 'portada';
+        nombrePlayer.innerHTML = `${pista.titulo}<em>${pista.artista}</em>`;
+        artistaPlayer.textContent = `${root.dataset.tema === 'arcade' ? 'CARTUCHO' : 'RECORTE'} ${String(i + 1).padStart(2, '0')} · ÁLBUM LOCAL`;
+      }
+
+      function enfocar() {
+        tituloVista.focus({ preventScroll: true });
+      }
+
+      function abrir(i) {
+        // Preparamos el estado antes de capturar: una sola tarjeta lleva el nombre.
+        lista.querySelectorAll('.tarjeta').forEach((b) => b.classList.remove('is-activo'));
+        const elegida = lista.querySelector(`.tarjeta[data-indice='${i}']`);
+        elegida?.classList.add('is-activo');
+        seleccion = i;
+
+        const cambiar = () => {
+          pintarPlayer(i);
+          lista.hidden = true;
+          player.hidden = false;
+          paso.textContent = '02 · REPRODUCTOR';
+          tituloVista.textContent = 'Reproduciendo';
+          pistaTexto.textContent = 'La portada se ha convertido en la carátula del reproductor.';
+        };
+        transicionar(cambiar);
+      }
+
+      function cerrar() {
+        const cambiar = () => {
+          player.hidden = true;
+          lista.hidden = false;
+          paso.textContent = '01 · BIBLIOTECA';
+          tituloVista.textContent = tema === 'arcade' ? 'Cartuchos de Sakura' : 'Recortes de música';
+          pistaTexto.textContent = 'Elegí una portada y mirá cómo se convierte en carátula.';
+          if (seleccion >= 0) {
+            const elegida = lista.querySelector(`.tarjeta[data-indice='${seleccion}']`);
+            elegida?.classList.add('is-activo');
+          }
+        };
+        transicionar(cambiar, true);
+      }
+
+      function transicionar(cambiar, limpiar = false) {
+        if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          cambiar();
+          enfocar();
+          if (limpiar) limpiarNombres();
+          return;
+        }
+        const transicion = document.startViewTransition(cambiar);
+        transicion.finished.finally(() => {
+          if (limpiar) limpiarNombres();
+          enfocar();
+        });
+      }
+
+      function limpiarNombres() {
+        lista.querySelectorAll('.tarjeta').forEach((b) => b.classList.remove('is-activo'));
+        hero.style.viewTransitionName = 'none';
+        seleccion = -1;
+      }
+
+      function elegirTema(siguiente) {
+        tema = siguiente;
+        root.dataset.tema = siguiente;
+        botonesTema.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === siguiente)));
+        limpiarNombres();
+        player.hidden = true;
+        lista.hidden = false;
+        paso.textContent = '01 · BIBLIOTECA';
+        tituloVista.textContent = siguiente === 'arcade' ? 'Cartuchos de Sakura' : 'Recortes de música';
+        pistaTexto.textContent = 'Elegí una portada y mirá cómo se convierte en carátula.';
+        pintarLista();
+      }
+
+      botonesTema.forEach((boton) => boton.addEventListener('click', () => elegirTema(boton.dataset.tema)));
+      volver.addEventListener('click', cerrar);
+
+      // Mejora progresiva: si no hay scroll-driven animations, se usa un
+      // IntersectionObserver sólo cuando el usuario no pide menos movimiento.
+      function observarTarjetas() {
+        const soporta = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+        if (soporta || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+        const observador = new IntersectionObserver(
+          (entradas) => {
+            for (const entrada of entradas) {
+              entrada.target.style.opacity = String(0.3 + entrada.intersectionRatio * 0.7);
+            }
+          },
+          { threshold: Array.from({ length: 11 }, (_, i) => i / 10) },
+        );
+        lista.querySelectorAll('.tarjeta').forEach((el) => observador.observe(el));
+      }
+
+      elegirTema('arcade');
+    </script>
+  </body>
+</html>

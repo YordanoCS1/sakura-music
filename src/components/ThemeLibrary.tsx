@@ -10,6 +10,7 @@ import {
   ViniloLibrary,
 } from './library/ThemesNuevos';
 import EmptyState from './EmptyState';
+import { usarTransicionCaratula } from '../hooks/useCoverTransition';
 
 export interface ThemeLibraryProps {
   theme: ThemeMode;
@@ -66,6 +67,7 @@ export default function ThemeLibrary({
   const [tamaSeleccionada, setTamaSeleccionada] = useState<ScannedTrack | null>(null);
   const [filtroArcade, setFiltroArcade] = useState('todas');
   const [filtroZine, setFiltroZine] = useState('todo');
+  const transicionarCaratula = usarTransicionCaratula();
   const props: ThemeLibraryProps = {
     theme,
     tracks,
@@ -1247,7 +1249,14 @@ export default function ThemeLibrary({
                   >
                     <button
                       type="button"
-                      onClick={() => onPlayTrack(track)}
+                      onClick={(e) => {
+                        const boton = e.currentTarget;
+                        transicionarCaratula(
+                          boton.closest<HTMLElement>('.arcade-cartucho') ?? boton,
+                          boton.querySelector<HTMLElement>('.arcade-portada'),
+                          () => onPlayTrack(track),
+                        );
+                      }}
                       onDoubleClick={() => onPresentTrack?.(track)}
                     >
                       <span className="arcade-cartucho-tapa">
@@ -1327,7 +1336,14 @@ export default function ThemeLibrary({
                   </span>
                   <button
                     type="button"
-                    onClick={() => onPlayTrack(track)}
+                    onClick={(e) => {
+                      const boton = e.currentTarget;
+                      transicionarCaratula(
+                        boton.closest<HTMLElement>('.zine-recorte') ?? boton,
+                        boton.querySelector<HTMLElement>('.zine-portada'),
+                        () => onPlayTrack(track),
+                      );
+                    }}
                     onDoubleClick={() => onPresentTrack?.(track)}
                   >
                     <span className="zine-portada">{portadaDe(track)}</span>

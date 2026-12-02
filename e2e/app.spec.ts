@@ -918,6 +918,81 @@ test('Arcade y Zine adaptan el editor de metadatos a su identidad', async ({ pag
   }
 });
 
+test('la carátula de Arcade y Zine se conecta con el reproductor', async ({ page }) => {
+  await page.addInitScript(() => {
+    const portada =
+      'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%238e6bb8%22/%3E%3C/svg%3E';
+    const tracks = Array.from({ length: 6 }, (_, i) => ({
+      id: `vt-${i}`,
+      path: `Disco/p${i}.flac`,
+      title: `Pista ${i}`,
+      artist: `Artista ${i}`,
+      album: `Álbum ${i}`,
+      album_artist: null,
+      track_number: i + 1,
+      duration: 200,
+      duration_str: '3:20',
+      format: 'FLAC',
+      bitrate_kbps: 900,
+      cover_url: portada,
+      year: 2024,
+      genre: 'Jazz',
+      file_size: 1000,
+    }));
+    const w = window as unknown as {
+      __TAURI_INTERNALS__: Record<string, unknown>;
+      __TAURI_EVENT_PLUGIN_INTERNALS__: Record<string, unknown>;
+    };
+    w.__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener: () => undefined };
+    w.__TAURI_INTERNALS__ = {
+      metadata: { currentWindow: { label: 'main' } },
+      invoke: async (cmd: string) => (cmd === 'get_cached_library' ? tracks : null),
+      transformCallback: () => 1,
+      unregisterCallback: () => undefined,
+      convertFileSrc: (ruta: string) => ruta,
+    };
+    localStorage.setItem('sakura_player_style', 'floating');
+    localStorage.setItem('sakura_ambient_particles', 'false');
+  });
+
+  for (const tema of [
+    { id: 'arcade', tarjeta: '.arcade-cartucho' },
+    { id: 'zine', tarjeta: '.zine-recorte' },
+  ]) {
+    await page.addInitScript((t) => localStorage.setItem('sakura_theme', t), tema.id);
+    await page.goto('/');
+    await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+    await expect(page.locator('html')).toHaveAttribute('data-skin', tema.id);
+
+    await page.getByRole('tab', { name: /Biblioteca/ }).click();
+    await expect(page.locator(tema.tarjeta)).toHaveCount(6);
+
+    await page.locator(tema.tarjeta).first().locator('button').first().click();
+
+    // La clase sólo existe mientras dura la transición; se limpia al terminar.
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.documentElement.classList.contains('caratula-en-transicion')),
+      )
+      .toBe(true);
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() =>
+            document.documentElement.classList.contains('caratula-en-transicion'),
+          ),
+        { timeout: 3_000 },
+      )
+      .toBe(false);
+
+    await expect(page.locator('.npr-cover')).toBeVisible();
+    const nombres = await page.evaluate(
+      () => document.querySelectorAll('[style*="sakura-caratula"]').length,
+    );
+    expect(nombres).toBe(0);
+  }
+});
+
 test('la galería de temas aplica una apariencia', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
