@@ -20,7 +20,8 @@
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run build",
     "pipeline": "npm run check && npm run test:e2e && cargo fmt --check --manifest-path src-tauri/Cargo.toml && cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings && cargo test --manifest-path src-tauri/Cargo.toml",
     "clean:cargo": "node scripts/limpiar_cache_rust.mjs",
-    "paletas": "node scripts/generar_paletas.mjs"
+    "paletas": "node scripts/generar_paletas.mjs",
+    "skin:nueva": "node scripts/nueva-skin.mjs"
   },
   "dependencies": {
     "@tanstack/react-virtual": "^3.14.26",

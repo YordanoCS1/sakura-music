@@ -17,13 +17,13 @@ export default function KawaiiLibrary({
   const enPantalla = seleccionada ?? vistaTracks[0];
   return (
     <div className={'tama-library tama-biblioteca'} data-library="kawaii" data-vista="criaturas">
-      <header className="sakura-lib-cabecera">
+      <header className="tama-lib-cabecera">
         <div>
           <small>◕ · BIBLIOTECA VIVA</small>
           <h1>Tus criaturas musicales</h1>
         </div>
         {navCarpetas}
-        <span className="sakura-lib-count">{total} criaturas</span>
+        <span className="tama-lib-count">{total} criaturas</span>
       </header>
       {selectorCarpetas}
       {vistaTracks.length === 0 ? (

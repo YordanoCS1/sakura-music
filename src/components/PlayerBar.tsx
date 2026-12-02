@@ -218,7 +218,7 @@ export default function PlayerBar({
                   type="button"
                   onClick={() => setExpanded(true)}
                   onDoubleClick={() => onOpenFullscreen?.()}
-                  className={`npr-cover npr-cover-vinilo ${isPlaying ? 'is-girando' : ''}`}
+                  className={`npr-cover npr-cover-giratorio ${isPlaying ? 'is-girando' : ''}`}
                   aria-label="Ver ahora reproduciendo (doble clic: pantalla completa)"
                   title="Clic: ahora reproduciendo · Doble clic: modo presentación"
                 >

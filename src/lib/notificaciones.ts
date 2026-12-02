@@ -1,20 +1,9 @@
 /** Aviso de descarga terminada: notificación de Windows + tono por tema. */
 
 const FRECUENCIAS: Record<string, number> = {
-  space: 520,
-  sumie: 330,
-  byobu: 294,
-  shoji: 392,
-  origami: 587,
-  swiss: 440,
-  sumiink: 262,
-  moonlit: 659,
-  ledger: 349,
-  shonen: 880,
-  ghost: 523,
-  samurai: 220,
   kawaii: 784,
-  manga: 196,
+  arcade: 880,
+  zine: 659,
 };
 
 export function pedirPermisoNotificaciones(): void {

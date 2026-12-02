@@ -83,16 +83,9 @@ type Seccion = 'tema' | 'player' | 'efectos' | 'archivos' | 'sistema';
 
 /** Cada familia tipográfica es parte de la identidad del tema. */
 const FUENTES_PREVIA: Record<string, string> = {
-  space: "'JetBrains Mono', monospace",
-  shoji: "'Cormorant Garamond', serif",
-  origami: "'Cormorant Garamond', serif",
-  swiss: "'Plus Jakarta Sans', system-ui, sans-serif",
-  manga: "'Cormorant Garamond', serif",
-  sakura: "'Fraunces Variable', 'Cormorant Garamond', serif",
-  loto: "'Cormorant Garamond', serif",
-  ukiyo: "'Cormorant Garamond', serif",
-  vinilo: "'Plus Jakarta Sans', system-ui, sans-serif",
-  karesansui: "'Cormorant Garamond', serif",
+  kawaii: "'Fraunces Variable', Georgia, serif",
+  arcade: "'JetBrains Mono', monospace",
+  zine: "'Fraunces Variable', Georgia, serif",
 };
 
 /** Ajustes con navegación lateral y jerarquía editorial. */

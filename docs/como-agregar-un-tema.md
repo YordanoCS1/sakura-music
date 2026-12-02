@@ -11,7 +11,13 @@ Si el objetivo es sólo probar colores, use el generador de temas de
 resultado en `localStorage`, sin tocar el código. Esta guía es para un tema
 oficial con vistas propias.
 
-**Skins registrados:** para los temas migrados (Kawaii, Arcade y Zine) el proceso cambia. Se crea `src/modules/themes/skins/<id>/` con `Home.tsx`, `Library.tsx` e `index.ts`, implementando el contrato `ThemeSkin` de `src/modules/themes/contrato.ts`, y se agrega una entrada en `registry.ts`. No hay que tocar las cadenas de `if` de las fachadas.
+**Skins registrados:** los tres temas oficiales viven en `src/modules/themes/skins/<id>/` e implementan el contrato `ThemeSkin` de `src/modules/themes/contrato.ts`. Para crear uno, ejecutar:
+
+```sh
+npm run skin:nueva -- <id> "<Nombre visible>"
+```
+
+El script crea la carpeta con `Home.tsx`, `Library.tsx`, `index.ts` y un CSS vacío, y registra el id en catálogo, metadatos, iconos, paletas y `App.css`. **No copia ningún diseño**: los componentes son mínimos y hay que escribir la estructura desde cero. No hay que tocar las cadenas de `if` de las fachadas.
 
 ## Checklist
 

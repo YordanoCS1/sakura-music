@@ -218,10 +218,6 @@ html[data-theme-transition='kawaii'] #theme-panel.panel-enter {
   }
 }
 
-/* Ocultar selector 9 vistas y adaptar ajustes/buscar/cola */
-.app-shell[data-skin='shonen'] .lt-view-select,
-.app-shell[data-skin='ghost'] .lt-view-select,
-.app-shell[data-skin='samurai'] .lt-view-select,
 .app-shell[data-skin='kawaii'] .lt-view-select {
   display: none !important;
 }
