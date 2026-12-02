@@ -73,6 +73,8 @@ retícula, etc.). `LibraryTab`/`ZenTopNav` se conservan como fallback para temas
 importados, que sí pueden caer en las 9 vistas con `VirtualizedGrid` y
 `content-visibility` condicional pasado el umbral de 60 pistas.
 
+La estructura de temas es modular: Kawaii, Arcade y Zine son skins registrados con `ThemeSkin` (`Home` + `Library`) en `src/modules/themes/`, en vez de ramas dentro de los componentes fachada. El resto de los temas se migrará por tandas.
+
 Todos los temas definen `--m3-*`, `--space-*`, `--accent-*` y `--theme-*` en su
 bloque `.app-shell[data-skin='id']`, y además reescriben la estructura:
 disposición de la navegación (banda horizontal, rail de iconos o lateral),

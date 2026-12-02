@@ -11,6 +11,8 @@ Si el objetivo es sólo probar colores, use el generador de temas de
 resultado en `localStorage`, sin tocar el código. Esta guía es para un tema
 oficial con vistas propias.
 
+**Skins registrados:** para los temas migrados (Kawaii, Arcade y Zine) el proceso cambia. Se crea `src/modules/themes/skins/<id>/` con `Home.tsx`, `Library.tsx` e `index.ts`, implementando el contrato `ThemeSkin` de `src/modules/themes/contrato.ts`, y se agrega una entrada en `registry.ts`. No hay que tocar las cadenas de `if` de las fachadas.
+
 ## Checklist
 
 Marque cada paso antes de dar el cambio por terminado.

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { CSSProperties, MouseEvent } from 'react';
 import { ChevronLeft, Folder, FolderOpen, Layers, Pencil, Trash2 } from 'lucide-react';
 import type { FolderExplorerData, ScannedTrack, ThemeMode } from '../types';
@@ -10,6 +9,7 @@ import {
   ViniloLibrary,
 } from './library/ThemesNuevos';
 import EmptyState from './EmptyState';
+import { skinDe } from '../modules/themes/registry';
 
 export interface ThemeLibraryProps {
   theme: ThemeMode;
@@ -63,9 +63,6 @@ export default function ThemeLibrary({
   onPrevious,
   onStop,
 }: ThemeLibraryProps) {
-  const [tamaSeleccionada, setTamaSeleccionada] = useState<ScannedTrack | null>(null);
-  const [filtroArcade, setFiltroArcade] = useState('todas');
-  const [filtroZine, setFiltroZine] = useState('todo');
   const props: ThemeLibraryProps = {
     theme,
     tracks,
@@ -1116,233 +1113,24 @@ export default function ThemeLibrary({
     );
   }
 
-  if (theme === 'kawaii') {
-    const enPantalla = tamaSeleccionada ?? vistaTracks[0];
+  // Los skins registrados son componentes propios con sus hooks y filtros.
+  const skin = skinDe(theme);
+  if (skin) {
+    const Library = skin.Library;
     return (
-      <div className={'tama-library tama-biblioteca'} data-library="kawaii" data-vista="criaturas">
-        <header className="sakura-lib-cabecera">
-          <div>
-            <small>◕ · BIBLIOTECA VIVA</small>
-            <h1>Tus criaturas musicales</h1>
-          </div>
-          {navCarpetas}
-          <span className="sakura-lib-count">{total} criaturas</span>
-        </header>
-        {selectorCarpetas}
-        {vistaTracks.length === 0 ? (
-          vacio
-        ) : (
-          <div className="tama-biblioteca">
-            <aside className="tama-pantalla">
-              <span className="tama-pantalla-label">PANTALLA PRINCIPAL</span>
-              <div className="tama-lcd">
-                <span className="tama-cara">{activeTrack ? '(◕‿◕)' : '(‑‿‑ )'}</span>
-                <small>{enPantalla ? `SONANDO · ${enPantalla.title}` : 'ESPERANDO CRIATURA'}</small>
-              </div>
-              <div className="tama-pantalla-acciones">{acciones(enPantalla)}</div>
-            </aside>
-            <ol className="tama-lista">
-              {vistaTracks.map((track, i) => (
-                <li
-                  key={track.id}
-                  data-track-id={track.id}
-                  className={`tama-fila ${tamaSeleccionada?.id === track.id ? 'is-activa' : ''}`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setTamaSeleccionada(track);
-                      onPlayTrack(track);
-                    }}
-                    onDoubleClick={() => onPresentTrack?.(track)}
-                  >
-                    <span className="tama-avatar" aria-hidden="true">
-                      {['♪', '✿', '☁', '✦', '★', '♡'][i % 6]}
-                    </span>
-                    <span className="tama-datos">
-                      <strong>{track.title}</strong>
-                      <small>
-                        {track.artist} · {track.album}
-                      </small>
-                    </span>
-                    <span className="tama-dur">{track.duration_str}</span>
-                  </button>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  if (theme === 'arcade') {
-    const filtradas = vistaTracks.filter(
-      (t) =>
-        filtroArcade === 'todas' || ` ${t.genre} ${t.album} `.toLowerCase().includes(filtroArcade),
-    );
-    const enPantalla = activeTrack ?? filtradas[0];
-    return (
-      <div className="arcade-library" data-library="arcade" data-vista="consola">
-        <header className="arcade-lib-cabecera">
-          <div>
-            <small>★ INSERT COIN · BIBLIOTECA ARCADE</small>
-            <h1>Cartuchos de Sakura</h1>
-          </div>
-          {navCarpetas}
-          <span className="arcade-lib-count">1UP · {total} CARTUCHOS</span>
-        </header>
-        {selectorCarpetas}
-        {vistaTracks.length === 0 ? (
-          vacio
-        ) : (
-          <div className="arcade-biblioteca">
-            <div className="arcade-consola">
-              <div className="arcade-crt">
-                <span className="arcade-crt-label">PANTALLA 01 · JUEGO EN CURSO</span>
-                <div className="arcade-crt-pantalla">
-                  <span className="arcade-crt-marca" aria-hidden="true">
-                    ★
-                  </span>
-                  <strong>{enPantalla?.title ?? 'INSERT COIN'}</strong>
-                  <small>{enPantalla ? enPantalla.artist : 'ELIGE UN CARTUCHO'}</small>
-                </div>
-                <div className="arcade-score">
-                  <span>1UP · {String(total).padStart(6, '0')}</span>
-                  <span>HI · 999999</span>
-                </div>
-              </div>
-              <div className="arcade-mando" aria-hidden="true">
-                <div className="arcade-joystick">
-                  <i />
-                </div>
-                <div className="arcade-botones-mando">
-                  <i />
-                  <i />
-                  <i />
-                </div>
-                <span>PLAYER 1</span>
-              </div>
-            </div>
-            <div className="arcade-ranura">
-              <div className="arcade-filtros">
-                <span>SELECT ·</span>
-                {['todas', 'pop', 'chill', 'rock'].map((f) => (
-                  <button
-                    key={f}
-                    type="button"
-                    className={filtroArcade === f ? 'is-activo' : ''}
-                    onClick={() => setFiltroArcade(f)}
-                  >
-                    {f.toUpperCase()}
-                  </button>
-                ))}
-              </div>
-              <div className="arcade-cartuchos">
-                {filtradas.map((track, i) => (
-                  <article
-                    key={track.id}
-                    data-track-id={track.id}
-                    className={`arcade-cartucho ${activeTrack?.id === track.id ? 'is-activo' : ''}`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => onPlayTrack(track)}
-                      onDoubleClick={() => onPresentTrack?.(track)}
-                    >
-                      <span className="arcade-cartucho-tapa">
-                        <span className="arcade-portada">{portadaDe(track)}</span>
-                        <span className="arcade-cartucho-marca">SAKURA</span>
-                      </span>
-                      <strong>{track.title}</strong>
-                      <small>
-                        {track.artist} · {track.album}
-                      </small>
-                      <span className="arcade-num">NIVEL {String(i + 1).padStart(2, '0')}</span>
-                    </button>
-                    <div className="arcade-acc">{acciones(track)}</div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  if (theme === 'zine') {
-    const filtradas = vistaTracks.filter(
-      (t) => filtroZine === 'todo' || `${t.genre} ${t.album}`.toLowerCase().includes(filtroZine),
-    );
-    return (
-      <div className="zine-library" data-library="zine" data-vista="collage">
-        <header className="zine-lib-cabecera">
-          <div>
-            <small>Nº 01 · FANZINE SONORO</small>
-            <h1>Recortes de música</h1>
-          </div>
-          {navCarpetas}
-          <span className="zine-lib-count">{total} RECORTES · PEGAR Y SONAR</span>
-        </header>
-        {selectorCarpetas}
-        {vistaTracks.length === 0 ? (
-          vacio
-        ) : (
-          <div className="zine-biblioteca">
-            <div className="zine-portada-lib">
-              <span className="zine-edicion">EDICIÓN 01 · SAKURA MUSIC</span>
-              <strong>
-                VIÑETAS
-                <br />
-                SONORAS
-              </strong>
-              <span className="zine-giro" aria-hidden="true">
-                ★★★
-              </span>
-            </div>
-            <div className="zine-indice">
-              {['todo', 'pop', 'chill', 'rock'].map((f, i) => (
-                <button
-                  key={f}
-                  type="button"
-                  className={filtroZine === f ? 'is-activo' : ''}
-                  onClick={() => setFiltroZine(f)}
-                >
-                  <span>{String(i + 1).padStart(2, '0')}</span>
-                  {f.toUpperCase()}
-                </button>
-              ))}
-            </div>
-            <div className="zine-collage">
-              {filtradas.map((track, i) => (
-                <article
-                  key={track.id}
-                  data-track-id={track.id}
-                  className={`zine-recorte zine-recorte-${(i % 4) + 1} ${activeTrack?.id === track.id ? 'is-activo' : ''}`}
-                >
-                  <span className="zine-cinta-adhesiva" aria-hidden="true" />
-                  <span className="zine-pagina" aria-hidden="true">
-                    P.{String(i + 1).padStart(2, '0')}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onPlayTrack(track)}
-                    onDoubleClick={() => onPresentTrack?.(track)}
-                  >
-                    <span className="zine-portada">{portadaDe(track)}</span>
-                    <strong>{track.title}</strong>
-                    <small>
-                      {track.artist} · {track.duration_str}
-                    </small>
-                  </button>
-                  <div className="zine-acc">{acciones(track)}</div>
-                </article>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
+      <Library
+        vistaTracks={vistaTracks}
+        total={total}
+        activeTrack={activeTrack}
+        getCoverSrc={getCoverSrc}
+        navCarpetas={navCarpetas}
+        selectorCarpetas={selectorCarpetas}
+        vacio={vacio}
+        acciones={acciones}
+        portadaDe={portadaDe}
+        onPlayTrack={onPlayTrack}
+        onPresentTrack={onPresentTrack}
+      />
     );
   }
 

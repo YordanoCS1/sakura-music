@@ -264,6 +264,8 @@ sequenceDiagram
     ALT-->>U: badge, rutas, reintentar si hace falta
 ```
 
+Kawaii, Arcade y Zine ya no viven en las cadenas de `if` de `ThemeHome`/`ThemeLibrary`: son **skins registrados** en `src/modules/themes/registry.ts`. Cada skin implementa el contrato `ThemeSkin` (`Home` + `Library`), está en `src/modules/themes/skins/<id>/` y gestiona sus propios hooks y filtros. `ThemeHome`/`ThemeLibrary` quedan como fachadas que despachan por id; los temas aún no migrados siguen en la fachada.
+
 ## Tema visual
 
 La app usa **21 temas, todos propios**: ningún tema oficial es genérico.
