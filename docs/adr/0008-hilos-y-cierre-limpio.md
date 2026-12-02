@@ -76,3 +76,5 @@ Ningún `QThread` sigue vivo cuando Qt se destruye.
 
 `test_process.py`, `test_library_scanner.py`, `test_library_delta.py`,
 `test_downloader.py`, `test_main_window.py` y `scripts/check_clean_exit.py`.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

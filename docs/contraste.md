@@ -46,3 +46,5 @@ definió `--set-on-accent-base` por tema:
 
 Si cambiás una paleta, actualice la pareja en `contraste.test.ts` y ejecute
 `npm test`. No cambies un color sólo "porque se ve mejor" sin verificar el ratio.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

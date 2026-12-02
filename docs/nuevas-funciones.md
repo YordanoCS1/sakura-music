@@ -59,7 +59,7 @@ transición `t-estudio`. Paleta: grafito `#15181a`, panel `#1d2226`, ámbar
 `#f0a23c`, verde LED `#7ee081` y texto `#f2ede6`, con tipografía monospace.
 Mantiene `data-theme="space"` fijo y aplica también `data-skin="space"`. Sumó
 los snapshots `space-home-win32.png` y `space-library-win32.png` y el badge
-**PROPIO** en la galería. Los 21 temas oficiales son propios: `LibraryTab` y
+**PROPIO** en la galería. Los 3 temas oficiales son propios: `LibraryTab` y
 `ZenTopNav` quedan como fallback para temas importados.
 
 ## Cinco temas nuevos con biblioteca propia
@@ -121,3 +121,5 @@ chispa, niebla, pétalo, tinta o tramado según el tema, y se desactivan con
 `prefers-reduced-motion`. La nueva pestaña **Datos** resume la biblioteca con
 duración, géneros, artistas, décadas, formatos y portadas, con gráficos que
 cambian de lenguaje visual en Estudio, Swiss, Ledger y Manga.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

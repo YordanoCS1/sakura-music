@@ -168,15 +168,6 @@ export default function MetadataModal({
         className={`glass-card theme-modal tema-${theme} ${theme === 'arcade' || theme === 'zine' ? 'theme-modal-claro' : ''} rounded-3xl border border-white/10 w-full max-w-4xl shadow-2xl flex flex-col overflow-hidden max-h-[92vh] animate-in fade-in zoom-in-95 duration-base`}
         onClick={(e) => e.stopPropagation()}
       >
-        {theme === 'manga' && (
-          <div className="manga-modal-ribbon" aria-hidden="true">
-            <span>第 01 話</span>
-            <strong>EDICIÓN DE METADATOS</strong>
-            <small>
-              SAKURA · CAPÍTULO {String(editingTrack.track_number ?? 1).padStart(2, '0')}
-            </small>
-          </div>
-        )}
         {theme === 'arcade' && (
           <div className="arcade-modal-ribbon" aria-hidden="true">
             <span>★ 1UP</span>

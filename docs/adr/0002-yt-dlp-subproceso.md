@@ -60,3 +60,5 @@ testeables sin lanzar procesos.
 
 `test_process.py` y `test_tools.py` cubren el lanzamiento, el parseo de progreso
 y los argumentos de ocultamiento de consola.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

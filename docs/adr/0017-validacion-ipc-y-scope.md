@@ -39,3 +39,5 @@ herramientas descargadas siguen con versión y SHA256 fijos.
 `src-tauri/src/validacion.rs`, `library_db.rs` (`validar_scope`,
 `validar_archivo_de_biblioteca`, `validar_portada_temporal`), `logging.rs`,
 `lib.rs`.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

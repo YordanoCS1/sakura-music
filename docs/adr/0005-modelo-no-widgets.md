@@ -62,3 +62,5 @@ La Biblioteca usa **`QAbstractTableModel` + `QAbstractListModel` con
 
 `test_track_model.py` y `test_album_model.py` cubren filtrado, orden y
 agrupamiento; `test_library_page.py` cubre el comportamiento integrado.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

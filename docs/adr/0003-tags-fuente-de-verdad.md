@@ -57,3 +57,5 @@ embebida y los archivos laterales (`folder.jpg`, horarios, `.lrc`/`.txt`).
 ## Verificación
 
 `test_library.py` y `test_metadata.py` leen y escriben tags reales con mutagen.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

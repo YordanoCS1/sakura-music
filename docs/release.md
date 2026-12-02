@@ -43,3 +43,5 @@ Si en el futuro se decide retomar la distribución empaquetada, hay que volver a
 - [ ] `npm run check` y `npm run test:e2e` en verde.
 - [ ] `cargo fmt --check`, `clippy -D warnings` y los tests Rust en verde.
 - [ ] Tabla de documentación actualizada.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

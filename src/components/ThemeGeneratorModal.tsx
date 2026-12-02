@@ -9,24 +9,9 @@ interface ThemeGeneratorModalProps {
 }
 
 const ARQUETIPOS: { id: Arquetipo; nombre: string }[] = [
-  { id: 'shoji', nombre: 'Shoji · biombo' },
-  { id: 'origami', nombre: 'Origami · plegado' },
-  { id: 'swiss', nombre: 'Swiss · retícula' },
-  { id: 'sumiink', nombre: 'Sumi Ink · rollos' },
-  { id: 'moonlit', nombre: 'Moonlit · noche' },
-  { id: 'ledger', nombre: 'Ledger · libro mayor' },
-  { id: 'sumie', nombre: 'Sumi-e · pergamino' },
-  { id: 'byobu', nombre: 'Byōbu · pantalla' },
-  { id: 'shonen', nombre: 'Shōnen · manga' },
-  { id: 'manga', nombre: 'Manga · viñetas' },
-  { id: 'ghost', nombre: 'Fantasmas · etéreo' },
-  { id: 'samurai', nombre: 'Samurái · lacado' },
-  { id: 'kawaii', nombre: 'Kawaii · pastel' },
-  { id: 'sakura', nombre: 'Árbol de Sakura · hanami' },
-  { id: 'loto', nombre: 'Loto Imperial · tríptico' },
-  { id: 'ukiyo', nombre: 'La Gran Ola · ukiyo-e' },
-  { id: 'vinilo', nombre: 'Tocadiscos 3D · vinilo' },
-  { id: 'karesansui', nombre: 'Karesansui · arena zen' },
+  { id: 'kawaii', nombre: 'Kawaii · tamagotchi' },
+  { id: 'arcade', nombre: 'Arcade · máquina' },
+  { id: 'zine', nombre: 'Zine · fanzine' },
 ];
 
 function canal(hex: string, indice: number) {
@@ -51,7 +36,7 @@ export default function ThemeGeneratorModal({
   onAplicar,
 }: ThemeGeneratorModalProps) {
   const [nombre, setNombre] = useState('Mi tema');
-  const [base, setBase] = useState<Arquetipo>('shoji');
+  const [base, setBase] = useState<Arquetipo>('kawaii');
   const [fondo, setFondo] = useState('#f3ebd9');
   const [superficie, setSuperficie] = useState('#faf5e9');
   const [texto, setTexto] = useState('#2c241a');

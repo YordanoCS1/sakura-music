@@ -1,0 +1,135 @@
+/* Base del editor de metadatos, compartida por los tres skins. */
+
+/* ========================================================= */
+/* EDITOR DE METADATOS CON IDENTIDAD POR TEMA                 */
+/* ========================================================= */
+.theme-modal {
+  --modal-fondo: #141018;
+  --modal-panel: rgba(255, 255, 255, 0.04);
+  --modal-borde: rgba(255, 255, 255, 0.14);
+  --modal-texto: #f4f0ff;
+  --modal-suave: #9a8fa8;
+  --modal-accento: #a78bfa;
+  --modal-on-accent: #fff;
+  --modal-radio: 24px;
+  --modal-input: rgba(255, 255, 255, 0.05);
+  --modal-cover-radio: 16px;
+  --modal-font: inherit;
+  --modal-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  background: var(--modal-fondo) !important;
+  border: 1px solid var(--modal-borde) !important;
+  border-radius: var(--modal-radio) !important;
+  color: var(--modal-texto) !important;
+  font-family: var(--modal-font);
+  box-shadow: var(--modal-shadow) !important;
+}
+
+.theme-modal > :first-child {
+  background: var(--modal-panel) !important;
+  border-bottom: 1px solid var(--modal-borde) !important;
+}
+
+.theme-modal > :last-child {
+  background: var(--modal-panel) !important;
+  border-top: 1px solid var(--modal-borde) !important;
+}
+
+.theme-modal input,
+.theme-modal textarea,
+.theme-modal select {
+  background: var(--modal-input) !important;
+  border: 1px solid var(--modal-borde) !important;
+  color: var(--modal-texto) !important;
+  border-radius: calc(var(--modal-radio) / 2) !important;
+  font-family: var(--modal-font) !important;
+}
+
+.theme-modal input::placeholder {
+  color: var(--modal-suave) !important;
+}
+
+.theme-modal [class*='from-accent-500'] {
+  background: var(--modal-accento) !important;
+  color: var(--modal-on-accent) !important;
+  border-radius: calc(var(--modal-radio) / 2) !important;
+}
+
+.theme-modal button[class*='bg-white/'] {
+  background: var(--modal-panel) !important;
+  border-color: var(--modal-borde) !important;
+  color: var(--modal-texto) !important;
+  border-radius: calc(var(--modal-radio) / 2) !important;
+}
+
+.theme-modal .text-white {
+  color: var(--modal-texto) !important;
+}
+
+.theme-modal [class*='text-ink-4'],
+.theme-modal [class*='text-ink-5'] {
+  color: var(--modal-suave) !important;
+}
+
+.theme-modal [class*='text-accent-'] {
+  color: var(--modal-accento) !important;
+}
+
+.theme-modal [class*='aspect-square'] {
+  border-radius: var(--modal-cover-radio) !important;
+  border-color: var(--modal-borde) !important;
+}
+
+/* Ajustes finales del editor: botones acentuados y acentos heredados. */
+.theme-modal button[class*='from-accent-500'],
+.theme-modal button[class*='from-accent-500'] * {
+  color: var(--modal-on-accent) !important;
+}
+
+.theme-modal [class*='text-purple-'],
+.theme-modal [class*='text-fuchsia-'],
+.theme-modal [class*='text-cyan-'],
+.theme-modal [class*='text-sky-'],
+.theme-modal [class*='text-violet-'],
+.theme-modal [class*='text-emerald-'],
+.theme-modal [class*='text-rose-'],
+.theme-modal [class*='text-green-'] {
+  color: var(--modal-accento) !important;
+}
+
+.theme-modal [class*='border-accent-'],
+.theme-modal [class*='border-purple-'],
+.theme-modal [class*='border-fuchsia-'],
+.theme-modal [class*='border-cyan-'],
+.theme-modal [class*='border-white/'] {
+  border-color: var(--modal-borde) !important;
+}
+
+.theme-modal [class*='bg-black/'],
+.theme-modal [class*='bg-white/'] {
+  background: var(--modal-input) !important;
+}
+
+.theme-modal [class*='aspect-square'] {
+  background: var(--modal-input) !important;
+}
+
+/* Los bordes de las secciones siguen siempre el color del tema. */
+.theme-modal div {
+  border-color: var(--modal-borde) !important;
+}
+
+/* Los avisos de eliminación siguen la paleta del tema. */
+.theme-modal [class*='text-amber-'] {
+  color: var(--modal-suave) !important;
+}
+
+/* Cuerpo y textos de los diálogos de eliminación y lote. */
+.theme-modal > :nth-child(2) {
+  background: var(--modal-fondo) !important;
+}
+
+.theme-modal [class*='text-ink-1'],
+.theme-modal [class*='text-ink-2'],
+.theme-modal [class*='text-ink-3'] {
+  color: var(--modal-texto) !important;
+}

@@ -53,3 +53,5 @@ PySide6, yt-dlp y mutagen. Nada de build intermedio.
 
 `python -m pytest` corre la suite completa en modo offscreen; el consumo en
 reposo se puede medir con el Administrador de tareas tras abrir la app.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

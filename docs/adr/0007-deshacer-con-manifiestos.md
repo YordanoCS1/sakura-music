@@ -69,3 +69,5 @@ escribía.
 
 `test_tag_history.py` y `test_batch_editor.py` cubren guardar, leer, revertir,
 saltar cambios externos y poda a 20 manifiestos.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

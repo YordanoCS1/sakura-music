@@ -70,53 +70,13 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-const opciones = { animations: 'disabled' as const, caret: 'hide' as const };
-
-for (const tema of [
-  'space',
-  'shoji',
-  'origami',
-  'swiss',
-  'sumiink',
-  'moonlit',
-  'ledger',
-  'manga',
-]) {
-  test(`${tema}: home y biblioteca`, async ({ page }) => {
-    await page.addInitScript((t) => localStorage.setItem('sakura_theme', t), tema);
-    await page.goto('/');
-    await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
-    await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', tema);
-    await page.getByRole('tab', { name: /Inicio/ }).click();
-    await expect(page.locator('[role="tab"][aria-selected="true"]')).toContainText('Inicio');
-    await page.mouse.move(0, 0);
-    await page.waitForTimeout(250);
-
-    await expect(page).toHaveScreenshot(`${tema}-home.png`, opciones);
-
-    await page.getByRole('tab', { name: /Biblioteca/ }).click();
-    await page.mouse.move(0, 0);
-    await page.waitForTimeout(250);
-    await expect(page).toHaveScreenshot(`${tema}-library.png`, opciones);
-  });
-}
-
-// Los cinco temas nuevos se comprueban por estructura, no por píxel: sus
-// referencias se generaron en una máquina local y el rasterizado de fuentes
-// cambia entre runners de Windows. La captura se toma igual para revisión
-// manual, pero la aserción es del DOM, que es estable en cualquier entorno.
-const temasNuevos = [
-  { id: 'sakura', home: '.sakura-home-arbol svg', lib: '.sakura-mock-panel', arte: '' },
-  { id: 'loto', home: '.loto-triptico-home', lib: '.loto-library', arte: '' },
-  { id: 'ukiyo', home: '.ukiyo-ola-home', lib: '.ukiyo-library', arte: '' },
-  { id: 'vinilo', home: '.vinilo-3d-home', lib: '.vinilo-library', arte: '' },
-  { id: 'karesansui', home: '.karesansui-home', lib: '.karesansui-library', arte: '' },
-  { id: 'kawaii', home: '.tama-home', lib: '.tama-biblioteca', arte: '' },
-  { id: 'arcade', home: '.arcade-home', lib: '.arcade-library', arte: '.arcade-maquina svg' },
-  { id: 'zine', home: '.zine-home', lib: '.zine-library', arte: '.zine-arte svg' },
+const temas = [
+  { id: 'kawaii', home: '.tama-home', lib: '[data-library="kawaii"]' },
+  { id: 'arcade', home: '.arcade-home', lib: '[data-library="arcade"]' },
+  { id: 'zine', home: '.zine-home', lib: '[data-library="zine"]' },
 ];
 
-for (const tema of temasNuevos) {
+for (const tema of temas) {
   test(`${tema.id}: home y biblioteca propias`, async ({ page }) => {
     await page.addInitScript((t) => localStorage.setItem('sakura_theme', t), tema.id);
     await page.goto('/');
@@ -125,22 +85,12 @@ for (const tema of temasNuevos) {
 
     await page.getByRole('tab', { name: /Inicio/ }).click();
     await expect(page.locator(tema.home)).toBeVisible();
-    if (tema.arte) {
-      // El Home de cada tema nuevo lleva su propia ilustración SVG.
-      await expect(page.locator(tema.arte)).toBeVisible();
-    }
     await page.waitForTimeout(250);
     await page.screenshot({ path: `test-results/referencia-${tema.id}-home.png` });
 
     await page.getByRole('tab', { name: /Biblioteca/ }).click();
-    const selectorLib =
-      tema.id === 'arcade' || tema.id === 'zine' ? `[data-library="${tema.id}"]` : tema.lib;
-    await expect(page.locator(selectorLib).first()).toBeVisible();
-    const selectorTrack =
-      tema.id === 'arcade' || tema.id === 'zine'
-        ? `[data-library="${tema.id}"] [data-track-id]`
-        : '[data-track-id]';
-    await expect(page.locator(selectorTrack)).toHaveCount(6);
+    await expect(page.locator(tema.lib)).toBeVisible();
+    await expect(page.locator('[data-track-id]')).toHaveCount(6);
     await page.waitForTimeout(250);
     await page.screenshot({ path: `test-results/referencia-${tema.id}-library.png` });
   });

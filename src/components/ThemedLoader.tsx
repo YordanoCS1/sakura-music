@@ -8,25 +8,9 @@ interface ThemedLoaderProps {
 
 /** Indicador de carga con el vocabulario visual de cada tema. */
 const VARIANTES: Partial<Record<ThemeMode, string>> = {
-  space: 'petalo',
-  sumie: 'enso',
-  sumiink: 'enso',
-  byobu: 'pincel',
-  shoji: 'pincel',
-  origami: 'pliegue',
-  swiss: 'barras',
-  moonlit: 'luna',
-  ledger: 'barras',
-  shonen: 'chispa',
-  ghost: 'niebla',
-  samurai: 'sello',
-  kawaii: 'latido',
-  manga: 'tramado',
-  sakura: 'petalo',
-  loto: 'enso',
-  ukiyo: 'pincel',
-  vinilo: 'barras',
-  karesansui: 'enso',
+  kawaii: 'petalo',
+  arcade: 'petalo',
+  zine: 'petalo',
 };
 
 export default function ThemedLoader({ theme, etiqueta, pequeno }: ThemedLoaderProps) {

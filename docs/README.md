@@ -4,7 +4,7 @@ Esta carpeta contiene la documentación técnica y de referencia del proyecto Sa
 
 > [!NOTE]
 > **Sakura Music 2.0:** el proyecto fue reescrito de Python/PySide6 a **Tauri 2.0 (Rust) + React 19 + TypeScript + Tailwind CSS**.
-> El código fuente de la versión 1.0 en Python se conserva íntegro en `legacy_python/` como referencia histórica. Ver [ADR 0009](adr/0009-migracion-tauri-2-rust.md) para el contexto de la migración, [ADR 0010](adr/0010-cierre-seguridad-atomicidad.md) para lo que se corrigió después y [ADR 0012](adr/0012-temas-multiples.md) para el sistema de 21 temas (todos propios, incluidos Sakura, Loto, La Gran Ola, Tocadiscos 3D, Karesansui, Kawaii, Arcade y Zine) y [ADR 0019](adr/0019-temas-propios-estructurales.md) para la identidad estructural de cada uno.
+> El código fuente de la versión 1.0 en Python se conserva íntegro en `legacy_python/` como referencia histórica. Ver [ADR 0009](adr/0009-migracion-tauri-2-rust.md) para el contexto de la migración, [ADR 0010](adr/0010-cierre-seguridad-atomicidad.md) para lo que se corrigió después y [ADR 0012](adr/0012-temas-multiples.md) para el sistema de 3 temas (todos propios, incluidos Sakura, Loto, La Gran Ola, Tocadiscos 3D, Karesansui, Kawaii, Arcade y Zine) y [ADR 0019](adr/0019-temas-propios-estructurales.md) para la identidad estructural de cada uno.
 
 ## Por dónde empezar
 
@@ -48,7 +48,7 @@ docs/
   nuevas-funciones.md         playlists, deshacer, letras y paleta
   release.md                 versionado, build, firma y publicación
   pipeline.md                diagrama y etapas del CI (94/41/59 tests)
-  diseno.md                  tokens y los 21 temas propios
+  diseno.md                  tokens y los 3 temas propios
   ipc-contract.md            59 comandos Tauri y 7 eventos (contrato frontend/Rust)
   data-formats.md            SQLite, download_queue.json y preferencias
   manual/
@@ -144,7 +144,7 @@ conservan en `img/preview_*.png` como referencia histórica.
 | `data-formats.md` | 2026-11-19 | `library_db.rs`, `playlists.rs`, `queue.rs`, `paths.rs`, `localStorage` |
 | `diseno.md` | 2026-11-25 | `App.css`, `ThemeLibrary/ThemeHome/ThemeNav`, `tailwind.config.js` |
 | `desarrollo.md` | 2026-11-25 | `package.json`, `src-tauri/Cargo.toml`, `scripts/benchmark_scan.mjs` |
-| `nuevas-funciones.md` | 2026-11-25 | playlists, papelera, letras, paleta y los 21 temas |
+| `nuevas-funciones.md` | 2026-11-25 | playlists, papelera, letras, paleta y los 3 temas |
 | `pipeline.md` | 2026-11-25 | `.github/workflows/ci.yml` + `npm run pipeline` |
 | `manual/` | 2026-11-25 | interfaz real + `tauri.conf.json`, incluye `control-remoto.md` |
 | `racional-de-decisiones.md` | 2026-11-25 | 22 apartados + índice de ADRs |
@@ -166,3 +166,5 @@ sumá un ADR nuevo en vez de reescribir los viejos.
   proyecto no publica un sitio.
 - **Documentación componente por componente:** se documentan las páginas y los
   flujos, no cada `div` de `App.tsx`. Ese nivel se lee mejor en el código.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

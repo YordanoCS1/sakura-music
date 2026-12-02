@@ -12,8 +12,9 @@ describe('registro de skins', () => {
     }
   });
 
-  it('los temas todavía no migrados siguen en la fachada', () => {
-    expect(skinDe('space')).toBeUndefined();
-    expect(skinDe('sakura')).toBeUndefined();
+  it('cualquier id del catálogo resuelve a un skin', () => {
+    for (const id of ['kawaii', 'arcade', 'zine'] as ThemeMode[]) {
+      expect(skinDe(id)).toBe(SKINS[id]);
+    }
   });
 });

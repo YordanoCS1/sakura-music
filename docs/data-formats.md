@@ -177,3 +177,5 @@ Ubicación preferida para `yt-dlp.exe` y `ffmpeg.exe`. Si no están ahí, se bus
 | `sakura_skip_startup_scan` | Si es `true`, no reescanea al arrancar (por defecto `false`) |
 
 `sakura.log` redacta tokens y claves (`token=`, `api_key=`, `password=`) antes de escribir, porque es un archivo de texto plano. Los efectos (`glass_*`, partículas, resplandor) se escriben al cambiarlos. La carpeta de biblioteca se guarda además en `library_state.root_path` para que el backend sepa qué vigilar apenas arranca.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

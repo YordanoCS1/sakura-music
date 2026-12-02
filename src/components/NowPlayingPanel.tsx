@@ -49,20 +49,9 @@ interface NowPlayingPanelProps {
 type Vista = 'detalles' | 'letras' | 'album' | 'artista';
 
 const GLIFOS: Partial<Record<ThemeMode, string>> = {
-  space: '◎',
-  sumie: '墨',
-  byobu: '屏',
-  shoji: '障',
-  origami: '折',
-  swiss: '＋',
-  sumiink: '墨',
-  moonlit: '月',
-  ledger: '帳',
-  shonen: '⚡',
-  ghost: '☻',
-  samurai: '侍',
-  kawaii: '♡',
-  manga: '漫',
+  kawaii: '◕',
+  arcade: '★',
+  zine: '✦',
 };
 
 /** Panel "Ahora suena" ampliado, con identidad visual por tema. */

@@ -37,27 +37,9 @@ interface CoverFullscreenProps {
 }
 
 const COLORES: Record<string, [string, string, string]> = {
-  space: ['#15181a', '#f0a23c', '#f4efe6'],
-  sumie: ['#f6f1e6', '#2f2b26', '#1c1a17'],
-  sumiink: ['#0a0a09', '#d94a35', '#f0eee8'],
-  byobu: ['#1a1210', '#d4af37', '#f5ead8'],
-  shoji: ['#f3ebd9', '#a8442f', '#2c241a'],
-  origami: ['#fff5fa', '#e0568f', '#5a2f48'],
-  swiss: ['#ffffff', '#111111', '#111111'],
-  moonlit: ['#0b1324', '#8fb6e8', '#e6effb'],
-  ledger: ['#f5eedb', '#a33a2a', '#2b2419'],
-  shonen: ['#fff6e8', '#ff6b1a', '#16120c'],
-  ghost: ['#070d12', '#4ff0e0', '#eafcff'],
-  samurai: ['#17120e', '#c9a961', '#f0e7d7'],
   kawaii: ['#1d1b2a', '#ff6b6b', '#fff7f0'],
   arcade: ['#1b0f2b', '#ff3d9a', '#4de8ff'],
   zine: ['#14100f', '#ff2e88', '#ffe14d'],
-  manga: ['#fdfcf8', '#d62828', '#0d0d0d'],
-  sakura: ['#fff7fa', '#e54d86', '#3d1626'],
-  loto: ['#180b10', '#d4af37', '#f6e7c8'],
-  ukiyo: ['#f2e4c9', '#163a5f', '#0d2138'],
-  vinilo: ['#141210', '#ff5e3a', '#f0e5dc'],
-  karesansui: ['#ece8df', '#3c332a', '#24221f'],
 };
 
 function Decoracion() {

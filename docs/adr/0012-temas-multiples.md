@@ -57,3 +57,5 @@ El usuario pidió explícitamente varios diseños nuevos "totalmente diferentes"
 > `arcade` (máquina de jugar con cartuchos) y `zine` (fanzine de recortes con
 > tipografía gigante), ambos con Home y biblioteca propios. Las cifras anteriores
 > se conservan como parte del histórico de la decisión.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

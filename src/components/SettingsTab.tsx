@@ -153,7 +153,7 @@ export default function SettingsTab(props: SettingsTabProps) {
   const [urlCopiada, setUrlCopiada] = useState(false);
 
   const nombreTema = temas.find((t) => t.id === theme)?.nombre ?? 'Sakura';
-  const [bg, acento, suave] = PREVIEWS[theme] ?? PREVIEWS.space!;
+  const [bg, acento, suave] = PREVIEWS[theme] ?? PREVIEWS.kawaii!;
 
   // La IP detectada puede caer en 127.0.0.1; el campo manual permite corregirla.
   const ipRemota = ipManual.trim() || remoteIp;
@@ -267,7 +267,7 @@ export default function SettingsTab(props: SettingsTabProps) {
       {temas.map((opcion) => {
         const activo = opcion.id === theme;
         const personalizado = temasPersonalizadosIds.includes(opcion.id);
-        const [f, a, s] = PREVIEWS[opcion.id] ?? PREVIEWS.space!;
+        const [f, a, s] = PREVIEWS[opcion.id] ?? PREVIEWS.kawaii!;
         return (
           <div key={opcion.id} className="set-theme-wrap">
             <button

@@ -11,6 +11,6 @@ export const SKINS: Partial<Record<ThemeMode, ThemeSkin>> = {
   zine,
 };
 
-export function skinDe(tema: ThemeMode): ThemeSkin | undefined {
-  return SKINS[tema];
+export function skinDe(tema: ThemeMode): ThemeSkin {
+  return SKINS[tema] ?? kawaii;
 }

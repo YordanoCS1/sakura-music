@@ -45,3 +45,5 @@ la sexta pestaña `playlists` a todos los temas (cada uno con su propio glifo).
 > `vinilo` y `karesansui`, con Home y biblioteca de estructura propia, por lo que
 > hoy son **19 temas propios**. Las cifras anteriores se conservan como parte del
 > histórico de la decisión.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

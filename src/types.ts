@@ -161,28 +161,8 @@ export interface ToolProgress {
   estado: string;
 }
 
-export type ThemeMode =
-  | 'space'
-  | 'sumie'
-  | 'byobu'
-  | 'shoji'
-  | 'origami'
-  | 'swiss'
-  | 'sumiink'
-  | 'moonlit'
-  | 'ledger'
-  | 'shonen'
-  | 'ghost'
-  | 'samurai'
-  | 'kawaii'
-  | 'manga'
-  | 'sakura'
-  | 'loto'
-  | 'ukiyo'
-  | 'vinilo'
-  | 'karesansui'
-  | 'arcade'
-  | 'zine';
+/** Los tres temos oficiales, implementados como skins registrados. */
+export type ThemeMode = 'kawaii' | 'arcade' | 'zine';
 
 export interface ThemeOption {
   id: string;

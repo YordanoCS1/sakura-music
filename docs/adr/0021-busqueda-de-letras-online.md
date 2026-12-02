@@ -46,3 +46,5 @@ agrega una tabla de caché: el `.lrc` local ya es la persistencia. Se agregó
 
 `src-tauri/src/lyrics.rs`, `lib.rs`, `tauri.conf.json`,
 `src/components/NowPlayingPanel.tsx`, `src/types.ts`.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

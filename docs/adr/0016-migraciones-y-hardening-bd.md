@@ -33,3 +33,5 @@ recientes. Se fijan `synchronous = NORMAL`, `temp_store = MEMORY` y
 
 `library_db.rs` (`initialize`, `crear_backup`, `podar_backups`, `database_info`),
 `paths.rs`, `src/components/SystemPanel.tsx`.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

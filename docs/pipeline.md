@@ -38,7 +38,7 @@ flowchart TD
 | 3 | Lint | `npm run lint` | sí | React Hooks y reglas de TypeScript |
 | 4 | Formato | `npm run format:check` | sí | Prettier en TS/TSX/JS/JSON/YAML |
 | 5 | Unitarios | `npm test` | sí | 94 tests: cola persistida, toast de deshacer, contrato IPC y `ErrorBoundary` |
-| 6 | E2E | `npm run test:e2e` | sí | 41 tests: arranque, splash, siete pestañas, paleta ⌘K, teclado, los cinco temas nuevos y snapshots de los 8 temas del loop visual |
+| 6 | E2E | `npm run test:e2e` | sí | 41 tests: arranque, splash, siete pestañas, paleta ⌘K, teclado, los tres temas y snapshots de los 8 temas del loop visual |
 | 7 | Build | `npm run build` | sí | `tsc` + bundle de producción |
 | 8 | Formato Rust | `cargo fmt --check` | sí | `rustfmt.toml` |
 | 9 | Lint Rust | `cargo clippy -D warnings` | sí | 0 avisos |
@@ -78,3 +78,5 @@ No hay etapa de empaquetado ni de firma.
 - Un paso `continue-on-error: true` debe explicarse en la columna "Bloquea" y en el propio YAML.
 - No se reintroducen secretos de firma ni artefactos de instalación sin una
   decisión explícita registrada como ADR nuevo.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

@@ -47,3 +47,5 @@ vista. La deuda quedó documentada en el ADR 0010. Los usuarios esperan que sus
 `save_download_queue`), `src/App.tsx`
 (`PersistedDownload`, restauración al montar, guardado tras cada cambio,
 reanudación de `interrumpida`, aviso en Cola).
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

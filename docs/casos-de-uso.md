@@ -302,7 +302,7 @@ Tabla).
 
 **Flujo principal**
 
-1. La app ofrece **21 temas, todos propios**: **Estudio** (`space`, "Consola de
+1. La app ofrece **3 temas, todos propios**: **Estudio** (`space`, "Consola de
    mezcla y medidores VU") y Sumi-e, Byōbu, Shōji, Origami, Swiss, Sumi Ink,
    Moonlit, Ledger, Shōnen, Fantasmas, Samurái, Kawaii, **Manga**, **Sakura**,
    **Loto Imperial**, **La Gran Ola**, **Tocadiscos 3D** y **Karesansui**. En
@@ -522,3 +522,4 @@ los 9 segundos; el borrado definitivo es explícito.
 **Dónde está:** `src/components/CommandPalette.tsx`, `src/App.tsx`
 (`activeTab`), `src/types.ts` (`AppTab`).
 
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

@@ -30,7 +30,7 @@ export function useThemeSettings(
       ...TEMAS_DISPONIBLES.map((t) => t.id),
       ...temasPersonalizados().map((t) => t.id),
     ];
-    return guardado && conocidos.includes(guardado) ? guardado : 'space';
+    return guardado && conocidos.includes(guardado) ? guardado : 'kawaii';
   });
 
   // Los temas importados eligen un arquetipo estructural; el CSS se inyecta

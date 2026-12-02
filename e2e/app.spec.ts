@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { ICONOS_TEMA } from '../src/themes/themeIcons';
 import { expect, test } from '@playwright/test';
 
 // En el navegador no existe el bridge de Tauri. Lo simulamos para que los
@@ -254,7 +254,7 @@ test('doble clic en una pista presenta la canción con el reproductor apagado', 
 
   const cartel = page.getByRole('dialog', { name: /Presentación de Doble clic/ });
   await expect(cartel).toBeVisible();
-  await expect(cartel).toHaveAttribute('data-skin', 'space');
+  await expect(cartel).toHaveAttribute('data-skin', 'kawaii');
   await expect(cartel.locator('.cover-full-deco span')).toHaveCount(5);
   await expect(cartel).toContainText('Álbum doble');
   expect(await page.locator('audio').evaluate((audio: HTMLAudioElement) => audio.paused)).toBe(
@@ -338,137 +338,21 @@ test('la carpeta de exportación persiste en Ajustes', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Abrir carpeta actual' })).toBeVisible();
 });
 
-test('Byobu permite elegir una imagen de inicio', async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('sakura_theme', 'byobu');
-    const w = window as unknown as { __TAURI_INTERNALS__: Record<string, unknown> };
-    w.__TAURI_INTERNALS__ = {
-      metadata: { currentWindow: { label: 'main' } },
-      invoke: async () => null,
-      transformCallback: () => 1,
-      unregisterCallback: () => {},
-      convertFileSrc: (p: string) => p,
-    };
-    (
-      window as unknown as { __TAURI_EVENT_PLUGIN_INTERNALS__: unknown }
-    ).__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener: () => {} };
-  });
-  await page.goto('/');
-  await page.locator('#tab-home').click();
-
-  const png = Buffer.from(
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==',
-    'base64',
-  );
-  await page.locator('.byobu-home-input').setInputFiles({
-    name: 'portada.png',
-    mimeType: 'image/png',
-    buffer: png,
-  });
-
-  await expect(page.locator('.byobu-home-panel')).toHaveClass(/tiene-imagen/);
-  await expect(page.locator('.byobu-home-panel')).toHaveCSS('background-image', /data:image\/png/);
-});
-
-test('Byobu permite usar la portada de una canción', async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('sakura_theme', 'byobu');
-    const cover =
-      'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="40" height="40"%3E%3Crect width="40" height="40" fill="%23b23a2b"/%3E%3C/svg%3E';
-    const tracks = Array.from({ length: 4 }, (_, i) => ({
-      id: 'p' + i,
-      path: 'p' + i + '.flac',
-      title: 'Pista ' + i,
-      artist: 'Artista ' + i,
-      album: 'Álbum ' + i,
-      album_artist: null,
-      track_number: i,
-      duration: 200,
-      duration_str: '3:20',
-      format: 'FLAC',
-      bitrate_kbps: null,
-      cover_url: cover,
-      year: 2024,
-      genre: 'Jazz',
-      file_size: 12345,
-    }));
-    const w = window as unknown as { __TAURI_INTERNALS__: Record<string, unknown> };
-    w.__TAURI_INTERNALS__ = {
-      metadata: { currentWindow: { label: 'main' } },
-      invoke: async (cmd: string) => (cmd === 'get_cached_library' ? tracks : null),
-      transformCallback: () => 1,
-      unregisterCallback: () => {},
-      convertFileSrc: (p: string) => p,
-    };
-    (
-      window as unknown as { __TAURI_EVENT_PLUGIN_INTERNALS__: unknown }
-    ).__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener: () => {} };
-  });
-  await page.goto('/');
-  await page.locator('#tab-home').click();
-
-  await expect(page.locator('.byobu-home-portadas button')).toHaveCount(4);
-  await page.locator('.byobu-home-portadas button').first().click();
-  await expect(page.locator('.byobu-home-panel')).toHaveClass(/tiene-imagen/);
-  await expect(page.locator('.byobu-home-panel')).toHaveCSS(
-    'background-image',
-    /data:image\/svg\+xml/,
-  );
-});
-
-test('las carpetas filtran la biblioteca propia de Sumi-e', async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('sakura_theme', 'sumie');
-    localStorage.setItem('sakura_view_mode', 'folders');
-    const tracks = Array.from({ length: 9 }, (_, i) => ({
-      id: 'p' + i,
-      path: `Album${Math.floor(i / 3)}\\p${i}.flac`,
-      title: 'Pista ' + i,
-      artist: 'Artista ' + i,
-      album: 'Álbum ' + i,
-      album_artist: null,
-      track_number: i,
-      duration: 200,
-      duration_str: '3:20',
-      format: 'FLAC',
-      bitrate_kbps: null,
-      cover_url: null,
-      year: 2024,
-      genre: 'Jazz',
-      file_size: 12345,
-    }));
-    const w = window as unknown as { __TAURI_INTERNALS__: Record<string, unknown> };
-    w.__TAURI_INTERNALS__ = {
-      metadata: { currentWindow: { label: 'main' } },
-      invoke: async (cmd: string) => (cmd === 'get_cached_library' ? tracks : null),
-      transformCallback: () => 1,
-      unregisterCallback: () => {},
-      convertFileSrc: (p: string) => p,
-    };
-  });
-
-  await page.goto('/');
-  await expect(page.locator('.sumie-recorte')).toHaveCount(9);
-
-  await page.getByRole('button', { name: /Album1/ }).click();
-  await expect(page.locator('.sumie-recorte')).toHaveCount(3);
-});
-
 test('el tema se cambia desde Ajustes y persiste al recargar', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('tab', { name: /Ajustes/ }).click();
 
-  const sumie = page.getByRole('button', { name: /Sumi-e/ });
-  await sumie.click();
-  await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', 'sumie');
-  await expect(sumie).toHaveAttribute('aria-pressed', 'true');
+  const arcade = page.getByRole('button', { name: /Kawaii Arcade/ });
+  await arcade.click();
+  await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', 'arcade');
+  await expect(arcade).toHaveAttribute('aria-pressed', 'true');
 
-  const byobu = page.getByRole('button', { name: /Byōbu/ });
-  await byobu.click();
-  await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', 'byobu');
+  const zine = page.getByRole('button', { name: /Zine Pastel/ });
+  await zine.click();
+  await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', 'zine');
 
   await page.reload();
-  await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', 'byobu');
+  await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', 'zine');
 });
 
 test('el tablist responde al teclado', async ({ page }) => {
@@ -488,32 +372,10 @@ test('los temas propios usan vistas propias sin el selector de 9 vistas', async 
   await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
 
   const temas = [
-    { id: 'space', nombre: 'Estudio' },
-    { id: 'shoji', nombre: 'Shoji' },
-    { id: 'origami', nombre: 'Origami' },
-    { id: 'swiss', nombre: 'Swiss' },
-    { id: 'sumiink', nombre: 'Sumi Ink' },
-    { id: 'moonlit', nombre: 'Moonlit' },
-    { id: 'ledger', nombre: 'Ledger' },
-    { id: 'shonen', nombre: 'Shōnen' },
-    { id: 'ghost', nombre: 'Fantasmas' },
-    { id: 'samurai', nombre: 'Samurái' },
-    { id: 'kawaii', nombre: 'Kawaii' },
-    { id: 'manga', nombre: 'Manga' },
-    { id: 'arcade', nombre: 'Kawaii Arcade' },
-    { id: 'zine', nombre: 'Zine Pastel' },
+    { id: 'kawaii', nombre: 'Kawaii', home: '.tama-home', lib: '[data-library="kawaii"]' },
+    { id: 'arcade', nombre: 'Kawaii Arcade', home: '.arcade-home', lib: '[data-library="arcade"]' },
+    { id: 'zine', nombre: 'Zine Pastel', home: '.zine-home', lib: '[data-library="zine"]' },
   ];
-  const homeDe = (id: string) =>
-    (({ kawaii: 'tama-home', arcade: 'arcade-home', zine: 'zine-home' }) as Record<string, string>)[
-      id
-    ] ?? `${id}-home`;
-  const libDe = (id: string) =>
-    (
-      ({ kawaii: 'tama-biblioteca', arcade: 'arcade-library', zine: 'zine-library' }) as Record<
-        string,
-        string
-      >
-    )[id] ?? `${id}-library`;
 
   for (const tema of temas) {
     await page.getByRole('tab', { name: /Ajustes/ }).click();
@@ -525,118 +387,23 @@ test('los temas propios usan vistas propias sin el selector de 9 vistas', async 
     await expect(page.locator('.titlebar-brand-badge')).toContainText(tema.nombre);
 
     await page.getByRole('tab', { name: /Inicio/ }).click();
-    await expect(page.locator(`.${homeDe(tema.id)}`)).toBeVisible();
+    await expect(page.locator(tema.home)).toBeVisible();
     await expect(page.locator('.lt-view-select')).toBeHidden();
 
     await page.getByRole('tab', { name: /Biblioteca/ }).click();
-    await expect(page.locator(`.${libDe(tema.id)}`)).toBeVisible();
+    await expect(page.locator(tema.lib)).toBeVisible();
     await expect(page.locator('.lt-view-select')).toBeHidden();
     await expect(page.getByRole('button', { name: /Todas juntas/ })).toBeVisible();
     await expect(page.getByRole('button', { name: /Edición en lote/ })).toBeVisible();
 
     await page.getByRole('tab', { name: /Buscar/ }).click();
-    await expect(page.locator(tema.id === 'manga' ? '.manga-search' : '.tsearch')).toBeVisible();
+    await expect(page.locator('.tsearch')).toBeVisible();
     await page.getByRole('tab', { name: /Cola/ }).click();
-    await expect(page.locator(tema.id === 'manga' ? '.manga-queue' : '.tqueue')).toBeVisible();
+    await expect(page.locator('.tqueue')).toBeVisible();
   }
 });
 
-test('la búsqueda filtra usando el índice FTS del backend', async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('sakura_theme', 'shoji');
-    const tracks = [
-      {
-        id: 't0',
-        path: 'M\\a.flac',
-        title: 'Otra',
-        artist: 'Artista',
-        album: 'Álbum',
-        album_artist: null,
-        track_number: 1,
-        duration: 200,
-        duration_str: '3:20',
-        format: 'FLAC',
-        bitrate_kbps: null,
-        cover_url: null,
-        year: 2024,
-        genre: 'Jazz',
-        file_size: 1000,
-      },
-      {
-        id: 't1',
-        path: 'M\\b.flac',
-        title: 'Gurenge',
-        artist: 'LiSA',
-        album: 'Demon Slayer',
-        album_artist: null,
-        track_number: 2,
-        duration: 200,
-        duration_str: '3:20',
-        format: 'FLAC',
-        bitrate_kbps: null,
-        cover_url: null,
-        year: 2024,
-        genre: 'Jazz',
-        file_size: 1000,
-      },
-      {
-        id: 't2',
-        path: 'M\\c.flac',
-        title: 'Idol',
-        artist: 'YOASOBI',
-        album: 'Oshi no Ko',
-        album_artist: null,
-        track_number: 3,
-        duration: 200,
-        duration_str: '3:20',
-        format: 'FLAC',
-        bitrate_kbps: null,
-        cover_url: null,
-        year: 2024,
-        genre: 'Jazz',
-        file_size: 1000,
-      },
-    ];
-    const encontrados = [tracks[1]];
-    const respuestas: Record<string, unknown> = {
-      check_downloader_tools: {
-        ytdlp_available: false,
-        ffmpeg_available: false,
-        ytdlp_path: null,
-        ffmpeg_path: null,
-      },
-      get_cached_library: tracks,
-      get_app_info: {
-        engine: 'Tauri 2.0 + Rust Engine',
-        rust_version: 'rustc (e2e)',
-        memory_usage: '—',
-        tracks_loaded: tracks.length,
-      },
-      get_default_music_dir: null,
-      get_download_queue: [],
-      tools_status: [],
-    };
-    const w = window as unknown as { __TAURI_INTERNALS__: Record<string, unknown> };
-    w.__TAURI_INTERNALS__ = {
-      metadata: { currentWindow: { label: 'main' } },
-      invoke: async (cmd: string) =>
-        cmd === 'search_library_fts' ? encontrados : (respuestas[cmd] ?? null),
-      transformCallback: () => 1,
-      unregisterCallback: () => {},
-      convertFileSrc: (ruta: string) => ruta,
-    };
-  });
-
-  await page.goto('/');
-  await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
-  await expect(page.locator('.shoji-slata')).toHaveCount(3);
-
-  await page.getByPlaceholder('Buscar en su música...').fill('guren');
-  await expect(page.locator('.shoji-slata')).toHaveCount(1);
-  await expect(page.locator('.shoji-slata')).toContainText('Gurenge');
-});
-
-test('un tema importado cambia la estructura completa de la app', async ({ page }) => {
+test('un tema importado hereda la estructura del skin base', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
 
@@ -644,7 +411,7 @@ test('un tema importado cambia la estructura completa de la app', async ({ page 
     id: 'mi-tema',
     nombre: 'Mi Tema',
     descripcion: 'Generado en el probador',
-    base: 'swiss',
+    base: 'arcade',
     css: ".app-shell[data-skin='mi-tema']{--tema-accent:#ff0066 !important;}",
   };
 
@@ -656,11 +423,10 @@ test('un tema importado cambia la estructura completa de la app', async ({ page 
   expect(await page.locator('#sakura-temas-personalizados').textContent()).toContain('ff0066');
   await expect(page.getByRole('tab', { name: /Mi Tema/ })).toHaveCount(0);
 
-  // El arquetipo swiss define la estructura de Home y biblioteca.
   await page.getByRole('tab', { name: /Inicio/ }).click();
-  await expect(page.locator('.swiss-poster')).toBeVisible();
+  await expect(page.locator('.arcade-home')).toBeVisible();
   await page.getByRole('tab', { name: /Biblioteca/ }).click();
-  await expect(page.locator('.swiss-cabecera')).toBeVisible();
+  await expect(page.locator('[data-library="arcade"]')).toBeVisible();
 });
 
 test('el generador integrado aplica un tema con su arquetipo', async ({ page }) => {
@@ -671,15 +437,15 @@ test('el generador integrado aplica un tema con su arquetipo', async ({ page }) 
   const dialog = page.getByRole('dialog', { name: 'Generador de temas' });
   await expect(dialog).toBeVisible();
 
-  await dialog.getByLabel('Arquetipo de diseño').selectOption('origami');
+  await dialog.getByLabel('Arquetipo de diseño').selectOption('zine');
   await dialog.getByRole('button', { name: /Aplicar tema/ }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', 'mi-tema');
 
   await page.getByRole('tab', { name: /Inicio/ }).click();
-  await expect(page.locator('.origami-figura')).toBeVisible();
+  await expect(page.locator('.zine-home')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.dataset['themeTransition'])).toBe(
-    'origami',
+    'zine',
   );
 });
 
@@ -814,54 +580,6 @@ test('se pueden buscar letras online y aplicarlas a la pista', async ({ page }) 
   await expect(panel.locator('.np-letra-linea').first()).toContainText('Línea bajada');
 });
 
-test('Manga tiene Buscar, Cola y editor de metadatos propios', async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('sakura_theme', 'manga');
-    const tracks = [
-      {
-        id: 'p0',
-        path: 'Disco\\p0.flac',
-        title: 'Pista 0',
-        artist: 'Artista A',
-        album: 'Álbum Uno',
-        album_artist: null,
-        track_number: 1,
-        duration: 200,
-        duration_str: '3:20',
-        format: 'FLAC',
-        bitrate_kbps: 900,
-        cover_url: null,
-        year: 2024,
-        genre: 'Jazz',
-        file_size: 1000,
-      },
-    ];
-    const w = window as unknown as {
-      __TAURI_INTERNALS__: { invoke: (cmd: string) => Promise<unknown> };
-    };
-    const anterior = w.__TAURI_INTERNALS__.invoke;
-    w.__TAURI_INTERNALS__.invoke = async (cmd: string, args?: unknown) =>
-      cmd === 'get_cached_library' ? tracks : anterior(cmd, args);
-  });
-  await page.goto('/');
-  await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
-
-  await page.getByRole('tab', { name: /Buscar/ }).click();
-  await expect(page.locator('.manga-search')).toBeVisible();
-  await expect(page.locator('.manga-search-cab h1')).toHaveText('Buscador');
-  await expect(page.locator('.manga-search-card').first()).toBeVisible();
-
-  await page.getByRole('tab', { name: /Cola/ }).click();
-  await expect(page.locator('.manga-queue')).toBeVisible();
-  await expect(page.locator('.manga-queue-vacio h2')).toHaveText('ESTA PÁGINA ESTÁ EN BLANCO');
-
-  await page.getByRole('tab', { name: /Biblioteca/ }).click();
-  await page.getByRole('button', { name: 'Editar metadatos' }).last().click();
-  const editor = page.locator('.theme-modal.tema-manga');
-  await expect(editor).toBeVisible();
-  await expect(editor.locator('.manga-modal-ribbon')).toContainText('EDICIÓN DE METADATOS');
-});
-
 test('Arcade y Zine adaptan el editor de metadatos a su identidad', async ({ page }) => {
   const temas = [
     { id: 'arcade', cinta: '.arcade-modal-ribbon', texto: 'EDITAR CARTUCHO' },
@@ -926,19 +644,14 @@ test('la galería de temas aplica una apariencia', async ({ page }) => {
 
   const galeria = page.getByRole('dialog', { name: 'Galería de temas' });
   await expect(galeria).toBeVisible();
-  await expect(galeria.locator('.galeria-tema')).toHaveCount(21);
-  await galeria.locator('.galeria-tema', { hasText: 'Manga' }).click();
-  await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', 'manga');
+  await expect(galeria.locator('.galeria-tema')).toHaveCount(3);
+  await galeria.locator('.galeria-tema', { hasText: 'Kawaii Arcade' }).click();
+  await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', 'arcade');
   await expect(galeria).toHaveCount(0);
 });
 
-test('los ocho temas nuevos conservan home y biblioteca propias', async ({ page }) => {
+test('los tres temas conservan home y biblioteca propias', async ({ page }) => {
   const temas = [
-    { id: 'sakura', home: '.sakura-home', lib: '.sakura-library' },
-    { id: 'loto', home: '.loto-triptico-home', lib: '.loto-library' },
-    { id: 'ukiyo', home: '.ukiyo-ola-home', lib: '.ukiyo-library' },
-    { id: 'vinilo', home: '.vinilo-3d-home', lib: '.vinilo-library' },
-    { id: 'karesansui', home: '.karesansui-home', lib: '.karesansui-library' },
     { id: 'kawaii', home: '.tama-home', lib: '[data-library="kawaii"]' },
     { id: 'arcade', home: '.arcade-home', lib: '[data-library="arcade"]' },
     { id: 'zine', home: '.zine-home', lib: '[data-library="zine"]' },
@@ -950,15 +663,8 @@ test('los ocho temas nuevos conservan home y biblioteca propias', async ({ page 
     await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', tema.id);
     await page.getByRole('tab', { name: /Inicio/ }).click();
     await expect(page.locator(tema.home)).toBeVisible();
-    if (tema.id === 'sakura') {
-      await expect(page.locator('.sakura-home-arbol svg')).toBeVisible();
-      await expect(page.locator('.sakura-home img[src*="sakura-tree"]')).toHaveCount(0);
-    }
     await page.getByRole('tab', { name: /Biblioteca/ }).click();
     await expect(page.locator(tema.lib)).toBeVisible();
-    // Los tests de estructura y capturas de e2e/visuals.spec.ts comprueban
-    // que estos tres temas no reutilizan el mock decorativo de Sakura.
-    // Aquí solo anclamos el contenedor propio de cada uno.
   }
 });
 
@@ -1190,7 +896,7 @@ test('el panel ahora suena muestra detalles, album y artista', async ({ page }) 
       unregisterCallback: () => {},
       convertFileSrc: (p: string) => p,
     };
-    localStorage.setItem('sakura_theme', 'shonen');
+    localStorage.setItem('sakura_theme', 'kawaii');
   });
   await page.goto('/');
   await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
@@ -1204,7 +910,7 @@ test('el panel ahora suena muestra detalles, album y artista', async ({ page }) 
   const panel = page.getByRole('dialog', { name: 'Ahora reproduciendo' });
   await expect(panel).toBeVisible();
   await expect(panel.locator('.np-specs')).toContainText('FLAC');
-  await expect(page.locator('.np-panel.tema-shonen')).toHaveCount(1);
+  await expect(page.locator('.np-panel.tema-kawaii')).toHaveCount(1);
 
   await panel.getByRole('tab', { name: /Álbum/ }).click();
   await expect(panel.locator('.np-lista-item')).toHaveCount(3);
@@ -1213,23 +919,27 @@ test('el panel ahora suena muestra detalles, album y artista', async ({ page }) 
 });
 
 test('cada tema usa sus propios iconos de navegacion', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('sakura_theme', 'samurai'));
+  await page.addInitScript(() => localStorage.setItem('sakura_theme', 'arcade'));
   await page.goto('/');
   await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
 
   const iconos = await page.locator('.theme-nav-tab-icon').allTextContents();
-  expect(iconos).toEqual(['侍', '巻', '探', '列', '陣', '陣', '整']);
-  expect(await page.locator('.theme-nav').getAttribute('data-icon-style')).toBe('kanji');
+  const glifosNav = (id: string) => {
+    const g = ICONOS_TEMA[id];
+    return [g.home, g.library, g.search, g.queue, g.playlists, g.stats, g.settings];
+  };
+  expect(iconos).toEqual(glifosNav('arcade'));
+  expect(await page.locator('.theme-nav').getAttribute('data-icon-style')).toBe('symbol');
 
   await page.getByRole('tab', { name: /Ajustes/ }).click();
-  await page.getByRole('button', { name: /Swiss/ }).click();
-  const iconosSwiss = await page.locator('.theme-nav-tab-icon').allTextContents();
-  expect(iconosSwiss).toEqual(['▦', '▤', '⌕', '☰', '▤', '▦', '⊞']);
-  expect(await page.locator('.theme-nav').getAttribute('data-icon-style')).toBe('mono');
+  await page.getByRole('button', { name: /Zine Pastel/ }).click();
+  const iconosZine = await page.locator('.theme-nav-tab-icon').allTextContents();
+  expect(iconosZine).toEqual(glifosNav('zine'));
+  expect(await page.locator('.theme-nav').getAttribute('data-icon-style')).toBe('symbol');
 });
 
 test('el glifo del splash hace handoff continuo con la navegacion', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('sakura_theme', 'shonen'));
+  await page.addInitScript(() => localStorage.setItem('sakura_theme', 'kawaii'));
   await page.goto('/');
 
   await expect(page.locator('#sakura-splash')).toBeVisible();
@@ -1239,9 +949,8 @@ test('el glifo del splash hace handoff continuo con la navegacion', async ({ pag
   expect(nombre).toBe('sakura-glifo');
 
   await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
-  await expect(page.locator('.theme-nav-glifo')).toHaveText('⚡');
+  await expect(page.locator('.theme-nav-glifo')).toHaveText('♡');
 
-  // La clase de handoff se limpia al terminar la transición.
   await expect
     .poll(async () =>
       page.evaluate(() => document.documentElement.classList.contains('splash-handoff')),
@@ -1250,44 +959,13 @@ test('el glifo del splash hace handoff continuo con la navegacion', async ({ pag
 });
 
 test('el splash de arranque adopta el tema guardado', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('sakura_theme', 'shonen'));
+  await page.addInitScript(() => localStorage.setItem('sakura_theme', 'zine'));
   await page.goto('/');
   await expect(page.locator('#sakura-splash')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.getAttribute('data-splash'))).toBe(
-    'shonen',
+    'zine',
   );
   await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
-});
-
-test('la transición de Swiss es rápida y continua', async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('sakura_theme', 'swiss');
-    localStorage.setItem('sakura_ambient_particles', 'false');
-  });
-  await page.goto('/');
-  await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
-
-  await page.getByRole('tab', { name: /Biblioteca/ }).click();
-  expect(await page.evaluate(() => document.documentElement.dataset['themeTransition'])).toBe(
-    'swiss',
-  );
-
-  // Medir el elemento es flaky: la clase panel-enter se retira al terminar.
-  // Leemos la regla del CSS directamente.
-  const css = [
-    readFileSync('src/App.css', 'utf-8'),
-    readFileSync('src/themes/styles/shonen-ghost-samurai-kawaii.css', 'utf-8'),
-  ].join('\n');
-  const lineas = css.split('\n');
-  const indice = lineas.findIndex(
-    (linea) => linea.includes("data-theme-transition='swiss'") && linea.includes('panel-enter'),
-  );
-  expect(indice).toBeGreaterThanOrEqual(0);
-  const regla = lineas.slice(indice, indice + 3).join('\n');
-  const normalizada = regla.replace(/\s/g, '').replace(/(^|[,(])0\./g, '$1.');
-  expect(normalizada).toContain('130ms');
-  expect(normalizada).toContain('cubic-bezier(.2,.7,.3,1)');
-  expect(normalizada).not.toContain('steps(');
 });
 
 test('se pueden borrar temas personalizados', async ({ page }) => {

@@ -9,19 +9,9 @@ interface StatsTabProps {
 }
 
 const GLIFOS: Partial<Record<ThemeMode, string>> = {
-  sumie: '統',
-  byobu: '計',
-  shoji: '統',
-  origami: '計',
-  swiss: '▦',
-  sumiink: '統',
-  moonlit: '★',
-  ledger: '帳',
-  shonen: '⚡',
-  ghost: '☷',
-  samurai: '陣',
   kawaii: '♡',
-  manga: '漫',
+  arcade: '◈',
+  zine: '✷',
 };
 
 function agrupar(valores: string[]): { nombre: string; total: number }[] {

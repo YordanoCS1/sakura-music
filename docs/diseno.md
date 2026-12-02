@@ -1,6 +1,6 @@
 # Sistema de diseño
 
-Sakura Music usa **21 temas, todos propios**: ningún tema oficial es genérico.
+Sakura Music usa **3 temas, todos propios**: ningún tema oficial es genérico.
 Cada uno redefine la estructura completa con `ThemeLibrary`/`ThemeHome`/
 `ThemeNav`. El tema por defecto es **Estudio** (`space`), una consola de mezcla
 con medidores VU. La vista genérica `LibraryTab`/`ZenTopNav` sigue en el código
@@ -24,7 +24,7 @@ Los tokens de la capa 3 **no se escriben a mano**: se derivan en OKLCH a partir
 del acento de cada tema con `npm run paletas`, que genera
 `src/themes/styles/tonos-oklch.css` (archivo generado, no editar). Así los
 estados de hover, activo y superficie mantienen una relación perceptual uniforme entre
-los cinco temas nuevos, en vez de depender de valores elegidos uno por uno.
+los tres temas, en vez de depender de valores elegidos uno por uno.
 
 
 ## Tipografía de exhibición
@@ -146,7 +146,7 @@ No se usan `gray-*` de Tailwind: los neutros salen de `ink-*` para que un cambio
 ### Paleta por tema
 
 La paleta de cada tema es un conjunto de variables, no una lista de clases: los
-21 temas propios pueden cambiar fondo, tipografía, borde y sombra además del
+3 temas propios pueden cambiar fondo, tipografía, borde y sombra además del
 acento. Por eso las superficies se leen siempre desde `--m3-*` y `--theme-*`, y
 los componentes usan `accent-*` para seguir el tema sin duplicar estilos. La
 paleta de comandos (`CommandPalette`, ⌘K) y los diálogos se estilizan con esos
@@ -163,7 +163,7 @@ teclado.
 
 Siempre se respeta `prefers-reduced-motion`. El glifo del splash hace un
 handoff continuo al logo de la navegación con
-`view-transition-name: sakura-glifo`, aplicable a los 21 temas (Estudio usa
+`view-transition-name: sakura-glifo`, aplicable a los 3 temas (Estudio usa
 `t-estudio` y Manga la transición de página `t-manga`).
 
 ## Forma y elevación
@@ -215,3 +215,5 @@ El editor fuerza sus superficies internas porque usa clases Tailwind propias.
 **Biblioteca de Estudio:** mesa de mezcla con canales verticales, perillas EQ,
 faders con escala dB, VU segmentado, pan, transporte y bus master. Es la vista
 más detallada del sistema y rompe con el patrón de filas o grillas.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

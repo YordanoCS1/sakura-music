@@ -626,22 +626,6 @@ export default function App() {
                 onClearFinished={() =>
                   setDownloads((prev) => prev.filter((d) => !d.status.startsWith('completado')))
                 }
-                onClearInactive={() => {
-                  const cantidad = downloads.filter(
-                    (d) => d.status.includes('error') || d.status === 'cancelado',
-                  ).length;
-                  if (
-                    cantidad === 0 ||
-                    !window.confirm(
-                      `¿Quitar ${cantidad} descargas canceladas o con error de la cola?`,
-                    )
-                  ) {
-                    return;
-                  }
-                  setDownloads((prev) =>
-                    prev.filter((d) => !d.status.includes('error') && d.status !== 'cancelado'),
-                  );
-                }}
               />
             )}
 

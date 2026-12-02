@@ -27,11 +27,11 @@ Sakura_Music/
 ├── src/                          # Frontend (React 19 + TypeScript)
 │   ├── App.tsx                   # estado raíz: 7 pestañas (AppTab), player, editor, cola
 │   ├── main.tsx                  # entrada de React
-│   ├── App.css                   # Tailwind + tokens --m3-* / --accent-* / --theme-* de los 21 temas
+│   ├── App.css                   # Tailwind + tokens --m3-* / --accent-* / --theme-* de los 3 temas
 │   ├── types.ts                  # tipos compartidos (ScannedTrack, ViewMode, AppTab, ThemeMode, …)
 │   ├── components/
 │   │   ├── ZenTopNav.tsx         # navegación superior (pestañas + indicador)
-│   │   ├── ThemeNav.tsx          # navegación de los 21 temas propios
+│   │   ├── ThemeNav.tsx          # navegación de los 3 temas propios
 │   │   ├── ThemeHome.tsx         # inicio de los temas propios
 │   │   ├── ThemeLibrary.tsx      # biblioteca propia (no usa las 9 vistas genéricas)
 │   │   ├── ThemeQueue.tsx        # cola propia
@@ -180,7 +180,7 @@ de deshacer y el fallback del `ErrorBoundary`; los 41 tests E2E de `e2e/`
 verifican arranque, splash, las 7 pestañas, paleta ⌘K y teclado. Todo lo demás
 se verifica a mano: búsqueda real en YouTube, descarga en los 4 formatos,
 playlist completa, edición individual y en lote (incluido el mensaje de fallos
-parciales), iTunes/Deezer/MusicBrainz, letras `.lrc`, playlists, los 21 temas y
+parciales), iTunes/Deezer/MusicBrainz, letras `.lrc`, playlists, los 3 temas y
 sus efectos, cancelación y reintento de filas.
 
 ## Recetas para extender
@@ -213,7 +213,7 @@ con `view-transition-name: sakura-glifo`. Si el tema es `space`, recordá aplica
 también `data-skin="space"` y sumar su transición (`t-estudio`).
 
 Corré `npm run build` para validar tipos y clases Tailwind. Los cambios
-limitados a la paleta usan `accent-*`; los 21 temas propios requieren estilos de
+limitados a la paleta usan `accent-*`; los 3 temas propios requieren estilos de
 superficie además de los tokens de color. Ver [ADR 0012](adr/0012-temas-multiples.md).
 
 ### Agregar una playlist o una operación de papelera
@@ -274,3 +274,5 @@ superficie además de los tokens de color. Ver [ADR 0012](adr/0012-temas-multipl
 Cuando cambie un comportamiento, actualice el requisito y su criterio en el
 mismo commit. Cuando agregues una decisión estructural, sumá un ADR nuevo en
 vez de reescribir los viejos.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.

@@ -40,3 +40,5 @@ original (`rename` no cruza dispositivos).
 
 `library_db.rs` (`delete_track`, `restore_deleted_track`, `empty_trash`),
 `paths::trash_dir`, `src/components/UndoToast.tsx`, `src/App.tsx`.
+
+> **Cambio del 2026-12-02:** el catálogo se redujo de 21 a **3 temos propios**: Kawaii, Kawaii Arcade y Zine Pastel. El resto de los temas y su CSS se eliminaron del código. Las referencias anteriores de este documento son históricas.
