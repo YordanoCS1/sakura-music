@@ -1,0 +1,458 @@
+/* ==========================================================================
+   BARRAS CON IDENTIDAD PROPIA · navegación, cabecera y reproductor
+   Cada tema tiene estructura y vocabulario visual distintos, no sólo color.
+   ========================================================================== */
+
+/* ── Base compartida: el rail deja de expandirse con el contenido ── */
+.app-shell .theme-nav {
+  inline-size: 236px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 14px;
+  overflow-y: auto;
+}
+.theme-nav-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.theme-nav-tabs button {
+  inline-size: 100%;
+}
+.theme-nav-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+}
+.theme-nav-search input {
+  min-inline-size: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+.theme-nav-tab-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+  flex: none;
+}
+
+/* ==========================================================================
+   KAWAII · dispositivo de bolsillo, suave y redondeado
+   ========================================================================== */
+.app-shell[data-skin='kawaii'] .titlebar {
+  background: #fff7f0;
+  border-bottom: 2px solid #ffd1e8;
+}
+.app-shell[data-skin='kawaii'] .titlebar-brand-badge {
+  background: #ff6b6b;
+  color: #fff7f0;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  font:
+    800 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.1em;
+}
+.app-shell[data-skin='kawaii'] .theme-nav {
+  background: #fff7f0;
+  border-inline-end: 2px solid #ffd1e8;
+}
+.app-shell[data-skin='kawaii'] .theme-nav-glifo {
+  inline-size: 46px;
+  block-size: 46px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #fff, #ffd1e8);
+  color: #e5547e;
+  font:
+    900 22px 'Fraunces Variable',
+    Georgia,
+    serif;
+  box-shadow: 0 6px 14px rgba(229, 84, 126, 0.18);
+}
+.app-shell[data-skin='kawaii'] .theme-nav-name {
+  color: #7a4a6a;
+  font:
+    900 20px 'Fraunces Variable',
+    Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+.app-shell[data-skin='kawaii'] .theme-nav-tabs button {
+  padding: 8px 12px;
+  border: 1px solid #ffd1e8;
+  border-radius: 999px;
+  background: #fff;
+  color: #6b5a70;
+  font-weight: 700;
+}
+.app-shell[data-skin='kawaii'] .theme-nav-tabs button.is-active {
+  background: #ff6b6b;
+  border-color: #ff6b6b;
+  color: #fff7f0;
+  box-shadow: 0 4px 0 rgba(229, 84, 126, 0.25);
+}
+.app-shell[data-skin='kawaii'] .theme-nav-tab-icon {
+  border-radius: 50%;
+  background: #ffd1e8;
+  color: #a4105b;
+  font-size: 12px;
+}
+.app-shell[data-skin='kawaii'] .theme-nav-tabs button.is-active .theme-nav-tab-icon {
+  background: #fff7f0;
+}
+.app-shell[data-skin='kawaii'] .theme-nav-search {
+  border: 2px solid #ffd1e8;
+  border-radius: 999px;
+  background: #fff;
+  color: #6b5a70;
+}
+.app-shell[data-skin='kawaii'] .theme-nav-count {
+  color: #e5547e;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.12em;
+}
+
+.app-shell[data-skin='kawaii'] .npr-shell {
+  border: 3px solid #ffd1e8;
+  border-radius: 30px;
+  background: linear-gradient(150deg, #fffaf6, #ffeaf4);
+  box-shadow: 0 16px 40px rgba(90, 50, 80, 0.18);
+  color: #35293d;
+}
+.app-shell[data-skin='kawaii'] .npr-title,
+.app-shell[data-skin='kawaii'] .npr-artist {
+  color: #35293d;
+}
+.app-shell[data-skin='kawaii'] .npr-tags,
+.app-shell[data-skin='kawaii'] .npr-time {
+  color: #6b5a70;
+}
+.app-shell[data-skin='kawaii'] .npr-cover {
+  border: 4px solid #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(90, 50, 80, 0.16);
+}
+.app-shell[data-skin='kawaii'] .npr-fav {
+  color: #e5547e;
+  border-color: #ffd1e8;
+}
+.app-shell[data-skin='kawaii'] .npr-ctl,
+.app-shell[data-skin='kawaii'] .npr-vol-btn,
+.app-shell[data-skin='kawaii'] .npr-mini-btn {
+  border: 2px solid #ffd1e8;
+  border-radius: 50%;
+  background: #fff;
+  color: #7a4a6a;
+}
+.app-shell[data-skin='kawaii'] .npr-play {
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #ff6b6b;
+  color: #fff7f0;
+  box-shadow: 0 0 18px rgba(255, 107, 107, 0.4);
+}
+.app-shell[data-skin='kawaii'] .npr-seek-fill,
+.app-shell[data-skin='kawaii'] .npr-vol-fill {
+  background: #ff6b6b;
+}
+.app-shell[data-skin='kawaii'] .npr-seek-wrap,
+.app-shell[data-skin='kawaii'] .npr-vol-wrap {
+  background: #ffd1e8;
+}
+
+/* ==========================================================================
+   ARCADE · gabinete de neón, angular y con brillo
+   ========================================================================== */
+.app-shell[data-skin='arcade'] .titlebar {
+  background: #1b0f2b;
+  border-bottom: 2px solid #ff3d9a;
+}
+.app-shell[data-skin='arcade'] .titlebar-brand-badge {
+  background: #ff3d9a;
+  color: #14100f;
+  border: 2px solid #4de8ff;
+  border-radius: 4px;
+  font:
+    900 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.16em;
+}
+.app-shell[data-skin='arcade'] .theme-nav {
+  background: #1b0f2b;
+  border-inline-end: 3px solid #4de8ff;
+}
+.app-shell[data-skin='arcade'] .theme-nav-glifo {
+  inline-size: 46px;
+  block-size: 46px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #4de8ff;
+  border-radius: 8px;
+  background: #ff3d9a;
+  color: #14100f;
+  font:
+    900 22px 'JetBrains Mono',
+    monospace;
+  box-shadow: 5px 5px 0 #d6ff5c;
+}
+.app-shell[data-skin='arcade'] .theme-nav-name {
+  color: #4de8ff;
+  font:
+    900 19px 'Fraunces Variable',
+    Georgia,
+    serif;
+  letter-spacing: 0.04em;
+}
+.app-shell[data-skin='arcade'] .theme-nav-tabs button {
+  padding: 8px 12px;
+  border: 2px solid #4de8ff;
+  border-radius: 8px;
+  background: #2a1840;
+  color: #d9c4e8;
+  font:
+    700 12px 'JetBrains Mono',
+    monospace;
+}
+.app-shell[data-skin='arcade'] .theme-nav-tabs button.is-active {
+  background: #ff3d9a;
+  border-color: #d6ff5c;
+  color: #14100f;
+  box-shadow: 4px 4px 0 #4de8ff;
+}
+.app-shell[data-skin='arcade'] .theme-nav-tab-icon {
+  border: 2px solid #4de8ff;
+  border-radius: 4px;
+  background: #1b0f2b;
+  color: #d6ff5c;
+  font-size: 11px;
+}
+.app-shell[data-skin='arcade'] .theme-nav-search {
+  border: 2px solid #4de8ff;
+  border-radius: 8px;
+  background: #120a20;
+  color: #4de8ff;
+}
+.app-shell[data-skin='arcade'] .theme-nav-count {
+  color: #d6ff5c;
+  font:
+    800 10px 'JetBrains Mono',
+    monospace;
+}
+
+.app-shell[data-skin='arcade'] .npr-shell {
+  border: 3px solid #4de8ff;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2a1840, #1b0f2b);
+  box-shadow:
+    6px 6px 0 #ff3d9a,
+    0 0 30px rgba(77, 232, 255, 0.16);
+  color: #fff4fa;
+}
+.app-shell[data-skin='arcade'] .npr-title,
+.app-shell[data-skin='arcade'] .npr-artist {
+  color: #fff4fa;
+  font-family: 'JetBrains Mono', monospace;
+}
+.app-shell[data-skin='arcade'] .npr-tags,
+.app-shell[data-skin='arcade'] .npr-time {
+  color: #d9c4e8;
+}
+.app-shell[data-skin='arcade'] .npr-cover {
+  border: 3px solid #d6ff5c;
+  border-radius: 10px;
+}
+.app-shell[data-skin='arcade'] .npr-fav {
+  color: #ff3d9a;
+  border-color: #4de8ff;
+}
+.app-shell[data-skin='arcade'] .npr-ctl,
+.app-shell[data-skin='arcade'] .npr-vol-btn,
+.app-shell[data-skin='arcade'] .npr-mini-btn {
+  border: 2px solid #4de8ff;
+  border-radius: 8px;
+  background: #2a1840;
+  color: #4de8ff;
+}
+.app-shell[data-skin='arcade'] .npr-play {
+  border: 3px solid #4de8ff;
+  border-radius: 10px;
+  background: #d6ff5c;
+  color: #14100f;
+  box-shadow: 0 0 22px rgba(214, 255, 92, 0.45);
+}
+.app-shell[data-skin='arcade'] .npr-seek-fill,
+.app-shell[data-skin='arcade'] .npr-vol-fill {
+  background: #4de8ff;
+}
+
+/* ==========================================================================
+   ZINE · fanzine de recortes, brutal y tipográfico
+   ========================================================================== */
+.app-shell[data-skin='zine'] .titlebar {
+  background: #f7f3ed;
+  border-bottom: 4px solid #14100f;
+}
+.app-shell[data-skin='zine'] .titlebar-brand-badge {
+  background: #14100f;
+  color: #ff2e88;
+  border: 0;
+  border-radius: 0;
+  font:
+    900 10px 'Fraunces Variable',
+    Georgia,
+    serif;
+  letter-spacing: 0.12em;
+}
+.app-shell[data-skin='zine'] .titlebar-brand-name {
+  color: #14100f;
+  font:
+    900 15px 'Fraunces Variable',
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.app-shell[data-skin='zine'] .theme-nav {
+  background: #fffdf8;
+  border-inline-end: 4px solid #14100f;
+}
+.app-shell[data-skin='zine'] .theme-nav-glifo {
+  inline-size: 46px;
+  block-size: 46px;
+  display: grid;
+  place-items: center;
+  border: 4px solid #14100f;
+  border-radius: 0;
+  background: #ff2e88;
+  color: #fffdf8;
+  font:
+    900 22px 'Fraunces Variable',
+    Georgia,
+    serif;
+  box-shadow: 6px 6px 0 #14100f;
+}
+.app-shell[data-skin='zine'] .theme-nav-name {
+  color: #14100f;
+  font:
+    900 22px 'Fraunces Variable',
+    Georgia,
+    serif;
+  letter-spacing: -0.05em;
+}
+.app-shell[data-skin='zine'] .theme-nav-tabs button {
+  padding: 8px 10px;
+  border: 3px solid #14100f;
+  border-radius: 0;
+  background: #fffdf8;
+  color: #14100f;
+  font:
+    900 12px 'Fraunces Variable',
+    Georgia,
+    serif;
+}
+.app-shell[data-skin='zine'] .theme-nav-tabs button.is-active {
+  background: #14100f;
+  color: #ffe14d;
+  box-shadow: 5px 5px 0 #ff2e88;
+}
+.app-shell[data-skin='zine'] .theme-nav-tab-icon {
+  border: 2px solid #14100f;
+  border-radius: 0;
+  background: #fffdf8;
+  color: #14100f;
+  font-size: 11px;
+}
+.app-shell[data-skin='zine'] .theme-nav-tabs button.is-active .theme-nav-tab-icon {
+  background: #ff2e88;
+  color: #fffdf8;
+  border-color: #fffdf8;
+}
+.app-shell[data-skin='zine'] .theme-nav-search {
+  border: 3px solid #14100f;
+  border-radius: 0;
+  background: #fffdf8;
+  color: #14100f;
+  font-family: 'JetBrains Mono', monospace;
+}
+.app-shell[data-skin='zine'] .theme-nav-count {
+  color: #14100f;
+  font:
+    900 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.1em;
+}
+
+.app-shell[data-skin='zine'] .npr-shell {
+  border: 4px solid #14100f;
+  border-radius: 0;
+  background: #fffdf8;
+  box-shadow: 10px 10px 0 #14100f;
+  color: #14100f;
+}
+.app-shell[data-skin='zine'] .npr-title,
+.app-shell[data-skin='zine'] .npr-artist {
+  color: #14100f;
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-weight: 900;
+}
+.app-shell[data-skin='zine'] .npr-tags,
+.app-shell[data-skin='zine'] .npr-time {
+  color: #3d3835;
+  font-family: 'JetBrains Mono', monospace;
+}
+.app-shell[data-skin='zine'] .npr-cover {
+  border: 4px solid #14100f;
+  border-radius: 0;
+}
+.app-shell[data-skin='zine'] .npr-fav {
+  color: #ff2e88;
+  border-color: #14100f;
+}
+.app-shell[data-skin='zine'] .npr-ctl,
+.app-shell[data-skin='zine'] .npr-vol-btn,
+.app-shell[data-skin='zine'] .npr-mini-btn {
+  border: 3px solid #14100f;
+  border-radius: 0;
+  background: #fffdf8;
+  color: #14100f;
+}
+.app-shell[data-skin='zine'] .npr-play {
+  border: 4px solid #14100f;
+  border-radius: 0;
+  background: #ff2e88;
+  color: #fffdf8;
+  box-shadow: 5px 5px 0 #14100f;
+}
+.app-shell[data-skin='zine'] .npr-seek-fill,
+.app-shell[data-skin='zine'] .npr-vol-fill {
+  background: #2e5bff;
+}
+.app-shell[data-skin='zine'] .npr-seek-wrap,
+.app-shell[data-skin='zine'] .npr-vol-wrap {
+  background: #fffdf8;
+  border: 1px solid #14100f;
+}
+.app-shell[data-skin='zine'] .theme-nav-search input {
+  font-size: 11px;
+}
+
+/* ── Ajustes finales de encuadre ── */
+.app-shell[data-skin='arcade'] .arcade-home h1 {
+  font-size: clamp(38px, 4.4vw, 68px);
+}
+.app-shell[data-skin='arcade'] .arcade-home h1 em {
+  white-space: nowrap;
+}
+.app-shell[data-skin='zine'] .zine-portada-lib strong {
+  font-size: clamp(42px, 8vw, 96px);
+}

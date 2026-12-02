@@ -4,6 +4,8 @@ Sakura Music 2.0 ofrece **3 temas visuales, todos propios con estructura
 completa**: ningún tema oficial es genérico. Seleccione el que desee en **Ajustes →
 Diseño Visual**; el cambio es inmediato y se recuerda al reabrir la app.
 
+Cada tema tiene también una **barra superior y un reproductor propios**: Kawaii los dibuja como un dispositivo redondeado, Arcade como una máquina de neón y Zine como un fanzine de recortes con sombras duras.
+
 ## El tema por defecto: Estudio
 
 | Tema | Cómo se ve |
