@@ -47,8 +47,6 @@ que la app funciona sin red y el tema se puede recolorear con tokens.
 | **Tocadiscos 3D** | Estantería analógica: fundas inclinadas, discos que asoman al pasar el mouse, etiqueta *● SONANDO* y plato giratorio con la pista activa. |
 | **Karesansui** | Jardín zen: arena rastrillada, piedras de paso de bordes orgánicos y una roca mayor al fondo. |
 
-En **Kawaii Arcade** y **Zine Pastel**, al pulsar una portada de la biblioteca ésta se convierte en la carátula del reproductor: Arcade lo hace con un destello de cartucho y Zine con un recorte que se pega girando. Si tu sistema pide menos movimiento, el cambio ocurre sin animación.
-
 Kawaii, Arcade y Zine usan titulares con **Fraunces Variable**, igual que los cinco temas nuevos presentados antes:, una fuente
 serif local de peso variable incluida en la app (sin conexión). Sus tonos de
 hover y estado activo se derivan en OKLCH desde el color de acento de cada tema,

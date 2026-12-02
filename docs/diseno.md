@@ -73,8 +73,6 @@ retícula, etc.). `LibraryTab`/`ZenTopNav` se conservan como fallback para temas
 importados, que sí pueden caer en las 9 vistas con `VirtualizedGrid` y
 `content-visibility` condicional pasado el umbral de 60 pistas.
 
-Arcade y Zine conectan la portada elegida en la biblioteca con la carátula del reproductor mediante `view-transition-name: sakura-caratula`: un único elemento antes y después, con limpieza al terminar. El barrido del resto de la vista y el giro de la carátula son propios de cada tema, y todo se desactiva con `prefers-reduced-motion`. Sus tonos derivados usan `color-mix(in oklab, …)` y los estados activos se detectan con `:has()`.
-
 Todos los temas definen `--m3-*`, `--space-*`, `--accent-*` y `--theme-*` en su
 bloque `.app-shell[data-skin='id']`, y además reescriben la estructura:
 disposición de la navegación (banda horizontal, rail de iconos o lateral),
