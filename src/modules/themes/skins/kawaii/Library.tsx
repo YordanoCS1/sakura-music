@@ -2,6 +2,16 @@ import { useState } from 'react';
 import type { ScannedTrack } from '../../../../types';
 import type { LibrarySkinProps } from '../../contrato';
 
+const CARAS = ['(◕‿◕)', '(◕‿◕)', '(≧▽≦)', '(‑‿‑ )', '(◕‿◕)', '(♥‿♥)'];
+const ANIMOS = {
+  idle: { cara: '(◕‿◕)', texto: 'ESPERANDO · ELIGE UNA CRIATURA' },
+  happy: { cara: '(≧▽≦)', texto: 'FELIZ · JUGANDO' },
+  sleep: { cara: '(‑‿‑ )', texto: 'SUEÑO · PAUSA' },
+  love: { cara: '(♥‿♥)', texto: 'ENAMORADO · FAVORITO' },
+};
+type Animo = keyof typeof ANIMOS;
+
+/** Vivero de criaturas: cada pista es una cápsula con su propia cara LCD. */
 export default function KawaiiLibrary({
   vistaTracks,
   total,
@@ -14,12 +24,20 @@ export default function KawaiiLibrary({
   onPresentTrack,
 }: LibrarySkinProps) {
   const [seleccionada, setSeleccionada] = useState<ScannedTrack | null>(null);
-  const enPantalla = seleccionada ?? vistaTracks[0];
+  const [animo, setAnimo] = useState<Animo>('idle');
+  const enPantalla = seleccionada ?? activeTrack ?? vistaTracks[0];
+
+  const reproducir = (track: ScannedTrack) => {
+    setSeleccionada(track);
+    setAnimo('happy');
+    onPlayTrack(track);
+  };
+
   return (
-    <div className={'tama-library tama-biblioteca'} data-library="kawaii" data-vista="criaturas">
+    <div className="tama-library" data-library="kawaii" data-vista="vivero">
       <header className="tama-lib-cabecera">
         <div>
-          <small>◕ · BIBLIOTECA VIVA</small>
+          <small>◕ · VIVERO SONORO</small>
           <h1>Tus criaturas musicales</h1>
         </div>
         {navCarpetas}
@@ -29,44 +47,72 @@ export default function KawaiiLibrary({
       {vistaTracks.length === 0 ? (
         vacio
       ) : (
-        <div className="tama-biblioteca">
-          <aside className="tama-pantalla">
-            <span className="tama-pantalla-label">PANTALLA PRINCIPAL</span>
-            <div className="tama-lcd">
-              <span className="tama-cara">{activeTrack ? '(◕‿◕)' : '(‑‿‑ )'}</span>
-              <small>{enPantalla ? `SONANDO · ${enPantalla.title}` : 'ESPERANDO CRIATURA'}</small>
+        <div className="tama-vivero">
+          <aside className="tama-panel-criatura">
+            <span className="tama-panel-kicker">CUIDANDO A</span>
+            <div className="tama-dispositivo-lib">
+              <div className="tama-lcd">
+                <span className="tama-cara">{ANIMOS[animo].cara}</span>
+                <small>
+                  {enPantalla
+                    ? `${ANIMOS[animo].texto} · ${enPantalla.title}`
+                    : ANIMOS[animo].texto}
+                </small>
+                <div className="tama-vitalidad" aria-hidden="true">
+                  <i />
+                </div>
+              </div>
+              <div className="tama-pie">SAKURA PET · {total} CRIATURAS</div>
             </div>
-            <div className="tama-pantalla-acciones">{acciones(enPantalla)}</div>
-          </aside>
-          <ol className="tama-lista">
-            {vistaTracks.map((track, i) => (
-              <li
-                key={track.id}
-                data-track-id={track.id}
-                className={`tama-fila ${seleccionada?.id === track.id ? 'is-activa' : ''}`}
+            <div className="tama-cuidados" aria-label="Cambiar el ánimo">
+              <button
+                type="button"
+                aria-label="Jugar con la criatura"
+                onClick={() => setAnimo('happy')}
               >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSeleccionada(track);
-                    onPlayTrack(track);
-                  }}
-                  onDoubleClick={() => onPresentTrack?.(track)}
+                A
+              </button>
+              <button type="button" aria-label="Poner a dormir" onClick={() => setAnimo('sleep')}>
+                B
+              </button>
+              <button type="button" aria-label="Mimar" onClick={() => setAnimo('love')}>
+                C
+              </button>
+            </div>
+            <div className="tama-panel-acciones">{acciones(enPantalla)}</div>
+          </aside>
+
+          <section className="tama-capsulas">
+            <div className="tama-capsulas-cab">
+              <span>CRIATURAS DEL VIVERO</span>
+              <span>{vistaTracks.length} EN CÁPSULA</span>
+            </div>
+            <div className="tama-capsulas-grid">
+              {vistaTracks.map((track, i) => (
+                <article
+                  key={track.id}
+                  className={`tama-criatura ${seleccionada?.id === track.id ? 'is-activa' : ''}`}
                 >
-                  <span className="tama-avatar" aria-hidden="true">
-                    {['♪', '✿', '☁', '✦', '★', '♡'][i % 6]}
-                  </span>
-                  <span className="tama-datos">
+                  <button
+                    type="button"
+                    data-track-id={track.id}
+                    onClick={() => reproducir(track)}
+                    onDoubleClick={() => onPresentTrack?.(track)}
+                  >
+                    <span className="tama-criatura-pantalla">
+                      <span className="tama-criatura-cara">{CARAS[i % CARAS.length]}</span>
+                      <small>{track.duration_str}</small>
+                    </span>
                     <strong>{track.title}</strong>
                     <small>
                       {track.artist} · {track.album}
                     </small>
-                  </span>
-                  <span className="tama-dur">{track.duration_str}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
+                  </button>
+                  <div className="tama-criatura-acc">{acciones(track)}</div>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
       )}
     </div>

@@ -39,7 +39,7 @@ que la app funciona sin red y el tema se puede recolorear con tokens.
 | **Shōnen** | Manga, energía y viñetas: ritmo de cómic, amarillo y negro. |
 | **Fantasmas** | Espectros y niebla azul, con transparencias y aire frío. |
 | **Samurái** | Lacado rojo, acero y oro, con líneas de armadura y sellos. |
-| **Kawaii** | Reproductor-tamagotchi: cada pista es una criatura. El Home muestra una concha rosa, una pantalla LCD y los botones A/B/C que cambian su ánimo; la biblioteca lista las criaturas con su pantalla principal. |
+| **Kawaii** | Reproductor-tamagotchi: cada pista es una criatura. El Home muestra una concha rosa, una pantalla LCD y los botones A/B/C que cambian su ánimo; la biblioteca muestra un vivero de cápsulas con caras LCD y un panel de cuidados A/B/C. |
 | **Kawaii Arcade** | Máquina de jugar con marquesina, mueble arcade y botón Play. La biblioteca es una consola con pantalla CRT y cartuchos que se filtran por estilo. |
 | **Zine Pastel** | Fanzine de recortes: cinta de noticias, tipografía gigante, sombras duras y collage de viñetas pegadas con cinta. La biblioteca trae portada, índice y recortes girados. |
 | **Manga** | Viñetas, tinta y screentone. Papel `#fbfaf7`, tinta `#101010` y un acento rojo `#d62828`. El Inicio es una portada de revista (`第 01 話`, globo de diálogo, sello 開 y línea de tiempo) y la biblioteca son páginas de viñetas con tramado halftone, globo con el título, tag **GO!** y carátulas en blanco y negro. La cabecera es negra con el glifo 漫 y la navegación lleva kanji sobre cuadrado rojo; también tiene estilo propio en Ajustes, panel "Ahora suena", playlists, paleta ⌘K, modales de metadatos, splash y transición de página `t-manga`. |
