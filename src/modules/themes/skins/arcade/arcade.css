@@ -1,0 +1,655 @@
+/* Kawaii Arcade · gabinete, consola y editor de metadatos. Importado desde skins/arcade/index.ts. */
+
+.app-shell[data-skin='arcade'] {
+  --m3-surface: #2a1840;
+  --m3-primary: #ff3d9a;
+  background: #1b0f2b;
+  color: #fff4fa;
+}
+
+/* â”€â”€ HOME ARCADE â”€â”€ */
+.arcade-home {
+  max-inline-size: 1180px;
+  margin: 0 auto;
+  padding: 26px;
+  border: 3px solid #ff3d9a;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 70% 10%, rgba(77, 232, 255, 0.15), transparent 40%), #2a1840;
+  color: #fff4fa;
+  box-shadow: 10px 10px 0 #ff3d9a;
+}
+
+.arcade-marquesina {
+  overflow: hidden;
+  white-space: nowrap;
+  border-block: 2px solid #4de8ff;
+  padding: 6px 0;
+  margin-bottom: 24px;
+  font:
+    11px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.18em;
+  color: #4de8ff;
+}
+
+.arcade-marquesina span,
+.zine-cinta span {
+  display: inline-block;
+  animation: correr-arcade 12s linear infinite;
+}
+
+.arcade-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 30px;
+  align-items: center;
+}
+
+.arcade-kicker {
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.2em;
+  color: #d6ff5c;
+}
+
+.arcade-home h1 {
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(46px, 6vw, 84px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  margin: 0 0 14px;
+}
+
+.arcade-home h1 em {
+  font-style: normal;
+  color: #d6ff5c;
+  -webkit-text-stroke: 2px #ff3d9a;
+}
+
+.arcade-home p {
+  color: #d9c4e8;
+  max-width: 46ch;
+}
+
+.arcade-acciones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.arcade-acciones button {
+  padding: 12px 20px;
+  border: 3px solid #fff4fa;
+  border-radius: 999px;
+  background: #ff3d9a;
+  color: #14100f;
+  font-weight: 800;
+  box-shadow: 5px 5px 0 #4de8ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arcade-acciones button + button {
+  background: transparent;
+  color: #4de8ff;
+  border-color: #4de8ff;
+  box-shadow: 5px 5px 0 #ff3d9a;
+}
+
+.arcade-destacada {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  inline-size: 100%;
+  max-inline-size: 420px;
+  margin-block-start: 26px;
+  padding: 10px 14px;
+  border: 3px solid #4de8ff;
+  border-radius: 12px;
+  background: #20102f;
+  color: #fff4fa;
+  text-align: left;
+  cursor: pointer;
+}
+
+.arcade-destacada:hover {
+  box-shadow: 5px 5px 0 #ff3d9a;
+}
+
+.arcade-destacada-cover {
+  inline-size: 56px;
+  block-size: 56px;
+  flex: none;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ff3d9a, #4de8ff);
+  color: #14100f;
+  font-size: 24px;
+}
+
+.arcade-destacada-cover img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.arcade-destacada-texto {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.arcade-destacada-texto small {
+  font:
+    9px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.14em;
+  color: #d6ff5c;
+}
+
+.arcade-destacada-texto strong {
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arcade-destacada-texto em {
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  font-style: normal;
+  color: #d9c4e8;
+}
+
+.arcade-maquina {
+  position: relative;
+  inline-size: min(100%, 330px);
+  margin: 0 auto;
+  filter: drop-shadow(0 20px 24px rgba(0, 0, 0, 0.45));
+  animation: maquina-entrar 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.arcade-maquina svg {
+  inline-size: 100%;
+  block-size: auto;
+  display: block;
+}
+
+.arcade-boton {
+  position: absolute;
+  inset-block-end: 4%;
+  inset-inline-end: 9%;
+  inline-size: 62px;
+  block-size: 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 7px solid #d6ff5c;
+  background: radial-gradient(circle at 35% 30%, #ff3d9a, #a4105b);
+  color: #fff4fa;
+  font:
+    900 10px 'JetBrains Mono',
+    monospace;
+  box-shadow: 0 0 18px #ff3d9a;
+  cursor: pointer;
+}
+
+.arcade-boton.is-on {
+  background: radial-gradient(circle at 35% 30%, #d6ff5c, #3f8c00);
+  color: #14100f;
+  border-color: #4de8ff;
+  box-shadow: 0 0 26px #d6ff5c;
+}
+
+/* â”€â”€ BIBLIOTECA ARCADE Â· consola + cartuchos â”€â”€ */
+.arcade-library {
+  padding-bottom: 48px;
+}
+
+.arcade-lib-cabecera {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #4de8ff;
+}
+
+.arcade-lib-cabecera small {
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.16em;
+  color: #d6ff5c;
+}
+
+.arcade-lib-cabecera h1 {
+  font:
+    900 clamp(30px, 4vw, 48px)/1 'Fraunces Variable',
+    Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  color: #fff4fa;
+  margin: 6px 0 0;
+}
+
+.arcade-lib-count {
+  font:
+    11px 'JetBrains Mono',
+    monospace;
+  color: #4de8ff;
+}
+
+.arcade-biblioteca {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.arcade-consola {
+  position: sticky;
+  inset-block-start: 16px;
+  padding: 16px;
+  border: 4px solid #4de8ff;
+  border-radius: 20px;
+  background: #3d2259;
+  box-shadow: 8px 8px 0 #ff3d9a;
+}
+
+.arcade-crt {
+  padding: 12px;
+  border: 3px solid #d6ff5c;
+  border-radius: 12px;
+  background: #120a20;
+}
+
+.arcade-crt-label {
+  font:
+    9px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.14em;
+  color: #d6ff5c;
+}
+
+.arcade-crt-pantalla {
+  position: relative;
+  min-block-size: 152px;
+  margin-block: 10px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #1d1b2a;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 7px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.arcade-crt-pantalla::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(77, 232, 255, 0.06) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+
+.arcade-crt-marca {
+  font-size: 26px;
+  color: #ff3d9a;
+}
+
+.arcade-crt-pantalla strong {
+  font:
+    900 18px 'Fraunces Variable',
+    serif;
+  color: #4de8ff;
+}
+
+.arcade-crt-pantalla small {
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  color: #d9c4e8;
+}
+
+.arcade-score {
+  display: flex;
+  justify-content: space-between;
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  color: #d6ff5c;
+}
+
+.arcade-mando {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-block-start: 18px;
+  padding: 14px 10px;
+  border-radius: 12px;
+  background: #2a1840;
+}
+
+.arcade-mando > span {
+  margin-inline-start: auto;
+  font:
+    9px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.12em;
+  color: #4de8ff;
+}
+
+.arcade-joystick {
+  position: relative;
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: 50%;
+  background: #1b0f2b;
+  border: 3px solid #4de8ff;
+}
+
+.arcade-joystick i {
+  position: absolute;
+  inset-block-start: -14px;
+  inset-inline-start: 18px;
+  inline-size: 7px;
+  block-size: 30px;
+  border-radius: 4px;
+  background: #d6ff5c;
+  transform: rotate(12deg);
+  transform-origin: bottom center;
+}
+
+.arcade-joystick i::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -12px;
+  inset-inline-start: -7px;
+  inline-size: 21px;
+  block-size: 21px;
+  border-radius: 50%;
+  background: #ff3d9a;
+  border: 2px solid #fff4fa;
+}
+
+.arcade-botones-mando {
+  display: flex;
+  gap: 8px;
+}
+
+.arcade-botones-mando i {
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  border: 2px solid #fff4fa;
+  background: #ff3d9a;
+}
+
+.arcade-botones-mando i:nth-child(2) {
+  background: #4de8ff;
+}
+
+.arcade-botones-mando i:nth-child(3) {
+  background: #d6ff5c;
+}
+
+.arcade-ranura {
+  padding: 16px;
+  border: 3px solid #ff3d9a;
+  border-radius: 16px;
+  background: #20102f;
+}
+
+.arcade-filtros {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.arcade-filtros > span {
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.12em;
+  color: #d6ff5c;
+}
+
+.arcade-filtros button {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid #4de8ff;
+  background: transparent;
+  color: #4de8ff;
+  font:
+    700 11px 'JetBrains Mono',
+    monospace;
+  cursor: pointer;
+}
+
+.arcade-filtros button.is-activo {
+  background: #4de8ff;
+  color: #14100f;
+}
+
+.arcade-cartuchos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.arcade-cartucho {
+  padding: 12px;
+  border: 3px solid #d6ff5c;
+  border-radius: 10px;
+  background: #2a1840;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.arcade-cartucho:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow: 5px 5px 0 #ff3d9a;
+}
+
+.arcade-cartucho.is-activo {
+  border-color: #ff3d9a;
+  box-shadow: 5px 5px 0 #ff3d9a;
+}
+
+.arcade-cartucho button {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff4fa;
+  text-align: left;
+  cursor: pointer;
+}
+
+.arcade-cartucho-tapa {
+  position: relative;
+  display: block;
+  padding: 8px 8px 0;
+  border: 3px solid #fff4fa;
+  border-radius: 6px;
+  background: #3d2259;
+  margin-bottom: 8px;
+}
+
+.arcade-portada {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #ff3d9a, #4de8ff);
+  color: #14100f;
+  font:
+    900 38px 'Fraunces Variable',
+    serif;
+  overflow: hidden;
+}
+
+.arcade-portada img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.arcade-cartucho-marca {
+  display: block;
+  margin: 6px -8px 0;
+  padding: 3px;
+  background: #ff3d9a;
+  color: #14100f;
+  font:
+    900 9px 'JetBrains Mono',
+    monospace;
+  text-align: center;
+  letter-spacing: 0.18em;
+}
+
+.arcade-cartucho strong {
+  font-size: 15px;
+}
+
+.arcade-cartucho small {
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  color: #d9c4e8;
+}
+
+.arcade-num {
+  font:
+    9px 'JetBrains Mono',
+    monospace;
+  color: #d6ff5c;
+}
+
+.arcade-acc {
+  margin-block-start: 10px;
+  gap: 5px;
+}
+
+/* â”€â”€ TRANSICIONES DE CAMBIO DE PESTAÃ‘A â”€â”€ */
+html[data-theme-transition='arcade'] #theme-panel.panel-enter {
+  animation: t-arcade 220ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes t-arcade {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    filter: brightness(1.6);
+  }
+
+  60% {
+    filter: brightness(1.2);
+  }
+}
+
+.arcade-copia > *,
+.zine-copia > * {
+  animation: entrada-tema 320ms ease both;
+}
+
+.arcade-copia > :nth-child(2),
+.zine-copia > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.arcade-copia > :nth-child(3),
+.zine-copia > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.arcade-copia > :nth-child(4),
+.zine-copia > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+/* â”€â”€ EDITOR DE METADATOS CON IDENTIDAD DE TEMA â”€â”€ */
+.theme-modal.tema-arcade {
+  --modal-fondo: #1b0f2b;
+  --modal-panel: #2a1840;
+  --modal-borde: #4de8ff;
+  --modal-texto: #fff4fa;
+  --modal-suave: #d9c4e8;
+  --modal-accento: #ff3d9a;
+  --modal-on-accent: #14100f;
+  --modal-radio: 18px;
+  --modal-input: rgba(255, 255, 255, 0.06);
+  --modal-cover-radio: 10px;
+  --modal-font: system-ui;
+  --modal-shadow: 0 0 0 4px #ff3d9a, 0 30px 70px rgba(0, 0, 0, 0.6);
+}
+
+.theme-modal-backdrop.tema-arcade {
+  background: rgba(12, 4, 24, 0.88) !important;
+}
+
+.theme-modal.tema-arcade .arcade-modal-ribbon,
+.theme-modal.tema-zine .zine-modal-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  color: #14100f;
+}
+
+.theme-modal.tema-arcade .arcade-modal-ribbon {
+  border-bottom: 4px solid #4de8ff;
+  background: repeating-linear-gradient(90deg, #2a1840 0 12px, #20102f 12px 24px);
+  color: #fff4fa;
+}
+
+.arcade-modal-ribbon span {
+  background: #ff3d9a;
+  color: #14100f;
+  padding: 3px 8px;
+  font-weight: 900;
+}
+
+.arcade-modal-ribbon strong {
+  color: #d6ff5c;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.arcade-modal-ribbon small {
+  margin-left: auto;
+  font:
+    9px 'JetBrains Mono',
+    monospace;
+  color: #4de8ff;
+}
+
+.theme-modal.tema-arcade button {
+  border-radius: 10px !important;
+  font-weight: 800;
+}
+
+.theme-modal.tema-arcade [class*='aspect-square'] {
+  border: 3px solid #4de8ff !important;
+  box-shadow: 0 0 18px rgba(77, 232, 255, 0.35) !important;
+}

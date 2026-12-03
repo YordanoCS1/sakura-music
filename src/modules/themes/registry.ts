@@ -4,6 +4,7 @@ import type { ThemeSkin } from './contrato';
 import arcade from './skins/arcade';
 import kawaii from './skins/kawaii';
 import zine from './skins/zine';
+import './skins/_compartido';
 
 export const SKINS: Partial<Record<ThemeMode, ThemeSkin>> = {
   kawaii,

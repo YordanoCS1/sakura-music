@@ -1,10 +1,11 @@
 import type { ThemeSkin } from '../../contrato';
-import ZineLibraryHome from './Home';
-import ZineLibraryLibrary from './Library';
+import './zine.css';
+import ZineHome from './Home';
+import ZineLibrary from './Library';
 
 const skin: ThemeSkin = {
-  Home: ZineLibraryHome,
-  Library: ZineLibraryLibrary,
+  Home: ZineHome,
+  Library: ZineLibrary,
 };
 
 export default skin;

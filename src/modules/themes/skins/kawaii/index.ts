@@ -1,10 +1,11 @@
 import type { ThemeSkin } from '../../contrato';
-import KawaiiLibraryHome from './Home';
-import KawaiiLibraryLibrary from './Library';
+import './kawaii.css';
+import KawaiiHome from './Home';
+import KawaiiLibrary from './Library';
 
 const skin: ThemeSkin = {
-  Home: KawaiiLibraryHome,
-  Library: KawaiiLibraryLibrary,
+  Home: KawaiiHome,
+  Library: KawaiiLibrary,
 };
 
 export default skin;

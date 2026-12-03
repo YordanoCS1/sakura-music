@@ -11,13 +11,17 @@ Si el objetivo es sólo probar colores, use el generador de temas de
 resultado en `localStorage`, sin tocar el código. Esta guía es para un tema
 oficial con vistas propias.
 
-**Skins registrados:** los tres temas oficiales viven en `src/modules/themes/skins/<id>/` e implementan el contrato `ThemeSkin` de `src/modules/themes/contrato.ts`. Para crear uno, ejecutar:
+**Skins registrados:** los temas oficiales viven en `src/modules/themes/skins/<id>/` e implementan el contrato `ThemeSkin` de `src/modules/themes/contrato.ts`. Para crear uno, ejecutar:
 
 ```sh
 npm run skin:nueva -- <id> "<Nombre visible>"
 ```
 
-El script crea la carpeta con `Home.tsx`, `Library.tsx`, `index.ts` y un CSS vacío, y registra el id en catálogo, metadatos, iconos, paletas y `App.css`. **No copia ningún diseño**: los componentes son mínimos y hay que escribir la estructura desde cero. No hay que tocar las cadenas de `if` de las fachadas.
+El `id` debe ser un identificador simple en minúsculas con guiones simples entre palabras: `neko` o `neko-club`. No puede empezar ni terminar con guion, ni llevar guiones dobles (`neko--club`), porque se usa como tipo, clave de objeto y prefijo de clases CSS. El nombre visible tampoco admite `'`, `` ` ``, `\` ni `$`.
+
+El script crea `skins/<id>/` con `Home.tsx`, `Library.tsx`, `index.ts` y `<id>.css`, y registra el id en `src/types.ts` (`ThemeMode`), `registry.ts`, `themeCatalog.ts`, `themeMeta.ts`, `themeIcons.ts`, `customThemes.ts`, `CoverFullscreen.tsx` y lo importa desde `App.css`. **No copia ningún diseño**: los componentes son mínimos y hay que escribir la estructura desde cero.
+
+Al terminar, el script comprueba que cada `@import` de `App.css` existe y corre `tsc --noEmit`. **Si algo falla, revierte todos los archivos y borra la carpeta nueva**, así que un error no deja el proyecto a medio parchear. La navegación por carpetas y las acciones de pista ya tienen estilos base en `src/themes/styles/barras-unicas.css`: la skin nueva solo necesita lo propio de su tema. No hay que tocar las cadenas de `if` de las fachadas.
 
 ## Checklist
 

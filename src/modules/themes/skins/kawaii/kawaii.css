@@ -1,7 +1,9 @@
-/* Reglas de Kawaii conservadas del tema original: tokens, transición y modal. */
+/* Kawaii · vivero, dispositivo y editor de metadatos. Importado desde skins/kawaii/index.ts. */
+
+/* Reglas de Kawaii conservadas del tema original: tokens, transiciÃ³n y modal. */
 
 /* ========================================================= */
-/* KAWAII · pastel, ternura                                   */
+/* KAWAII Â· pastel, ternura                                   */
 /* ========================================================= */
 .app-shell[data-skin='kawaii'] {
   --m3-surface: #fff7fb;
@@ -250,7 +252,7 @@ html[data-theme-transition='kawaii'] #theme-panel.panel-enter {
   border-radius: 50%;
 }
 
-/* Kawaii · pastel redondeado */
+/* Kawaii Â· pastel redondeado */
 .theme-modal.tema-kawaii {
   --modal-fondo: #fff7fb;
   --modal-panel: #fff;
@@ -276,7 +278,7 @@ html[data-theme-transition='kawaii'] #theme-panel.panel-enter {
 }
 
 /* ========================================================= */
-/* KAWAII · rediseño completo                                 */
+/* KAWAII Â· rediseÃ±o completo                                 */
 /* ========================================================= */
 .kawaii-home {
   position: relative;
@@ -536,4 +538,401 @@ html[data-theme-transition='kawaii'] #theme-panel.panel-enter {
 
 .kawaii-nube-amiga.is-active::before {
   opacity: 1;
+}
+
+/* ==========================================================================
+   KAWAII (TAMAGOTCHI), ARCADE y ZINE Â· tres identidades nuevas
+   Importado al final de App.css.
+   ========================================================================== */
+
+/* â”€â”€ Bases de tema â”€â”€ */
+.app-shell[data-skin='kawaii'] {
+  --m3-surface: #fff7f0;
+  --m3-primary: #ff6b6b;
+  background: #efe7f3;
+  color: #35293d;
+}
+
+.app-shell[data-skin='kawaii'] .tama-lib-cabecera,
+.app-shell[data-skin='arcade'] .tama-lib-cabecera,
+.app-shell[data-skin='zine'] .tama-lib-cabecera {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid currentColor;
+}
+
+.app-shell[data-skin='arcade'] .tama-lib-cabecera small {
+  color: #4de8ff;
+}
+
+.app-shell[data-skin='zine'] .tama-lib-cabecera small {
+  color: #ff2e88;
+}
+
+.app-shell[data-skin='kawaii'] .tama-lib-cabecera small {
+  color: #e5547e;
+}
+
+.app-shell[data-skin='arcade'] .tama-lib-count,
+.app-shell[data-skin='zine'] .tama-lib-count,
+.app-shell[data-skin='kawaii'] .tama-lib-count {
+  font:
+    11px 'JetBrains Mono',
+    monospace;
+  opacity: 0.8;
+}
+
+/* â”€â”€ HOME TAMAGOTCHI â”€â”€ */
+.tama-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 40px;
+  align-items: center;
+  min-height: 560px;
+  padding: 40px;
+  border: 4px solid #ffd1e8;
+  border-radius: 40px;
+  background: linear-gradient(160deg, #fffaf6, #ffeaf4);
+}
+
+.tama-kicker {
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.2em;
+  color: #e5547e;
+}
+
+.tama-home h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 5cqi, 66px);
+  line-height: 1;
+  margin: 12px 0;
+}
+
+.tama-home p {
+  max-width: 46ch;
+  color: #6f6077;
+}
+
+.tama-botones {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.tama-botones button {
+  inline-size: 50px;
+  block-size: 50px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #ff6b6b;
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
+}
+
+.tama-botones button:nth-child(2) {
+  background: #a78bfa;
+}
+
+.tama-botones button:nth-child(3) {
+  background: #8ff0c9;
+  color: #35293d;
+}
+
+.tama-acciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.tama-acciones button {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid #35293d;
+  background: transparent;
+  color: #35293d;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tama-acciones button.is-primary {
+  background: #35293d;
+  color: #fff7f0;
+}
+
+.tama-dispositivo {
+  inline-size: min(100%, 340px);
+  margin: 0 auto;
+  padding: 26px 24px 18px;
+  border-radius: 48% 48% 42% 42% / 16% 16% 30% 30%;
+  border: 4px solid #fff;
+  background: radial-gradient(circle at 35% 20%, #fff, #ffd1e8);
+  box-shadow: 0 26px 50px rgba(90, 50, 80, 0.22);
+}
+
+.tama-lcd {
+  block-size: 210px;
+  border-radius: 18px;
+  background: #1d1b2a;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.7);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  color: #8ff0c9;
+  font-family: 'JetBrains Mono', monospace;
+  position: relative;
+  overflow: hidden;
+}
+
+.tama-lcd::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(143, 240, 201, 0.04) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+
+.tama-cara {
+  font-size: 70px;
+  line-height: 1;
+}
+
+.tama-lcd small {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.tama-pie {
+  text-align: center;
+  margin-top: 14px;
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  color: #9a6a7d;
+}
+
+/* â”€â”€ BIBLIOTECA TAMAGOTCHI Â· vivero de criaturas â”€â”€ */
+.tama-library {
+  padding-bottom: 48px;
+}
+
+.tama-vivero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.tama-panel-criatura {
+  position: sticky;
+  inset-block-start: 16px;
+  padding: 18px 20px 22px;
+  border: 4px solid #ffd1e8;
+  border-radius: 36px 36px 28px 28px;
+  background: linear-gradient(160deg, #fffaf6, #ffeaf4);
+  box-shadow: 0 18px 40px rgba(90, 50, 80, 0.18);
+}
+
+.tama-panel-kicker {
+  display: block;
+  text-align: center;
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.2em;
+  color: #e5547e;
+}
+
+.tama-dispositivo-lib {
+  inline-size: min(100%, 280px);
+  margin: 14px auto 0;
+  padding: 22px 18px 14px;
+  border: 4px solid #fff;
+  border-radius: 48% 48% 42% 42% / 16% 16% 30% 30%;
+  background: radial-gradient(circle at 35% 20%, #fff, #ffd1e8);
+  box-shadow: 0 16px 30px rgba(90, 50, 80, 0.2);
+}
+
+.tama-dispositivo-lib .tama-lcd {
+  block-size: 190px;
+  gap: 10px;
+}
+
+.tama-dispositivo-lib .tama-cara {
+  font-size: 58px;
+}
+
+.tama-vitalidad {
+  inline-size: 76%;
+  block-size: 6px;
+  border-radius: 99px;
+  background: rgba(143, 240, 201, 0.18);
+  overflow: hidden;
+}
+
+.tama-vitalidad i {
+  display: block;
+  inline-size: 72%;
+  block-size: 100%;
+  border-radius: inherit;
+  background: #8ff0c9;
+}
+
+.tama-cuidados {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  inline-size: min(100%, 280px);
+  margin: 18px auto 0;
+}
+
+.tama-cuidados button {
+  aspect-ratio: 1;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #ff6b6b;
+  color: #fff;
+  font:
+    900 14px 'JetBrains Mono',
+    monospace;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12);
+}
+
+.tama-cuidados button:nth-child(2) {
+  background: #a78bfa;
+}
+
+.tama-cuidados button:nth-child(3) {
+  background: #8ff0c9;
+  color: #35293d;
+}
+
+.tama-panel-acciones {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 16px;
+}
+
+.tama-capsulas-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed #ffd1e8;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.14em;
+  color: #e5547e;
+}
+
+.tama-capsulas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 14px;
+}
+
+.tama-criatura {
+  padding: 12px;
+  border: 3px solid #ffd1e8;
+  border-radius: 24px 24px 18px 18px;
+  background: #fff;
+  box-shadow: 0 8px 0 rgba(255, 209, 232, 0.55);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.tama-criatura:hover {
+  transform: translateY(-5px) rotate(-1deg);
+  box-shadow: 0 12px 0 rgba(255, 209, 232, 0.7);
+}
+
+.tama-criatura.is-activa {
+  border-color: #ff6b6b;
+  box-shadow: 5px 5px 0 #ff6b6b;
+}
+
+.tama-criatura > button {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #35293d;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tama-criatura-pantalla {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: #1d1b2a;
+  color: #8ff0c9;
+  font-family: 'JetBrains Mono', monospace;
+  overflow: hidden;
+}
+
+.tama-criatura-pantalla::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(143, 240, 201, 0.05) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+
+.tama-criatura-cara {
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1;
+}
+
+.tama-criatura-pantalla small {
+  position: absolute;
+  inset-block-end: 8px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.tama-criatura strong {
+  font:
+    900 16px 'Fraunces Variable',
+    Georgia,
+    serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tama-criatura > button > small {
+  color: #6b5a70;
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tama-criatura-acc {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-block-start: 10px;
 }

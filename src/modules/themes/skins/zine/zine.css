@@ -1,0 +1,494 @@
+/* Zine Pastel · portada, collage y editor de metadatos. Importado desde skins/zine/index.ts. */
+
+.app-shell[data-skin='zine'] {
+  --m3-surface: #ffffff;
+  --m3-primary: #ff2e88;
+  background: #f7f3ed;
+  color: #14100f;
+}
+
+/* â”€â”€ HOME ZINE â”€â”€ */
+.zine-home {
+  max-inline-size: 1160px;
+  margin: 0 auto;
+  border: 4px solid #14100f;
+  background: #fffdf8;
+  color: #14100f;
+  box-shadow: 12px 12px 0 #14100f;
+}
+
+.zine-cab {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 4px solid #14100f;
+  font:
+    700 11px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.16em;
+}
+
+.zine-cab b {
+  background: #ff2e88;
+  color: #14100f;
+  padding: 4px 8px;
+}
+
+.zine-cinta {
+  overflow: hidden;
+  white-space: nowrap;
+  background: #ffe14d;
+  border-bottom: 4px solid #14100f;
+  padding: 6px 0;
+  font:
+    800 12px 'JetBrains Mono',
+    monospace;
+}
+
+.zine-cuerpo {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  border-bottom: 4px solid #14100f;
+}
+
+.zine-copia {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 34px 32px;
+}
+
+.zine-home h1 {
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(56px, 8vw, 104px);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  margin: 0 0 18px;
+}
+
+/* El resaltado se superpone al nombre con doble sombra en vez de cubrirlo:
+   asÃ­ el tÃ­tulo se sigue leyendo completo. */
+.zine-home h1 mark {
+  background: transparent;
+  color: #ff2e88;
+  padding: 0 6px;
+  text-shadow:
+    3px 3px 0 #fffdf8,
+    6px 6px 0 #14100f;
+}
+
+.zine-home p {
+  max-width: 44ch;
+  font-weight: 600;
+}
+
+.zine-copia > button {
+  margin-top: 20px;
+  padding: 14px 22px;
+  border: 4px solid #14100f;
+  background: #2e5bff;
+  color: #fff;
+  font-weight: 900;
+  box-shadow: 7px 7px 0 #14100f;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.zine-destacada {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  inline-size: 100%;
+  max-inline-size: 420px;
+  margin-block-start: 26px;
+  padding: 10px 14px;
+  border: 4px solid #14100f;
+  background: #ffe14d;
+  color: #14100f;
+  text-align: left;
+  transform: rotate(-1deg);
+  box-shadow: 6px 6px 0 #14100f;
+}
+
+.zine-destacada:hover {
+  transform: rotate(0deg) translate(-2px, -2px);
+  box-shadow: 9px 9px 0 #14100f;
+}
+
+.zine-destacada-cover {
+  inline-size: 58px;
+  block-size: 58px;
+  flex: none;
+  border: 4px solid #14100f;
+  background: #ff2e88;
+  color: #fffdf8;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 22px;
+}
+
+.zine-destacada-cover img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.zine-destacada-texto {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.zine-destacada-texto small {
+  font:
+    700 9px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.12em;
+}
+
+.zine-destacada-texto strong {
+  font:
+    900 16px 'Fraunces Variable',
+    serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zine-destacada-texto em {
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  font-style: normal;
+}
+
+.zine-arte {
+  border-inline-start: 4px solid #14100f;
+  background: #f7f3ed;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow: hidden;
+}
+
+.zine-arte svg {
+  inline-size: 100%;
+  max-inline-size: 420px;
+  block-size: auto;
+  animation: collage-entrar 420ms ease both;
+}
+
+/* â”€â”€ BIBLIOTECA ZINE Â· portada + collage â”€â”€ */
+.zine-library {
+  padding-bottom: 48px;
+}
+
+.zine-lib-cabecera {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 4px solid #14100f;
+}
+
+.zine-lib-cabecera small {
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.16em;
+  color: #14100f;
+}
+
+.zine-lib-cabecera h1 {
+  font:
+    900 clamp(32px, 5vw, 56px)/0.9 'Fraunces Variable',
+    Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 6px 0 0;
+}
+
+.zine-lib-count {
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.12em;
+}
+
+.zine-biblioteca {
+  display: grid;
+  gap: 26px;
+}
+
+.zine-portada-lib {
+  position: relative;
+  padding: 22px 26px 26px;
+  border: 5px solid #14100f;
+  background: #ffe14d;
+  box-shadow: 12px 12px 0 #14100f;
+  overflow: hidden;
+}
+
+.zine-edicion {
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.18em;
+}
+
+.zine-portada-lib strong {
+  display: block;
+  font:
+    900 clamp(48px, 10vw, 120px)/0.82 'Fraunces Variable',
+    serif;
+  letter-spacing: -0.07em;
+  margin-block-start: 12px;
+}
+
+.zine-giro {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-end: 22px;
+  inline-size: 96px;
+  block-size: 96px;
+  border-radius: 50%;
+  border: 5px solid #14100f;
+  background: #ff2e88;
+  color: #14100f;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  transform: rotate(14deg);
+}
+
+.zine-indice {
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.zine-indice button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 4px solid #14100f;
+  border-inline-end-width: 0;
+  background: #fffdf8;
+  color: #14100f;
+  font:
+    900 12px 'JetBrains Mono',
+    monospace;
+  cursor: pointer;
+}
+
+.zine-indice button:last-child {
+  border-inline-end-width: 4px;
+}
+
+.zine-indice button span {
+  font-size: 9px;
+  opacity: 0.65;
+}
+
+.zine-indice button.is-activo {
+  background: #14100f;
+  color: #fffdf8;
+}
+
+.zine-collage {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 30px 24px;
+  padding: 14px 6px;
+}
+
+.zine-recorte {
+  position: relative;
+  padding: 18px 14px 12px;
+  border: 4px solid #14100f;
+  background: #fffdf8;
+  box-shadow: 8px 8px 0 #14100f;
+  transform: rotate(-2deg);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.zine-recorte:nth-child(2n) {
+  background: #ffe14d;
+  transform: rotate(2deg);
+}
+
+.zine-recorte:nth-child(3n) {
+  background: #7be8b5;
+  transform: rotate(-1deg);
+}
+
+.zine-recorte:nth-child(4n) {
+  background: #ff2e88;
+  transform: rotate(1deg);
+}
+
+.zine-recorte:hover {
+  transform: rotate(0deg) translate(-3px, -3px);
+  box-shadow: 12px 12px 0 #14100f;
+  z-index: 2;
+}
+
+.zine-recorte.is-activo {
+  box-shadow:
+    inset 0 0 0 6px #14100f,
+    8px 8px 0 #14100f;
+}
+
+.zine-cinta-adhesiva {
+  position: absolute;
+  inset-block-start: -12px;
+  inset-inline-start: 50%;
+  inline-size: 72px;
+  block-size: 22px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(20, 16, 15, 0.78);
+}
+
+.zine-pagina {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 9px;
+  font:
+    700 9px 'JetBrains Mono',
+    monospace;
+}
+
+.zine-recorte button {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #14100f;
+  text-align: left;
+  cursor: pointer;
+}
+
+.zine-portada {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 4px solid #14100f;
+  background: #fffdf8;
+  font:
+    900 48px 'Fraunces Variable',
+    serif;
+  overflow: hidden;
+}
+
+.zine-portada img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.zine-recorte strong {
+  font:
+    900 19px 'Fraunces Variable',
+    serif;
+  line-height: 1;
+}
+
+.zine-recorte small {
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+}
+
+.zine-acc {
+  margin-block-start: 10px;
+  gap: 5px;
+}
+
+.zine-recorte .theme-row-actions button {
+  border-color: #14100f;
+  background: #fffdf8;
+  color: #14100f;
+}
+
+html[data-theme-transition='zine'] #theme-panel.panel-enter {
+  animation: t-zine 220ms steps(4, end) both;
+}
+
+@keyframes t-zine {
+  from {
+    opacity: 0;
+    transform: rotate(-2deg) translateX(-18px);
+  }
+}
+
+.theme-modal.tema-zine {
+  --modal-fondo: #f7f3ed;
+  --modal-panel: #fffdf8;
+  --modal-borde: #14100f;
+  --modal-texto: #14100f;
+  --modal-suave: #3d3835;
+  --modal-accento: #2e5bff;
+  --modal-on-accent: #fff;
+  --modal-radio: 0px;
+  --modal-input: #fff;
+  --modal-cover-radio: 0px;
+  --modal-font: system-ui;
+  --modal-shadow: 12px 12px 0 #14100f;
+}
+
+.theme-modal-backdrop.tema-zine {
+  background: rgba(20, 16, 15, 0.78) !important;
+}
+
+.theme-modal.tema-zine .zine-modal-ribbon {
+  border-bottom: 4px solid #14100f;
+  background: #ffe14d;
+}
+
+.zine-modal-ribbon span {
+  background: #14100f;
+  color: #ffe14d;
+  padding: 3px 8px;
+  font-weight: 900;
+}
+
+.zine-modal-ribbon strong {
+  font:
+    900 14px 'Fraunces Variable',
+    serif;
+  text-transform: uppercase;
+}
+
+.zine-modal-ribbon small {
+  margin-left: auto;
+  font:
+    700 9px 'JetBrains Mono',
+    monospace;
+}
+
+.theme-modal.tema-zine button,
+.theme-modal.tema-zine input,
+.theme-modal.tema-zine select,
+.theme-modal.tema-zine textarea {
+  border-radius: 0 !important;
+  font-weight: 700;
+}
+
+.theme-modal.tema-zine [class*='aspect-square'] {
+  border: 4px solid #14100f !important;
+  box-shadow: 7px 7px 0 #14100f !important;
+}
