@@ -1,9 +1,8 @@
 # Sistema de diseño
 
-Sakura Music usa **3 temas, todos propios**: ningún tema oficial es genérico.
+Sakura Music usa **6 temas, todos propios**: ningún tema oficial es genérico.
 Cada uno redefine la estructura completa con `ThemeLibrary`/`ThemeHome`/
-`ThemeNav`. El tema por defecto es **Estudio** (`space`), una consola de mezcla
-con medidores VU. La vista genérica `LibraryTab`/`ZenTopNav` sigue en el código
+`ThemeNav`. El tema por defecto es **Kawaii**. La vista genérica `LibraryTab`/`ZenTopNav` sigue en el código
 sólo como fallback para temas importados; ningún tema oficial la usa. Prototipos
 de referencia en `docs/prototipos/` (históricos) y `docs/temas/` (propuestas). La
 fuente de verdad son `tailwind.config.js` y `App.css`.
@@ -24,7 +23,7 @@ Los tokens de la capa 3 **no se escriben a mano**: se derivan en OKLCH a partir
 del acento de cada tema con `npm run paletas`, que genera
 `src/themes/styles/tonos-oklch.css` (archivo generado, no editar). Así los
 estados de hover, activo y superficie mantienen una relación perceptual uniforme entre
-los tres temas, en vez de depender de valores elegidos uno por uno.
+los seis temas, en vez de depender de valores elegidos uno por uno.
 
 
 ## Tipografía de exhibición
@@ -38,7 +37,18 @@ red, y se carga bajo demanda. La declaración y los selectores viven en
 
 ## Temas disponibles
 
-### Propios (19)
+### Catálogo vigente (6 skins)
+
+| Id | Nombre | Personalidad |
+|---|---|---|
+| `kawaii` | Kawaii | **Reproductor-tamagotchi**: concha rosa, LCD y criaturas en la biblioteca |
+| `arcade` | Kawaii Arcade | **Máquina de jugar**: neón, consola CRT y cartuchos |
+| `zine` | Zine Pastel | **Fanzine de recortes**: tipografía gigante y collage |
+| `herbario` | Herbario | **Herbario sonoro**: ficha de campo con rama prensada y biblioteca de pliegos en cajones alfabéticos; verde salvia, tinta verde y sello rojo |
+| `dragon` | Dragón chino | **Tinta, cinabrio y oro**: muro de rollos colgados de una viga de oro; cada pista es un rollo deshilachado con su sello rojo de numeral chino sobre la portada |
+| `observatorio` | Observatorio | **Latón y carta estelar**: cartas estelares en grandes anillos de latón escalonadas sobre el mapa celeste, con letra griega y guía al cintillo |
+
+### Histórico de temas propios (retirados del código)
 
 | Id | Nombre | Personalidad |
 |---|---|---|
@@ -74,6 +84,8 @@ importados, que sí pueden caer en las 9 vistas con `VirtualizedGrid` y
 `content-visibility` condicional pasado el umbral de 60 pistas.
 
 La estructura de temas es modular: Kawaii, Arcade y Zine son skins registrados con `ThemeSkin` (`Home` + `Library`) en `src/modules/themes/`, en vez de ramas dentro de los componentes fachada. El resto de los temas se migrará por tandas.
+
+La **cola de descargas** también tiene composición propia por tema (`src/components/queue/`): cápsulas con LCD en Kawaii, cartuchos con barra de créditos en Arcade, recortes con cinta en Zine, pliegos de secado en Herbario, rollos colgados de una viga en Dragón y cartas con anillo de órbita en Observatorio. `ThemeQueue.tsx` mantiene la lógica (filtros, prioridad, cancels) y delega el dibujo a `CUERPOS[theme]`; los estilos viven en `src/styles/cola-temas.css`. El progreso se agrupa en ventanas de 140 ms y la firma de la cola ignora progreso/velocidad/ETA, así que un evento de yt-dlp no provoca ni un repintado por línea ni una escritura en `download_queue.json`.
 
 Todos los temas definen `--m3-*`, `--space-*`, `--accent-*` y `--theme-*` en su
 bloque `.app-shell[data-skin='id']`, y además reescriben la estructura:
@@ -146,7 +158,7 @@ No se usan `gray-*` de Tailwind: los neutros salen de `ink-*` para que un cambio
 ### Paleta por tema
 
 La paleta de cada tema es un conjunto de variables, no una lista de clases: los
-3 temas propios pueden cambiar fondo, tipografía, borde y sombra además del
+6 temas propios pueden cambiar fondo, tipografía, borde y sombra además del
 acento. Por eso las superficies se leen siempre desde `--m3-*` y `--theme-*`, y
 los componentes usan `accent-*` para seguir el tema sin duplicar estilos. La
 paleta de comandos (`CommandPalette`, ⌘K) y los diálogos se estilizan con esos
@@ -163,7 +175,7 @@ teclado.
 
 Siempre se respeta `prefers-reduced-motion`. El glifo del splash hace un
 handoff continuo al logo de la navegación con
-`view-transition-name: sakura-glifo`, aplicable a los 3 temas (Estudio usa
+`view-transition-name: sakura-glifo`, aplicable a los 4 temas (Estudio usa
 `t-estudio` y Manga la transición de página `t-manga`).
 
 ## Forma y elevación

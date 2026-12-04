@@ -6,6 +6,7 @@ import { expect, test } from '@playwright/test';
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     const callbacks = new Map<number, (data: unknown) => void>();
+    (window as unknown as Record<string, unknown>).__CALLBACKS_E2E__ = callbacks;
     let siguienteId = 1;
     const respuestas: Record<string, unknown> = {
       check_downloader_tools: {
@@ -124,7 +125,25 @@ test.beforeEach(async ({ page }) => {
     ).__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener: () => {} };
     internals.__TAURI_INTERNALS__ = {
       metadata: { currentWindow: { label: 'main' } },
-      invoke: async (cmd) => respuestas[cmd] ?? null,
+      invoke: async (cmd, args) => {
+        const global = window as unknown as Record<string, unknown>;
+        const historial = global.__HISTORIAL_E2E__;
+        const cola = global.__COLA_E2E__;
+        const escuchas = (global.__ESCUCHAS_E2E__ ??= {}) as Record<string, number[]>;
+        const contadores = (global.__CONTADORES_E2E__ ??= {}) as Record<string, number>;
+        if (cmd === 'plugin:event|listen') {
+          const datos = args as { event?: string; handler?: number } | undefined;
+          if (datos?.event && typeof datos.handler === 'number') {
+            (escuchas[datos.event] ??= []).push(datos.handler);
+          }
+          return 1;
+        }
+        contadores[cmd] = (contadores[cmd] ?? 0) + 1;
+        if (cmd === 'list_download_history' && historial) return historial;
+        if (cmd === 'get_download_queue' && cola) return cola;
+        if (cmd === 'permitir_redescarga' || cmd === 'borrar_registro_descargas') return true;
+        return respuestas[cmd] ?? null;
+      },
       transformCallback: (cb) => {
         const id = siguienteId++;
         callbacks.set(id, cb);
@@ -375,6 +394,24 @@ test('los temas propios usan vistas propias sin el selector de 9 vistas', async 
     { id: 'kawaii', nombre: 'Kawaii', home: '.tama-home', lib: '[data-library="kawaii"]' },
     { id: 'arcade', nombre: 'Kawaii Arcade', home: '.arcade-home', lib: '[data-library="arcade"]' },
     { id: 'zine', nombre: 'Zine Pastel', home: '.zine-home', lib: '[data-library="zine"]' },
+    {
+      id: 'herbario',
+      nombre: 'Herbario',
+      home: '.herbario-home',
+      lib: '[data-library="herbario"]',
+    },
+    {
+      id: 'dragon',
+      nombre: 'Dragón chino',
+      home: '.dragon-home',
+      lib: '[data-library="dragon"]',
+    },
+    {
+      id: 'observatorio',
+      nombre: 'Observatorio',
+      home: '.observatorio-home',
+      lib: '[data-library="observatorio"]',
+    },
   ];
 
   for (const tema of temas) {
@@ -644,17 +681,20 @@ test('la galería de temas aplica una apariencia', async ({ page }) => {
 
   const galeria = page.getByRole('dialog', { name: 'Galería de temas' });
   await expect(galeria).toBeVisible();
-  await expect(galeria.locator('.galeria-tema')).toHaveCount(3);
+  await expect(galeria.locator('.galeria-tema')).toHaveCount(6);
   await galeria.locator('.galeria-tema', { hasText: 'Kawaii Arcade' }).click();
   await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', 'arcade');
   await expect(galeria).toHaveCount(0);
 });
 
-test('los tres temas conservan home y biblioteca propias', async ({ page }) => {
+test('los seis temas conservan home y biblioteca propias', async ({ page }) => {
   const temas = [
     { id: 'kawaii', home: '.tama-home', lib: '[data-library="kawaii"]' },
     { id: 'arcade', home: '.arcade-home', lib: '[data-library="arcade"]' },
     { id: 'zine', home: '.zine-home', lib: '[data-library="zine"]' },
+    { id: 'herbario', home: '.herbario-home', lib: '[data-library="herbario"]' },
+    { id: 'dragon', home: '.dragon-home', lib: '[data-library="dragon"]' },
+    { id: 'observatorio', home: '.observatorio-home', lib: '[data-library="observatorio"]' },
   ];
   for (const tema of temas) {
     await page.addInitScript((id) => localStorage.setItem('sakura_theme', id), tema.id);
@@ -784,6 +824,255 @@ test('Ajustes → Sistema muestra la salud de la base y los registros', async ({
 
   await panel.getByRole('button', { name: /Compactar/ }).click();
   await expect(panel.locator('.sys-estado')).toContainText('Base compactada');
+});
+
+test('Ajustes → Archivos agrupa el historial y permite volver a bajar un grupo', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    (window as unknown as Record<string, unknown>).__HISTORIAL_E2E__ = [
+      {
+        id: 'hist-1',
+        title: 'Gurenge',
+        artist: 'LiSA',
+        url: 'https://www.youtube.com/watch?v=abc123',
+        format: 'FLAC',
+        file_path: 'D:\\Music\\Para el viaje\\LiSA - Gurenge.flac',
+        completed_at: 1_700_000_000,
+      },
+      {
+        id: 'hist-2',
+        title: 'Otra pista',
+        artist: 'Artista B',
+        url: 'https://www.youtube.com/watch?v=def456',
+        format: 'MP3',
+        file_path: 'D:\\Music\\Para el viaje\\Artista B - Otra pista.mp3',
+        completed_at: 1_700_000_100,
+      },
+      {
+        id: 'hist-3',
+        title: 'Suelta',
+        artist: 'Artista C',
+        url: 'https://www.youtube.com/watch?v=ghi789',
+        format: 'FLAC',
+        file_path: 'D:\\Music\\Artista C - Suelta.flac',
+        completed_at: 1_700_000_200,
+      },
+    ];
+  });
+  await page.goto('/');
+  await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+  await page.getByRole('tab', { name: /Ajustes/ }).click();
+  await page.getByRole('button', { name: /Archivos/ }).click();
+
+  const panel = page.locator('.hist-panel');
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('.hist-grupo')).toHaveCount(3);
+  await expect(panel.locator('.hist-pista')).toHaveCount(3);
+
+  await panel.getByRole('button', { name: /Para el viaje/ }).click();
+  await expect(panel.locator('.hist-pista')).toHaveCount(2);
+  await panel.getByRole('button', { name: /Volver a bajar este grupo/ }).click();
+  await panel.getByRole('button', { name: /Quitar/ }).click();
+  await expect(page.getByText(/ya se pueden volver a descargar/)).toBeVisible();
+});
+
+test('un fallo del motor se muestra con su motivo, no como activo', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as unknown as Record<string, unknown>).__COLA_E2E__ = [
+      {
+        id: 'dl-fallo',
+        title: 'Sin conexión',
+        artist: 'A',
+        url: 'https://youtu.be/fallo111',
+        format: 'FLAC',
+        output_dir: 'D:\\Music',
+        status: 'Sin conexión a internet.',
+        created_at: 1,
+        file_path: null,
+      },
+      {
+        id: 'dl-espera',
+        title: 'Esperando',
+        artist: 'B',
+        url: 'https://youtu.be/espera222',
+        format: 'FLAC',
+        output_dir: 'D:\\Music',
+        status: 'en cola',
+        created_at: 2,
+        file_path: null,
+      },
+    ];
+  });
+  await page.goto('/');
+  await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+  await page.getByRole('tab', { name: /Cola/ }).click();
+
+  const fallo = page.locator('[data-download-id="dl-fallo"]');
+  await expect(fallo).toHaveClass(/is-error/);
+  await expect(fallo).toContainText('Sin conexión a internet.');
+  await expect(page.locator('[data-download-id="dl-espera"]')).toContainText('Esperando turno');
+  await expect(page.locator('.tqueue-stats')).toContainText('1 activas');
+  await expect(page.locator('.tqueue-stats')).toContainText('1 con error');
+
+  await page.evaluate(() => localStorage.setItem('sakura_theme', 'arcade'));
+  await page.reload();
+  await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+  await page.getByRole('tab', { name: /Cola/ }).click();
+  await expect(page.locator('[data-download-id="dl-fallo"] .cq-cartel')).toContainText(
+    'Sin conexión a internet.',
+  );
+  await expect(page.locator('[data-download-id="dl-espera"] .cq-cartel')).toHaveText('EN COLA');
+});
+
+test('la cola se limpia por estados y se vacía con Eliminar todo', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as unknown as Record<string, unknown>).__COLA_E2E__ = [
+      {
+        id: 'dl-a',
+        title: 'Terminada',
+        artist: 'A',
+        url: 'https://youtu.be/aaa111',
+        format: 'FLAC',
+        output_dir: 'D:\\Music',
+        status: 'completado',
+        created_at: 1,
+        file_path: 'D:\\Music\\a.flac',
+      },
+      {
+        id: 'dl-b',
+        title: 'En curso',
+        artist: 'B',
+        url: 'https://youtu.be/bbb222',
+        format: 'FLAC',
+        output_dir: 'D:\\Music',
+        status: 'descargando',
+        created_at: 2,
+        file_path: null,
+      },
+      {
+        id: 'dl-c',
+        title: 'Otra terminada',
+        artist: 'C',
+        url: 'https://youtu.be/ccc333',
+        format: 'MP3',
+        output_dir: 'D:\\Music',
+        status: 'completado',
+        created_at: 3,
+        file_path: 'D:\\Music\\c.mp3',
+      },
+    ];
+  });
+  await page.goto('/');
+  await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+  await page.getByRole('tab', { name: /Cola/ }).click();
+
+  const filas = page.locator('.cq-fila');
+  await expect(filas).toHaveCount(3);
+  await page.getByRole('button', { name: /Limpiar terminadas/ }).click();
+  await expect(filas).toHaveCount(1);
+  await expect(filas.first()).toContainText('En curso');
+
+  await page.getByRole('button', { name: /Eliminar todo/ }).click();
+  await page.getByRole('button', { name: 'Eliminar', exact: true }).click();
+  await expect(filas).toHaveCount(0);
+  await expect(page.locator('.tqueue-empty')).toBeVisible();
+});
+
+test('el progreso agrupa eventos y no escribe la cola en cada línea', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as unknown as Record<string, unknown>).__COLA_E2E__ = [
+      {
+        id: 'dl-perf',
+        title: 'Pista larga',
+        artist: 'Artista',
+        url: 'https://www.youtube.com/watch?v=perf123',
+        format: 'FLAC',
+        output_dir: 'D:\\Music',
+        status: 'descargando',
+        created_at: 1_767_242_800,
+        file_path: null,
+      },
+    ];
+  });
+  await page.goto('/');
+  await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+  await page.getByRole('tab', { name: /Cola/ }).click();
+  await page.waitForTimeout(600);
+
+  const guardadosAntes = await page.evaluate(
+    () =>
+      ((window as unknown as Record<string, unknown>).__CONTADORES_E2E__ as Record<string, number>)[
+        'save_download_queue'
+      ] ?? 0,
+  );
+  expect(guardadosAntes).toBeGreaterThan(0);
+
+  await page.evaluate(() => {
+    const global = window as unknown as Record<string, unknown>;
+    const ids = ((global.__ESCUCHAS_E2E__ as Record<string, number[]>)['download-progress'] ??= []);
+    const callbacks = global.__CALLBACKS_E2E__ as Map<number, (data: unknown) => void>;
+    for (let indice = 0; indice < 40; indice += 1) {
+      for (const id of ids) {
+        callbacks.get(id)?.({
+          payload: {
+            id: 'dl-perf',
+            progress: indice,
+            speed: '1MiB/s',
+            eta: '00:10',
+            status: 'descargando',
+            file_path: null,
+          },
+        });
+      }
+    }
+  });
+
+  await expect(page.locator('.cq-fila')).toContainText('39%', { timeout: 3_000 });
+  const guardadosDespues = await page.evaluate(
+    () =>
+      ((window as unknown as Record<string, unknown>).__CONTADORES_E2E__ as Record<string, number>)[
+        'save_download_queue'
+      ] ?? 0,
+  );
+  expect(guardadosDespues).toBe(guardadosAntes);
+});
+
+test('cada tema dibuja su cola con una estructura propia', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as unknown as Record<string, unknown>).__COLA_E2E__ = [
+      {
+        id: 'dl-tema',
+        title: 'Pista de prueba',
+        artist: 'Artista',
+        url: 'https://www.youtube.com/watch?v=tema123',
+        format: 'FLAC',
+        output_dir: 'D:\\Music',
+        status: 'descargando',
+        created_at: 1_767_242_800,
+        file_path: null,
+      },
+    ];
+  });
+  await page.goto('/');
+  await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+
+  const disenos: [string, string][] = [
+    ['kawaii', '.cq-kawaii'],
+    ['arcade', '.cq-arcade'],
+    ['zine', '.cq-zine'],
+    ['herbario', '.cq-herbario'],
+    ['dragon', '.cq-dragon'],
+    ['observatorio', '.cq-observatorio'],
+  ];
+  for (const [tema, selector] of disenos) {
+    await page.evaluate((id) => localStorage.setItem('sakura_theme', id), tema);
+    await page.reload();
+    await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+    await page.getByRole('tab', { name: /Cola/ }).click();
+    await expect(page.locator(selector)).toBeVisible();
+    await expect(page.locator(selector).locator('.cq-fila')).toHaveCount(1);
+  }
 });
 
 test('la interfaz carga en el celular sin el bridge de Tauri', async ({ page }) => {

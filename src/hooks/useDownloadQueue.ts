@@ -1,10 +1,17 @@
 // Cola de descargas: estado, restauración entre sesiones, progreso en vivo,
 // cancelación y reintento. Persiste en download_queue.json vía comandos Tauri.
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { invoke } from '../lib/puente';
 import { listen } from '../lib/puente';
 import { notificarDescarga, pedirPermisoNotificaciones } from '../lib/notificaciones';
+import {
+  aplicarEvento,
+  cambioVisible,
+  esTerminal,
+  firmaDeDescargas,
+} from '../lib/progreso-descargas';
+import { esActiva, esCompletado, esError } from '../lib/estados-descarga';
 import type { DownloadItem, DownloadProgressEvent } from '../types';
 import type { PersistedDownload } from '../lib/queue';
 import { toPersisted, fromPersisted } from '../lib/queue';
@@ -18,14 +25,14 @@ interface UseDownloadQueueDeps {
   onDescargaCompletada?: (titulo: string) => void;
 }
 
-const esActiva = (item: DownloadItem) =>
-  item.status !== 'cancelado' &&
-  !item.status.startsWith('completado') &&
-  !item.status.includes('error');
-
 function ordenarCola(items: DownloadItem[]): DownloadItem[] {
   return [...items].sort((a, b) => Number(esActiva(b)) - Number(esActiva(a)));
 }
+
+/** Los eventos llegan cada línea de yt-dlp; el React sólo necesita una imagen por frame. */
+const INTERVALO_PROGRESO = 140;
+/** Guardar en disco sólo cuando cambian datos que sobreviven al reinicio. */
+const RETARDO_GUARDADO = 350;
 
 export function useDownloadQueue({
   currentFolder,
@@ -49,6 +56,7 @@ export function useDownloadQueue({
       .then((saved) => {
         const restored: DownloadItem[] = (saved || []).map(fromPersisted);
         setDownloads(restored);
+        downloadsRef.current = restored;
         queueRestoredRef.current = true;
         const interrupted = restored.filter((d) => d.status === 'interrumpida');
         if (restored.length > 0) {
@@ -73,9 +81,11 @@ export function useDownloadQueue({
             ...(dest ? { outputDir: dest } : {}),
           }).catch((err) => {
             console.error('Error al reanudar descarga:', err);
-            setDownloads((prev) =>
-              prev.map((d) => (d.id === item.id ? { ...d, status: `error: ${String(err)}` } : d)),
+            const actualizados = downloadsRef.current.map((d) =>
+              d.id === item.id ? { ...d, status: `error: ${String(err)}` } : d,
             );
+            downloadsRef.current = actualizados;
+            setDownloads(actualizados);
           });
         }
       })
@@ -93,161 +103,214 @@ export function useDownloadQueue({
     downloadsRef.current = downloads;
   }, [downloads]);
 
-  // Escuchar eventos en vivo emitidos desde el motor Rust
+  // Escuchar eventos en vivo emitidos desde el motor Rust. Agrupamos los
+  // eventos que llegan juntos y sólo repintamos cuando algo cambia de verdad:
+  // antes cada línea de progreso provocaba un render de toda la app.
   useEffect(() => {
-    const unlistenPromise = listen<DownloadProgressEvent>('download-progress', (event) => {
-      const payload = event.payload;
-      setDownloads((prev) => {
-        return prev.map((item) => {
-          if (item.id === payload.id) {
-            return {
-              ...item,
-              progress: payload.progress,
-              speed: payload.speed,
-              eta: payload.eta,
-              status: payload.status,
-              ...(payload.file_path ? { filePath: payload.file_path } : {}),
-            };
-          }
-          return item;
-        });
-      });
+    const pendientes = new Map<string, DownloadProgressEvent>();
+    const notificados = new Set<string>();
+    let temporizador: number | null = null;
 
-      // Si terminó de descargar y convertir, re-escanear para actualizar biblioteca en vivo
-      if (payload.status === 'completado') {
+    const vaciar = () => {
+      temporizador = null;
+      if (pendientes.size === 0) return;
+      const eventos = [...pendientes.values()];
+      pendientes.clear();
+      const actualizados = downloadsRef.current.map((item) => {
+        const evento = eventos.find((e) => e.id === item.id);
+        return evento ? aplicarEvento(item, evento) : item;
+      });
+      downloadsRef.current = actualizados;
+      setDownloads(actualizados);
+
+      for (const evento of eventos) {
+        if (evento.status !== 'completado' || notificados.has(evento.id)) continue;
+        notificados.add(evento.id);
         rescanAfterDownload();
-        const terminada = downloadsRef.current.find((item) => item.id === payload.id);
+        const terminada = actualizados.find((item) => item.id === evento.id);
         notificarDescarga(terminada?.title ?? 'Pista');
         onDescargaCompletada?.(terminada?.title ?? 'Pista');
+      }
+    };
+
+    const unlistenPromise = listen<DownloadProgressEvent>('download-progress', (event) => {
+      const payload = event.payload;
+      if (
+        !cambioVisible(
+          downloadsRef.current.find((item) => item.id === payload.id),
+          payload,
+        )
+      ) {
+        return;
+      }
+      pendientes.set(payload.id, payload);
+      if (esTerminal(payload.status)) {
+        if (temporizador !== null) window.clearTimeout(temporizador);
+        vaciar();
+        return;
+      }
+      if (temporizador === null) {
+        temporizador = window.setTimeout(vaciar, INTERVALO_PROGRESO);
       }
     });
 
     return () => {
       unlistenPromise.then((unlisten) => unlisten());
+      if (temporizador !== null) window.clearTimeout(temporizador);
     };
   }, [rescanAfterDownload, onDescargaCompletada]);
 
-  // Persistir la cola tras cada cambio (una vez restaurada, para no pisar el
-  // archivo con la lista vacía inicial).
+  // Persistir la cola tras cada cambio estructural, nunca por progreso.
+  const firma = useMemo(() => firmaDeDescargas(downloads), [downloads]);
   useEffect(() => {
     if (!queueRestoredRef.current) return;
-    const snapshot = downloads.map(toPersisted);
-    invoke('save_download_queue', { items: snapshot }).catch((err) =>
-      console.error('Error al guardar la cola de descargas:', err),
-    );
-  }, [downloads]);
+    const id = window.setTimeout(() => {
+      invoke('save_download_queue', { items: downloadsRef.current.map(toPersisted) }).catch((err) =>
+        console.error('Error al guardar la cola de descargas:', err),
+      );
+    }, RETARDO_GUARDADO);
+    return () => window.clearTimeout(id);
+  }, [firma]);
 
   // Iniciar descarga asíncrona real en segundo plano
-  const triggerDownload = async (
-    title: string,
-    artist: string,
-    url: string,
-    thumbnail?: string | null,
-    customFolder?: string,
-  ) => {
-    const duplicada = downloadsRef.current.find(
-      (item) =>
-        item.url === url &&
-        (item.outputDir ?? undefined) ===
-          (customFolder || downloadFolder || currentFolder || defaultMusicDir || '.') &&
-        item.format === downloadFormat &&
-        item.status !== 'cancelado' &&
-        !item.status.startsWith('completado') &&
-        !item.status.includes('error'),
-    );
-    if (duplicada) {
-      onAviso?.('Esa pista ya está en la cola con la misma carpeta y formato.');
-      window.dispatchEvent(new CustomEvent('sakura-enfocar-descarga', { detail: duplicada.id }));
-      return;
-    }
-    void pedirPermisoNotificaciones();
-    const jobId = `dl-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
-    const destFolder = customFolder || downloadFolder || currentFolder || defaultMusicDir || '.';
-    const newJob: DownloadItem = {
-      id: jobId,
-      title,
-      artist,
-      url,
-      progress: 0,
-      speed: 'Conectando...',
-      eta: '--:--',
-      status: 'en cola',
-      format: downloadFormat,
-      size: 'Calculando...',
-      thumbnail,
-      outputDir: destFolder,
-      filePath: null,
-      createdAt: Date.now(),
-    };
-
-    setDownloads((prev) => ordenarCola([newJob, ...prev]));
-    try {
-      await invoke('start_download', {
-        jobId,
-        url,
-        format: downloadFormat,
-        outputDir: destFolder,
+  const triggerDownload = useCallback(
+    async (
+      title: string,
+      artist: string,
+      url: string,
+      thumbnail?: string | null,
+      customFolder?: string,
+    ) => {
+      const destino = customFolder || downloadFolder || currentFolder || defaultMusicDir || '.';
+      const duplicada = downloadsRef.current.find(
+        (item) =>
+          item.url === url &&
+          (item.outputDir ?? undefined) === destino &&
+          item.format === downloadFormat &&
+          esActiva(item),
+      );
+      if (duplicada) {
+        onAviso?.('Esa pista ya está en la cola con la misma carpeta y formato.');
+        window.dispatchEvent(new CustomEvent('sakura-enfocar-descarga', { detail: duplicada.id }));
+        return;
+      }
+      void pedirPermisoNotificaciones();
+      const jobId = `dl-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
+      const newJob: DownloadItem = {
+        id: jobId,
         title,
         artist,
-      });
-    } catch (err) {
-      console.error('Error al iniciar descarga:', err);
-      setDownloads((prev) =>
-        prev.map((d) =>
-          d.id === jobId ? { ...d, status: String(err).replace(/^error:\s*/i, '') } : d,
-        ),
-      );
-    }
-  };
+        url,
+        progress: 0,
+        speed: 'Conectando...',
+        eta: '--:--',
+        status: 'en cola',
+        format: downloadFormat,
+        size: 'Calculando...',
+        thumbnail,
+        outputDir: destino,
+        filePath: null,
+        createdAt: Date.now(),
+      };
+
+      const siguiente = ordenarCola([newJob, ...downloadsRef.current]);
+      downloadsRef.current = siguiente;
+      setDownloads(siguiente);
+      try {
+        await invoke('start_download', {
+          jobId,
+          url,
+          format: downloadFormat,
+          outputDir: destino,
+          title,
+          artist,
+        });
+      } catch (err) {
+        console.error('Error al iniciar descarga:', err);
+        const actualizados = downloadsRef.current.map((d) =>
+          d.id === jobId ? { ...d, status: `error: ${String(err).replace(/^error:\s*/i, '')}` } : d,
+        );
+        downloadsRef.current = actualizados;
+        setDownloads(actualizados);
+      }
+    },
+    [currentFolder, defaultMusicDir, downloadFolder, downloadFormat, onAviso],
+  );
 
   // Cancelar una descarga puntual (en cola o en curso)
-  const cancelDownload = async (jobId: string) => {
+  const cancelDownload = useCallback(async (jobId: string) => {
     try {
       await invoke('cancel_download', { jobId });
-      setDownloads((prev) =>
-        prev.map((d) =>
-          d.id === jobId && !d.status.startsWith('completado')
-            ? { ...d, status: 'cancelado', speed: '--', eta: '--' }
-            : d,
-        ),
+      const actualizados = downloadsRef.current.map((d) =>
+        d.id === jobId && !esCompletado(d)
+          ? { ...d, status: 'cancelado', speed: '--', eta: '--' }
+          : d,
       );
+      downloadsRef.current = actualizados;
+      setDownloads(actualizados);
     } catch (err) {
       console.error('Error al cancelar descarga:', err);
     }
-  };
+  }, []);
 
   // Cancelar todo lo pendiente y en curso
-  const cancelAllDownloads = async () => {
+  const cancelAllDownloads = useCallback(async () => {
     try {
       await invoke('cancel_all_downloads');
-      setDownloads((prev) =>
-        prev.map((d) =>
-          d.status.startsWith('completado') || d.status.includes('error')
-            ? d
-            : { ...d, status: 'cancelado', speed: '--', eta: '--' },
-        ),
+      const actualizados = downloadsRef.current.map((d) =>
+        esCompletado(d) || esError(d) ? d : { ...d, status: 'cancelado', speed: '--', eta: '--' },
       );
+      downloadsRef.current = actualizados;
+      setDownloads(actualizados);
     } catch (err) {
       console.error('Error al cancelar descargas:', err);
     }
-  };
+  }, []);
+
+  // Quitar las filas terminadas sin tocar las que siguen en curso.
+  const clearFinished = useCallback(() => {
+    const actualizados = downloadsRef.current.filter((d) => !esCompletado(d));
+    downloadsRef.current = actualizados;
+    setDownloads(actualizados);
+  }, []);
+
+  // Vaciar la cola: mata los trabajos activos y borra todas las filas,
+  // incluidas las terminadas, canceladas y con error.
+  const clearAllDownloads = useCallback(async () => {
+    try {
+      await invoke('cancel_all_downloads');
+    } catch (err) {
+      console.error('Error al vaciar la cola de descargas:', err);
+    }
+    downloadsRef.current = [];
+    setDownloads([]);
+  }, []);
 
   // Mover una fila arriba/abajo para cambiar su prioridad visual.
-  const moveDownload = (id: string, delta: number) => {
-    setDownloads((prev) => {
-      const indice = prev.findIndex((item) => item.id === id);
-      const destino = indice + delta;
-      if (indice === -1 || destino < 0 || destino >= prev.length) return prev;
-      const copia = [...prev];
-      [copia[indice], copia[destino]] = [copia[destino]!, copia[indice]!];
-      return copia;
-    });
-  };
+  const moveDownload = useCallback((id: string, delta: number) => {
+    const actuales = downloadsRef.current;
+    const indice = actuales.findIndex((item) => item.id === id);
+    const destino = indice + delta;
+    if (indice === -1 || destino < 0 || destino >= actuales.length) return;
+    const copia = [...actuales];
+    [copia[indice], copia[destino]] = [copia[destino]!, copia[indice]!];
+    downloadsRef.current = copia;
+    setDownloads(copia);
+  }, []);
 
   // Reintentar una descarga con los mismos datos (mismo destino si lo tenía)
-  const retryDownload = (item: DownloadItem) => {
-    triggerDownload(item.title, item.artist, item.url, item.thumbnail, item.outputDir ?? undefined);
-  };
+  const retryDownload = useCallback(
+    (item: DownloadItem) => {
+      void triggerDownload(
+        item.title,
+        item.artist,
+        item.url,
+        item.thumbnail,
+        item.outputDir ?? undefined,
+      );
+    },
+    [triggerDownload],
+  );
 
   return {
     downloads,
@@ -259,6 +322,8 @@ export function useDownloadQueue({
     triggerDownload,
     cancelDownload,
     cancelAllDownloads,
+    clearFinished,
+    clearAllDownloads,
     retryDownload,
     moveDownload,
   };

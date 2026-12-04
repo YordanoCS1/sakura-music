@@ -121,6 +121,29 @@ fn clear_download_history() -> Result<(), String> {
     library_db::clear_download_history()
 }
 
+/// Permite volver a bajar un grupo: quita del archivo de descargas los IDs de
+/// esas pistas y las saca del historial para que la lista quede coherente.
+#[tauri::command]
+fn permitir_redescarga(urls: Vec<String>) -> Result<usize, String> {
+    val::cantidad(urls.len(), val::MAX_LOTE, "Pistas")?;
+    let mut ids = Vec::with_capacity(urls.len());
+    for url in &urls {
+        val::texto(url, 2048, "URL")?;
+        if let Some(id) = downloader::extract_video_id(url) {
+            ids.push(id);
+        }
+    }
+    let quitadas = downloader::quitar_ids_archivo(&ids)?;
+    library_db::borrar_historial_por_urls(&urls)?;
+    Ok(quitadas)
+}
+
+/// Borra el registro completo de pistas ya descargadas, sin tocar el historial.
+#[tauri::command]
+fn borrar_registro_descargas() -> Result<(), String> {
+    downloader::vaciar_archivo_descargas()
+}
+
 #[tauri::command]
 fn get_download_queue() -> Vec<PersistedDownload> {
     queue::load_queue()
@@ -901,6 +924,8 @@ pub fn run() {
             get_download_queue,
             list_download_history,
             clear_download_history,
+            permitir_redescarga,
+            borrar_registro_descargas,
             save_download_queue,
             update_track_metadata,
             update_batch_metadata,

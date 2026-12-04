@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, RotateCcw, X } from 'lucide-react';
 import type { DownloadItem, ThemeMode } from '../types';
+import { esActiva, esCancelado, esCompletado, esError } from '../lib/estados-descarga';
+import { CUERPOS, TEXTOS } from './queue/cuerpos';
 
 interface ThemeQueueProps {
   theme: ThemeMode;
@@ -13,16 +14,13 @@ interface ThemeQueueProps {
   onCancel: (jobId: string) => void;
   onRetry: (item: DownloadItem) => void;
   onClearFinished: () => void;
+  onClearAll: () => void;
   onMoveDownload: (id: string, delta: number) => void;
 }
 
-const GLIFOS: Partial<Record<ThemeMode, string>> = {
-  kawaii: '♡',
-  arcade: '★',
-  zine: '✦',
-};
+type Filtro = 'todas' | 'activas' | 'terminadas' | 'errores' | 'canceladas';
 
-/** Cola de descargas con composición propia por tema. */
+/** Cola de descargas: la estructura cambia con el tema, la lógica no. */
 export default function ThemeQueue({
   theme,
   downloads,
@@ -33,10 +31,14 @@ export default function ThemeQueue({
   onCancel,
   onRetry,
   onClearFinished,
+  onClearAll,
   onMoveDownload,
 }: ThemeQueueProps) {
   const [resaltado, setResaltado] = useState<string | null>(null);
+  const [confirmandoVaciado, setConfirmandoVaciado] = useState(false);
   const filasRef = useRef<Record<string, HTMLLIElement | null>>({});
+  const [filtro, setFiltro] = useState<Filtro>('todas');
+
   useEffect(() => {
     const enfocar = (evento: Event) => {
       const id = (evento as CustomEvent<string>).detail;
@@ -48,56 +50,35 @@ export default function ThemeQueue({
     return () => window.removeEventListener('sakura-enfocar-descarga', enfocar);
   }, []);
 
-  const activas = downloads.filter(
-    (d) =>
-      !d.status.startsWith('completado') && !d.status.includes('error') && d.status !== 'cancelado',
-  ).length;
-  const terminadas = downloads.filter((d) => d.status.startsWith('completado')).length;
-  const conError = downloads.filter((d) => d.status.includes('error')).length;
-  const [filtro, setFiltro] = useState<
-    'todas' | 'activas' | 'terminadas' | 'errores' | 'canceladas'
-  >('todas');
+  const registrarFila = (id: string, elemento: HTMLLIElement | null) => {
+    filasRef.current[id] = elemento;
+  };
+
+  const activas = downloads.filter(esActiva).length;
+  const terminadas = downloads.filter(esCompletado).length;
+  const conError = downloads.filter(esError).length;
+  const canceladas = downloads.filter(esCancelado).length;
   const visibles = downloads.filter((item) => {
-    if (filtro === 'activas')
-      return (
-        !item.status.startsWith('completado') &&
-        !item.status.includes('error') &&
-        item.status !== 'cancelado'
-      );
-    if (filtro === 'terminadas') return item.status.startsWith('completado');
-    if (filtro === 'errores') return item.status.includes('error');
-    if (filtro === 'canceladas') return item.status === 'cancelado';
+    if (filtro === 'activas') return esActiva(item);
+    if (filtro === 'terminadas') return esCompletado(item);
+    if (filtro === 'errores') return esError(item);
+    if (filtro === 'canceladas') return esCancelado(item);
     return true;
   });
-  const selectorFiltro = (
-    <div className="tqueue-filtros">
-      <label htmlFor="tqueue-filtro">Filtrar</label>
-      <select
-        id="tqueue-filtro"
-        value={filtro}
-        onChange={(evento) => setFiltro(evento.target.value as typeof filtro)}
-      >
-        <option value="todas">Todas</option>
-        <option value="activas">En curso ({activas})</option>
-        <option value="terminadas">Terminadas ({terminadas})</option>
-        <option value="errores">Con error ({conError})</option>
-        <option value="canceladas">
-          Canceladas ({downloads.filter((d) => d.status === 'cancelado').length})
-        </option>
-      </select>
-    </div>
-  );
+
+  const Cuerpo = CUERPOS[theme] ?? CUERPOS.kawaii;
+  const texto = TEXTOS[theme] ?? TEXTOS.kawaii;
 
   return (
     <div className={`tqueue tema-${theme}`}>
       <header className="tqueue-hero">
         <span className="tqueue-glifo" aria-hidden="true">
-          {GLIFOS[theme] ?? '桜'}
+          {texto.glifo}
         </span>
         <div className="tqueue-hero-copy">
-          <p>COLA · MOTOR RUST</p>
-          <h2>Cola de Descargas</h2>
-          <span>yt-dlp + ffmpeg · hasta 2 descargas en paralelo</span>
+          <p>{texto.etiqueta}</p>
+          <h2>{texto.titulo}</h2>
+          <span>{texto.nota}</span>
         </div>
         <div className="tqueue-stats">
           <span>{activas} activas</span>
@@ -125,15 +106,40 @@ export default function ThemeQueue({
           <button type="button" onClick={onClearFinished} className="tqueue-ghost">
             Limpiar terminadas
           </button>
+          {confirmandoVaciado ? (
+            <span className="tqueue-confirm">
+              <span>¿Eliminar toda la cola?</span>
+              <button
+                type="button"
+                onClick={() => {
+                  onClearAll();
+                  setConfirmandoVaciado(false);
+                }}
+              >
+                Eliminar
+              </button>
+              <button type="button" onClick={() => setConfirmandoVaciado(false)}>
+                Cancelar
+              </button>
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirmandoVaciado(true)}
+              className="tqueue-danger"
+            >
+              Eliminar todo
+            </button>
+          )}
         </div>
       )}
 
       {visibles.length === 0 ? (
         <div className="tqueue-empty">
           <span className="tqueue-empty-mark" aria-hidden="true">
-            桜
+            {texto.glifo}
           </span>
-          <h3>No hay descargas activas</h3>
+          <h3>No hay descargas en esta vista</h3>
           <p>Buscá canciones en YouTube o pegue enlaces directos para llenar la cola.</p>
           <button type="button" onClick={onGoSearch}>
             Buscar música →
@@ -141,72 +147,28 @@ export default function ThemeQueue({
         </div>
       ) : (
         <>
-          {selectorFiltro}
-          <ol className="tqueue-lista">
-            {visibles.map((item, i) => {
-              const done = item.status.startsWith('completado');
-              const error = item.status.includes('error');
-              const cancelled = item.status === 'cancelado';
-              return (
-                <li
-                  key={item.id}
-                  className={`tqueue-item ${done ? 'is-done' : ''} ${error ? 'is-error' : ''} ${resaltado === item.id ? 'is-resaltada' : ''}`}
-                >
-                  <span className="tqueue-num">{String(i + 1).padStart(2, '0')}</span>
-                  <div className="tqueue-thumb">
-                    {item.thumbnail ? <img src={item.thumbnail} alt="" /> : <span>♪</span>}
-                  </div>
-                  <div className="tqueue-info">
-                    <strong>{item.title}</strong>
-                    <small>
-                      {item.artist} · {item.format}
-                    </small>
-                    <div className="tqueue-bar">
-                      <i style={{ width: `${Math.min(100, Math.max(0, item.progress))}%` }} />
-                    </div>
-                    <span className="tqueue-meta">
-                      {item.progress.toFixed(0)}%{' '}
-                      {item.speed && item.speed !== '--' ? ` · ${item.speed}` : ''}
-                      {item.eta && item.eta !== '--' && item.eta !== '00:00'
-                        ? ` · ETA ${item.eta}`
-                        : ''}
-                    </span>
-                  </div>
-                  <span className="tqueue-status">{item.status}</span>
-                  <div className="tqueue-item-acc">
-                    <button
-                      type="button"
-                      onClick={() => onMoveDownload(item.id, -1)}
-                      aria-label="Subir prioridad"
-                    >
-                      <ArrowUp className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onMoveDownload(item.id, 1)}
-                      aria-label="Bajar prioridad"
-                    >
-                      <ArrowDown className="w-3.5 h-3.5" />
-                    </button>
-                    {error && (
-                      <button type="button" onClick={() => onRetry(item)} aria-label="Reintentar">
-                        <RotateCcw className="w-3.5 h-3.5" />
-                      </button>
-                    )}
-                    {!done && !cancelled && (
-                      <button
-                        type="button"
-                        onClick={() => onCancel(item.id)}
-                        aria-label="Cancelar descarga"
-                      >
-                        <X className="w-3.5 h-3.5" />
-                      </button>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+          <div className="tqueue-filtros">
+            <label htmlFor="tqueue-filtro">Filtrar</label>
+            <select
+              id="tqueue-filtro"
+              value={filtro}
+              onChange={(evento) => setFiltro(evento.target.value as Filtro)}
+            >
+              <option value="todas">Todas</option>
+              <option value="activas">En curso ({activas})</option>
+              <option value="terminadas">Terminadas ({terminadas})</option>
+              <option value="errores">Con error ({conError})</option>
+              <option value="canceladas">Canceladas ({canceladas})</option>
+            </select>
+          </div>
+          <Cuerpo
+            items={visibles}
+            resaltado={resaltado}
+            registrarFila={registrarFila}
+            onCancel={onCancel}
+            onRetry={onRetry}
+            onMove={onMoveDownload}
+          />
         </>
       )}
     </div>

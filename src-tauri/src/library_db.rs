@@ -1358,6 +1358,22 @@ pub fn clear_download_history() -> Result<(), String> {
     Ok(())
 }
 
+/// Quita del historial las pistas indicadas, para que la interfaz refleje que
+/// ese grupo ya no cuenta como descargado.
+pub fn borrar_historial_por_urls(urls: &[String]) -> Result<usize, String> {
+    let connection = open_connection()?;
+    let mut sentencia = connection
+        .prepare("DELETE FROM download_history WHERE url = ?1")
+        .map_err(|error| format!("No se pudo quitar del historial: {error}"))?;
+    let mut borradas = 0;
+    for url in urls {
+        borradas += sentencia
+            .execute(rusqlite::params![url])
+            .map_err(|error| format!("No se pudo quitar del historial: {error}"))?;
+    }
+    Ok(borradas)
+}
+
 /// `true` si nunca se escaneó esa carpeta o cambió la raíz.
 pub fn scan_needed(folder: &str) -> Result<bool, String> {
     let connection = open_connection()?;

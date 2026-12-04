@@ -69,8 +69,10 @@ Fuentes: `itunes`, `deezer` y `musicbrainz`. Estas consultas viven en Rust porqu
 | `install_downloader_tools` | `tool: 'ytdlp' \| 'ffmpeg'` | `ToolStatus` | `lib.rs` |
 | `list_download_history` | — | `DownloadHistoryItem[]` | `lib.rs` |
 | `clear_download_history` | — | — | `lib.rs` |
+| `permitir_redescarga` | `urls: string[]` | `number` (IDs quitados del archivo) | `lib.rs` |
+| `borrar_registro_descargas` | — | — | `lib.rs` |
 
-`search_online` y `resolve_playlist` emiten resultados parciales por evento mientras `yt-dlp` va imprimiendo líneas; el array que devuelve el comando es el resultado final. La cola se persiste mandando el array completo a `save_download_queue` en cada cambio. El historial es independiente: `list_download_history` lo consulta y `clear_download_history` lo limpia sin tocar la cola activa.
+`search_online` y `resolve_playlist` emiten resultados parciales por evento mientras `yt-dlp` va imprimiendo líneas; el array que devuelve el comando es el resultado final. La cola se persiste mandando el array completo a `save_download_queue` en cada cambio. El historial es independiente: `list_download_history` lo consulta y `clear_download_history` lo limpia sin tocar la cola activa. El registro de ids ya bajados (`download_archive.txt`) es un tercer dato: `permitir_redescarga` quita sólo los ids de las URLs recibidas y borra esas filas del historial, mientras que `borrar_registro_descargas` vacía el archivo completo sin borrar el historial.
 
 ### Mantenimiento y diagnóstico
 

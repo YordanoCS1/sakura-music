@@ -19,6 +19,7 @@ import type {
 } from '../types';
 import { useState } from 'react';
 import { pasaFiltroDuracion } from '../lib/duracion';
+import { esActiva } from '../lib/estados-descarga';
 
 interface ThemeSearchProps {
   theme: ThemeMode;
@@ -106,10 +107,7 @@ export default function ThemeSearch({
   const resultadosVisibles = onlineResults.filter((r) =>
     pasaFiltroDuracion(r.duration, filtroDuracion),
   );
-  const activas = downloads.filter(
-    (d) =>
-      !d.status.startsWith('completado') && !d.status.includes('error') && d.status !== 'cancelado',
-  );
+  const activas = downloads.filter(esActiva);
   const esEnlace =
     onlineQuery.includes('list=') ||
     onlineQuery.includes('playlist') ||

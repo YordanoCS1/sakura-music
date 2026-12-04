@@ -291,7 +291,6 @@ export default function App() {
 
   const {
     downloads,
-    setDownloads,
     downloadFormat,
     setDownloadFormat,
     restoredNotice,
@@ -299,6 +298,8 @@ export default function App() {
     triggerDownload,
     cancelDownload,
     cancelAllDownloads,
+    clearFinished,
+    clearAllDownloads,
     retryDownload,
     moveDownload,
   } = useDownloadQueue({
@@ -623,9 +624,8 @@ export default function App() {
                 onCancel={cancelDownload}
                 onRetry={retryDownload}
                 onMoveDownload={moveDownload}
-                onClearFinished={() =>
-                  setDownloads((prev) => prev.filter((d) => !d.status.startsWith('completado')))
-                }
+                onClearFinished={clearFinished}
+                onClearAll={clearAllDownloads}
               />
             )}
 
@@ -680,6 +680,41 @@ export default function App() {
                     localStorage.setItem('sakura_skip_startup_scan', String(valor))
                   }
                   historialDescargas={historialDescargas}
+                  tracks={tracks}
+                  getCoverSrc={getCoverSrc}
+                  onPermitirRedescarga={async (urls) => {
+                    try {
+                      await invoke('permitir_redescarga', { urls });
+                      setHistorialDescargas((prev) =>
+                        prev.filter((item) => !urls.includes(item.url)),
+                      );
+                      setAvisoAccion({
+                        mensaje: 'Esas pistas ya se pueden volver a descargar.',
+                        accion: undefined,
+                      });
+                    } catch (error) {
+                      console.error('No se pudo permitir la redescarga:', error);
+                      setAvisoAccion({
+                        mensaje: `No se pudo permitir la redescarga: ${String(error)}`,
+                        accion: undefined,
+                      });
+                    }
+                  }}
+                  onBorrarRegistro={async () => {
+                    try {
+                      await invoke('borrar_registro_descargas');
+                      setAvisoAccion({
+                        mensaje: 'Registro borrado. Ya puedes volver a bajar tus pistas.',
+                        accion: undefined,
+                      });
+                    } catch (error) {
+                      console.error('No se pudo borrar el registro de descargas:', error);
+                      setAvisoAccion({
+                        mensaje: `No se pudo borrar el registro: ${String(error)}`,
+                        accion: undefined,
+                      });
+                    }
+                  }}
                   onClearHistorial={async () => {
                     try {
                       await invoke('clear_download_history');

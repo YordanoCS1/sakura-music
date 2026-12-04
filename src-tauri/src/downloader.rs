@@ -649,7 +649,7 @@ fn parse_progress_line(line: &str) -> Option<(f32, String, String, String)> {
     Some((pct, speed, eta, status))
 }
 
-fn extract_video_id(url: &str) -> Option<String> {
+pub fn extract_video_id(url: &str) -> Option<String> {
     if let Some(pos) = url.find("v=") {
         let rest = &url[pos + 2..];
         let id = rest.split(['&', '?', '#']).next().unwrap_or(rest);
@@ -707,6 +707,58 @@ fn ya_descargado(url: &str) -> bool {
     std::fs::read_to_string(ruta_archive())
         .map(|contenido| contenido.lines().any(|linea| linea.contains(&id)))
         .unwrap_or(false)
+}
+
+/// Quita del archivo de descargas los IDs indicados y devuelve cuántas líneas
+/// se eliminaron. Es lo que permite volver a bajar un grupo completa aunque se
+/// haya borrado la carpeta donde estaban las canciones.
+pub fn quitar_ids_archivo(ids: &[String]) -> Result<usize, String> {
+    let ruta = ruta_archive();
+    let contenido = match std::fs::read_to_string(&ruta) {
+        Ok(contenido) => contenido,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(0),
+        Err(error) => return Err(format!("No se pudo leer el registro de descargas: {error}")),
+    };
+    let (salida, eliminadas) = filtrar_ids_archivo(&contenido, ids);
+    if eliminadas > 0 {
+        scanner::write_atomic(&ruta, salida.as_bytes())
+            .map_err(|error| format!("No se pudo guardar el registro de descargas: {error}"))?;
+    }
+    Ok(eliminadas)
+}
+
+/// Parte pura de `quitar_ids_archivo`, para poder probarla sin tocar archivos.
+fn filtrar_ids_archivo(contenido: &str, ids: &[String]) -> (String, usize) {
+    let mut conservadas = Vec::new();
+    let mut eliminadas = 0;
+    for linea in contenido.lines() {
+        let es_objetivo = !linea.trim().is_empty()
+            && linea
+                .split_whitespace()
+                .any(|token| ids.iter().any(|id| token == id));
+        if es_objetivo {
+            eliminadas += 1;
+        } else {
+            conservadas.push(linea);
+        }
+    }
+    let mut salida = conservadas.join("\n");
+    if !salida.is_empty() {
+        salida.push('\n');
+    }
+    (salida, eliminadas)
+}
+
+/// Borra por completo el registro de pistas ya descargadas.
+pub fn vaciar_archivo_descargas() -> Result<(), String> {
+    let ruta = ruta_archive();
+    match std::fs::remove_file(&ruta) {
+        Ok(()) => Ok(()),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(error) => Err(format!(
+            "No se pudo borrar el registro de descargas: {error}"
+        )),
+    }
 }
 
 /// Errores transitorios que vale la pena reintentar.
@@ -787,6 +839,13 @@ fn guardar_historial(titulo: &str, artista: &str, url: &str, formato: &str, arch
                 .unwrap_or(0),
         ],
     );
+}
+
+/// Estado que se publica al frontend cuando una descarga falla. El prefijo
+/// `error:` es importante: sin él, la interfaz tomaba el mensaje traducido como
+/// un estado activo y la fila parecía seguir «en juego» para siempre.
+fn estado_de_error(detalle: &str) -> String {
+    format!("error: {}", mensaje_error(detalle))
 }
 
 /// Traduce los errores típicos de yt-dlp a mensajes que se entienden.
@@ -960,7 +1019,7 @@ pub fn execute_download(
                 0.0,
                 "--",
                 "--",
-                &mensaje_error(&ultimo),
+                &estado_de_error(&ultimo),
                 None,
             );
         }
@@ -1196,6 +1255,11 @@ mod tests {
             "Sin conexión a internet."
         );
         assert!(mensaje_error("algo raro").starts_with("No se pudo descargar:"));
+        assert_eq!(
+            estado_de_error("Temporary failure in name resolution"),
+            "error: Sin conexión a internet."
+        );
+        assert!(estado_de_error("algo raro").starts_with("error: "));
     }
 
     #[test]
@@ -1345,5 +1409,22 @@ mod tests {
             carpeta,
             "FLAC",
         ));
+    }
+
+    #[test]
+    fn quita_solo_los_ids_del_grupo_elegido() {
+        let contenido = "youtube abc123\nyoutube def456\nSoundCloud user-track\n";
+        let (resto, eliminadas) =
+            filtrar_ids_archivo(contenido, &["abc123".to_string(), "def456".to_string()]);
+        assert_eq!(eliminadas, 2);
+        assert_eq!(resto, "SoundCloud user-track\n");
+
+        let (resto, eliminadas) = filtrar_ids_archivo(contenido, &["def456".to_string()]);
+        assert_eq!(eliminadas, 1);
+        assert_eq!(resto, "youtube abc123\nSoundCloud user-track\n");
+
+        let (resto, eliminadas) = filtrar_ids_archivo(contenido, &["otro".to_string()]);
+        assert_eq!(eliminadas, 0);
+        assert_eq!(resto, contenido);
     }
 }

@@ -25,11 +25,18 @@ import { QRCodeSVG } from 'qrcode.react';
 import { invoke, open } from '../lib/puente';
 import { ACCIONES, type AccionAtajo } from '../lib/atajos';
 import { esIpRedLocal, urlControlRemoto } from '../lib/red';
-import type { AppInfo, DownloadHistoryItem, PlayerStyle, ThemeOption } from '../types';
+import type {
+  AppInfo,
+  DownloadHistoryItem,
+  PlayerStyle,
+  ScannedTrack,
+  ThemeOption,
+} from '../types';
 import { GLIFOS, PREVIEWS, SWATCHES } from '../themes/themeMeta';
 import ThemeGallery from './ThemeGallery';
 import ToolsPanel from './ToolsPanel';
 import SystemPanel from './SystemPanel';
+import DownloadHistoryPanel from './DownloadHistoryPanel';
 
 interface SettingsTabProps {
   theme: string;
@@ -62,6 +69,10 @@ interface SettingsTabProps {
   concurrencia: number;
   onSetConcurrencia: (n: number) => void;
   historialDescargas: DownloadHistoryItem[];
+  tracks: ScannedTrack[];
+  getCoverSrc: (url: string | null) => string;
+  onPermitirRedescarga: (urls: string[]) => Promise<void> | void;
+  onBorrarRegistro: () => Promise<void> | void;
   onClearHistorial: () => void;
   skipStartupScan: boolean;
   onSetSkipStartupScan: (valor: boolean) => void;
@@ -120,6 +131,10 @@ export default function SettingsTab(props: SettingsTabProps) {
     concurrencia,
     onSetConcurrencia,
     historialDescargas,
+    tracks,
+    getCoverSrc,
+    onPermitirRedescarga,
+    onBorrarRegistro,
     onClearHistorial,
     skipStartupScan,
     onSetSkipStartupScan,
@@ -537,6 +552,28 @@ export default function SettingsTab(props: SettingsTabProps) {
           <ToolsPanel />
         </Tarjeta>
         <Tarjeta
+          n="07c"
+          titulo="Historial de descargas"
+          desc="Lo que ya bajaste, agrupado por carpeta o playlist"
+          icono={Download}
+          ancha
+        >
+          <DownloadHistoryPanel
+            historial={historialDescargas}
+            tracks={tracks}
+            getCoverSrc={getCoverSrc}
+            onPermitirRedescarga={onPermitirRedescarga}
+            onBorrarRegistro={onBorrarRegistro}
+          />
+          {historialDescargas.length > 0 && (
+            <div className="set-actions">
+              <button type="button" onClick={onClearHistorial} className="set-btn-danger">
+                <Trash2 className="w-3.5 h-3.5" /> Limpiar historial
+              </button>
+            </div>
+          )}
+        </Tarjeta>
+        <Tarjeta
           n="09d"
           titulo="Carpeta de exportación"
           desc="Dónde se guardan las tarjetas PNG exportadas"
@@ -692,35 +729,6 @@ export default function SettingsTab(props: SettingsTabProps) {
           <p className="set-note">
             Más descargas simultáneas son más rápidas, pero pueden saturar la conexión.
           </p>
-        </Tarjeta>
-        <Tarjeta
-          n="07c"
-          titulo="Historial de descargas"
-          desc="Lo que ya bajaste, aunque limpies la cola"
-          icono={Download}
-          ancha
-        >
-          {historialDescargas.length === 0 ? (
-            <p className="set-note">Todavía no hay descargas terminadas.</p>
-          ) : (
-            <div className="set-historial">
-              {historialDescargas.slice(0, 12).map((item) => (
-                <div key={item.id} className="set-historial-item">
-                  <strong>{item.title}</strong>
-                  <small>
-                    {item.artist} · {item.format}
-                  </small>
-                </div>
-              ))}
-            </div>
-          )}
-          {historialDescargas.length > 0 && (
-            <div className="set-actions">
-              <button type="button" onClick={onClearHistorial} className="set-btn-danger">
-                <Trash2 className="w-3.5 h-3.5" /> Limpiar historial
-              </button>
-            </div>
-          )}
         </Tarjeta>
         <Tarjeta
           n="07d"

@@ -47,7 +47,12 @@ En todos los casos la app embebe carátula y metadatos.
 
 La pestaña **Cola** muestra cada trabajo con su estado, porcentaje, velocidad,
 ETA y ruta final. Como máximo **dos descargas corren a la vez**; la tercera
-espera turno.
+espera turno. La vista cambia con el tema: cápsulas con LCD en Kawaii,
+cartuchos en Arcade, recortes en Zine, pliegos en Herbario, rollos en Dragón y
+cartas con anillo en Observatorio; las acciones son las mismas en todas.
+El porcentaje se actualiza en grupos breves para que la interfaz no se pegue
+con cada línea que imprime yt-dlp, y la cola se guarda cuando cambia un dato
+real (estado, ruta, formato), no en cada avance.
 
 | Estado | Significado |
 |---|---|
@@ -55,7 +60,9 @@ espera turno.
 | `descargando` | yt-dlp está trabajando |
 | `convirtiendo audio` | ffmpeg está convirtiendo |
 | `completado` | Archivo guardado (con ruta real); ofrece **Ver en Biblioteca** |
-| `error: ...` | Falló; muestra la última línea del error y ofrece **Reintentar** |
+| `error: ...` | Falló; muestra **por qué** (sin conexión, vídeo privado, formato no disponible…) y ofrece **Reintentar** |
+
+Las filas que esperan turno dicen *Esperando turno* (sólo dos descargas corren a la vez) y las que se interrumpieron al cerrar la app dicen *Interrumpida · se reanuda al abrir*. Si una descarga falla, el motivo aparece en la fila y, si no cabe, al pasar el cursor por encima.
 | `cancelado` | Lo cancelaste usted; también ofrece **Reintentar** |
 
 ### Acciones
@@ -63,9 +70,10 @@ espera turno.
 | Botón | Qué hace |
 |---|---|
 | **X** en la fila | Cancela esa descarga sola |
-| **Cancelar todo** | Cancela todo lo activo (lo terminado no se toca) |
+| **Cancelar todo** | Cancela lo activo, pero las filas quedan como *Cancelada* (para poder reintentar) |
 | **Reintentar** en la fila | Vuelve a encolar ese trabajo |
-| **Limpiar terminadas** | Saca las filas finales de la vista |
+| **Limpiar terminadas** | Saca sólo las filas que terminaron bien |
+| **Eliminar todo** | Pide confirmación, mata los trabajos en curso y vacía la cola completa (terminadas, canceladas y con error incluidas) |
 
 **Al cerrar la app se cancela y mata todo lo pendiente.** No quedan procesos
 `yt-dlp` huérfanos. Pero la cola **sí se guarda entre sesiones**: al reabrir
@@ -108,7 +116,7 @@ veces en la cola: se rechaza con un aviso para no duplicar el archivo.
 
 ## Mejoras del flujo de descarga
 
-- **No se repiten**: un archivo `download_archive.txt` guarda los IDs ya bajados, así que aunque limpies la cola o reinicies, la misma URL no se descarga dos veces.
+- **No se repiten**: un archivo `download_archive.txt` guarda los IDs ya bajados, así que aunque limpies la cola o reinicies, la misma URL no se descarga dos veces. Ese registro no depende de la carpeta: si borrás la carpeta de música, el aviso sigue apareciendo hasta que lo quités.
 - **Se indexan solas**: al terminar, la pista se agrega a la biblioteca y aparece sin escaneo manual (evento `library-track-added`).
 - **Portada HD**: antes de descargar se busca carátula en iTunes; si hay, se incrusta en el archivo terminado con ffmpeg (sobre un temporal, para no dañar el audio). Si falla, se conserva la miniatura de YouTube.
 - **Errores claros**: en vez del texto crudo de yt-dlp, la cola dice cosas como "El video es privado", "Sin conexión a internet" o "YouTube pidió verificación".
@@ -128,6 +136,22 @@ veces en la cola: se rechaza con un aviso para no duplicar el archivo.
 ## Limpieza y duplicados
 
 - La cola ordena primero las descargas activas y deja abajo las canceladas, terminadas o con error.
-- **Limpiar terminadas** quita sólo las que terminaron bien. **Limpiar canceladas y errores** pide confirmación y quita el resto de inactivas.
+- **Limpiar terminadas** quita sólo las que terminaron bien. **Eliminar todo** pide confirmación y vacía la cola completa; es la única forma de que desaparezcan también las canceladas y con error.
 - Si agregás una pista que ya está en la cola con la misma carpeta y formato, no se crea una fila nueva que falla: aparece un aviso y se resalta la fila existente.
 - Al cancelar, la fila se queda como *cancelada* (no desaparece) con opciones de reintentar o quitar.
+
+## Historial y «volver a bajar»
+
+En **Ajustes → Archivos → Historial de descargas** se ven las canciones ya
+bajadas, agrupadas por la carpeta contenedora (normalmente el nombre de la
+playlist), con búsqueda, filtro por formato y sus portadas. Cada grupo tiene
+**Volver a bajar este grupo**: quita del archivo de descargas solo esos vídeos
+y los saca del historial, para que puedas descargarlos otra vez aunque hayas
+borrado su carpeta. El botón **Borrar registro de descargas** hace lo mismo con
+todas las pistas y conserva el historial como referencia.
+
+Los tres registros son independientes y viven en la carpeta de datos de la app
+(`%LOCALAPPDATA%\com.sakura.music` en Windows): `download_queue.json` (la cola),
+`download_archive.txt` (los IDs ya bajados) y `library.sqlite3` (el historial).
+Borrar la carpeta de música no toca ninguno de ellos; la ruta exacta se imprime
+al arrancar y queda en `sakura.log`.

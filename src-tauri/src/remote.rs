@@ -429,6 +429,21 @@ fn leer_directo(cmd: &str, args: &Value, app: &tauri::AppHandle) -> Option<Resul
         "list_download_history" => {
             a_valor(crate::library_db::list_download_history().unwrap_or_default())
         }
+        "permitir_redescarga" => {
+            let urls = arg::<Vec<String>>(args, "urls").unwrap_or_default();
+            let ids: Vec<String> = urls
+                .iter()
+                .filter_map(|url| crate::downloader::extract_video_id(url))
+                .collect();
+            let quitadas = crate::downloader::quitar_ids_archivo(&ids).unwrap_or(0);
+            if quitadas > 0 {
+                let _ = crate::library_db::borrar_historial_por_urls(&urls);
+            }
+            a_valor(quitadas)
+        }
+        "borrar_registro_descargas" => {
+            a_valor(crate::downloader::vaciar_archivo_descargas().is_ok())
+        }
         "doctor_database" => match crate::library_db::doctor_detallado() {
             Ok(valor) => a_valor(valor),
             Err(error) => Err(error),
