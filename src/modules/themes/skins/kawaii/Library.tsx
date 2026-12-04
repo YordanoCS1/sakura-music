@@ -16,8 +16,10 @@ export default function KawaiiLibrary({
   vistaTracks,
   total,
   activeTrack,
+  carpetas,
+  getCoverSrc,
   navCarpetas,
-  selectorCarpetas,
+  onAbrirCarpeta,
   vacio,
   acciones,
   onPlayTrack,
@@ -43,7 +45,33 @@ export default function KawaiiLibrary({
         {navCarpetas}
         <span className="tama-lib-count">{total} criaturas</span>
       </header>
-      {selectorCarpetas}
+      {carpetas.length > 0 && (
+        <section className="tama-nidos" aria-label="Carpetas del vivero">
+          <span className="tama-nidos-titulo">NIDOS · {carpetas.length}</span>
+          <div className="tama-nidos-lista">
+            {carpetas.map((carpeta, i) => (
+              <button
+                key={carpeta.relativePath}
+                type="button"
+                className="tama-nido"
+                onClick={() => onAbrirCarpeta(carpeta.name)}
+              >
+                <span className="tama-nido-aro">
+                  {carpeta.coverUrl ? (
+                    <img src={getCoverSrc(carpeta.coverUrl)} alt="" loading="lazy" />
+                  ) : (
+                    <span aria-hidden="true">{CARAS[i % CARAS.length]}</span>
+                  )}
+                </span>
+                <span className="tama-nido-nombre">{carpeta.name}</span>
+                <small>
+                  {carpeta.trackCount} {carpeta.trackCount === 1 ? 'cría' : 'crías'}
+                </small>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       {vistaTracks.length === 0 ? (
         vacio
       ) : (

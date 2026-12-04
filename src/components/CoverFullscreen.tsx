@@ -40,6 +40,9 @@ const COLORES: Record<string, [string, string, string]> = {
   kawaii: ['#1d1b2a', '#ff6b6b', '#fff7f0'],
   arcade: ['#1b0f2b', '#ff3d9a', '#4de8ff'],
   zine: ['#14100f', '#ff2e88', '#ffe14d'],
+  observatorio: ['#0d1b2a', '#c8a45c', '#e7edf2'],
+  dragon: ['#111413', '#c9a227', '#f2ead8'],
+  herbario: ['#16342c', '#94ab8b', '#f2f3e9'],
 };
 
 function Decoracion() {

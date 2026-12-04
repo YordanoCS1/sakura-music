@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sakura Music · mockups de temas nuevos</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      body {
+        margin: 0;
+        padding: 36px 28px 64px;
+        background: #101216;
+        color: #e9e6df;
+        font: 14px/1.6 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+      }
+
+      .cabecera {
+        max-width: 1480px;
+        margin: 0 auto 30px;
+      }
+
+      .kicker {
+        margin: 0;
+        color: #7f8996;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+      }
+
+      h1 {
+        margin: 8px 0 6px;
+        font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+        font-size: clamp(34px, 4.4vw, 58px);
+        font-weight: 600;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+
+      .intro {
+        max-width: 78ch;
+        margin: 0;
+        color: #aab2bd;
+      }
+
+      .galeria {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(560px, 1fr));
+        gap: 24px;
+        max-width: 1480px;
+        margin: 0 auto;
+      }
+
+      .concepto {
+        padding: 20px;
+        border: 1px solid #2a2f38;
+        border-radius: 14px;
+        background: #161a21;
+      }
+
+      .concepto-cab {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+
+      .numero {
+        flex: none;
+        display: grid;
+        place-items: center;
+        inline-size: 34px;
+        block-size: 34px;
+        border: 1px solid #3a414c;
+        border-radius: 50%;
+        color: #9aa4b1;
+        font-size: 12px;
+      }
+
+      .concepto h2 {
+        margin: 0;
+        font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+        font-size: 23px;
+        font-weight: 600;
+      }
+
+      .concepto-cab p {
+        margin: 2px 0 0;
+        color: #98a1ad;
+        font-size: 12px;
+      }
+
+      .swatches {
+        display: flex;
+        gap: 4px;
+        margin-inline-start: auto;
+        padding-top: 4px;
+      }
+
+      .swatches i {
+        display: block;
+        inline-size: 18px;
+        block-size: 18px;
+        border-radius: 3px;
+      }
+
+      .vistas {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .vista {
+        margin: 0;
+        min-inline-size: 0;
+      }
+
+      .vista figcaption {
+        margin-bottom: 6px;
+        color: #7f8996;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+      }
+
+      .lienzo {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        block-size: 310px;
+        padding: 14px;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .mini-barra {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: 13px;
+        font-size: 8px;
+        white-space: nowrap;
+      }
+
+      .mini-barra b {
+        margin-inline-end: auto;
+        font-size: 10px;
+        letter-spacing: -0.02em;
+      }
+
+      .mini-barra span {
+        padding: 2px 5px;
+        border: 1px solid currentColor;
+      }
+
+      .mini-barra span.is-activa {
+        background: currentColor;
+      }
+
+      .mini-barra span.is-activa em {
+        font-style: normal;
+      }
+
+      .titulo {
+        margin: 0 0 8px;
+        font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+        font-size: 26px;
+        font-weight: 600;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+      }
+
+      .cuerpo {
+        margin: 0;
+        font-size: 10px;
+        line-height: 1.55;
+        max-width: 34ch;
+      }
+
+      .pill {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 6px 10px;
+        font-size: 9px;
+        font-weight: 700;
+      }
+
+      .portada {
+        display: grid;
+        place-items: center;
+        inline-size: 46px;
+        block-size: 46px;
+        flex: none;
+        background: var(--portada, #445);
+        border: 1px solid currentColor;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 13px;
+      }
+
+      .nota {
+        margin: 14px 0 0;
+        padding-top: 10px;
+        border-top: 1px solid #2a2f38;
+        color: #8a93a0;
+        font-size: 11px;
+      }
+
+      .nota strong {
+        color: #c9d0d9;
+        font-weight: 600;
+      }
+
+      footer {
+        max-width: 1480px;
+        margin: 28px auto 0;
+        color: #7f8996;
+        font-size: 11px;
+      }
+
+      /* ── 01 · Dragón chino ── */
+      [data-tema='dragon'] .lienzo {
+        background:
+          radial-gradient(circle at 82% 30%, rgba(201, 162, 39, 0.16), transparent 42%),
+          repeating-linear-gradient(135deg, transparent 0 22px, rgba(242, 234, 216, 0.025) 22px 23px),
+          #111413;
+        color: #f2ead8;
+        border: 1px solid #c9a227;
+      }
+      [data-tema='dragon'] .mini-barra span {
+        border-color: #c9a227;
+        border-radius: 0;
+        color: #c9a227;
+      }
+      [data-tema='dragon'] .mini-barra span.is-activa {
+        background: #c1272d;
+        border-color: #c1272d;
+        color: #f2ead8;
+      }
+      [data-tema='dragon'] .mini-barra span.is-activa em {
+        color: #f2ead8;
+      }
+      [data-tema='dragon'] .titulo {
+        font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', 'Palatino Linotype', serif;
+        color: #f2ead8;
+        max-inline-size: 15ch;
+      }
+      [data-tema='dragon'] .titulo b {
+        color: #c1272d;
+        font-weight: 600;
+      }
+      [data-tema='dragon'] .cuerpo {
+        color: #b8b09d;
+      }
+      [data-tema='dragon'] .pill {
+        background: #c1272d;
+        color: #f2ead8;
+        border: 1px solid #c9a227;
+      }
+      [data-tema='dragon'] .dragon-arte {
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline-end: 4px;
+        inline-size: 140px;
+        opacity: 0.94;
+      }
+      [data-tema='dragon'] .sello {
+        position: absolute;
+        inset-block-start: 52px;
+        inset-inline-end: 16px;
+        inline-size: 38px;
+        block-size: 38px;
+        display: grid;
+        place-items: center;
+        border: 2px solid #c1272d;
+        color: #c1272d;
+        font: 700 11px 'SimSun', serif;
+        transform: rotate(-9deg);
+      }
+      [data-tema='dragon'] .pergamino {
+        position: absolute;
+        inset-block-start: 48px;
+        inset-inline-start: 14px;
+        inline-size: 58px;
+        block-size: 210px;
+        background: rgba(242, 234, 216, 0.06);
+        border-inline-end: 1px solid #c9a227;
+        padding: 8px 6px;
+        color: #c9a227;
+        font-family: 'SimSun', serif;
+        font-size: 11px;
+      }
+      [data-tema='dragon'] .pergamino span {
+        display: block;
+        margin-block-end: 14px;
+        writing-mode: vertical-rl;
+      }
+      [data-tema='dragon'] .perla {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        inline-size: 56px;
+        block-size: 56px;
+        border: 2px solid #c9a227;
+        border-radius: 50%;
+        background: radial-gradient(circle at 34% 28%, #fff8e4, #b99034 70%, #6d5118);
+        box-shadow: 0 0 16px rgba(201, 162, 39, 0.35);
+        font-size: 8px;
+        color: #2b210d;
+      }
+      [data-tema='dragon'] .perla small {
+        position: absolute;
+        inset-block-start: 60px;
+        inline-size: 90px;
+        color: #b8b09d;
+        font-size: 8px;
+        text-align: center;
+      }
+      [data-tema='dragon'] .hilo {
+        position: absolute;
+        inset-block-start: 120px;
+        inset-inline-start: 90px;
+        inline-size: 300px;
+        border-block-start: 1px solid rgba(201, 162, 39, 0.45);
+        transform: rotate(-8deg);
+      }
+
+      /* ── 02 · Observatorio ── */
+      [data-tema='observatorio'] .lienzo {
+        background:
+          radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.5) 0 1px, transparent 2px),
+          radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.35) 0 1px, transparent 2px),
+          radial-gradient(circle at 45% 85%, rgba(255, 255, 255, 0.4) 0 1px, transparent 2px),
+          #0d1b2a;
+        color: #e7edf2;
+        border: 1px solid #c8a45c;
+      }
+      [data-tema='observatorio'] .mini-barra span {
+        border-radius: 50%;
+        border-color: rgba(200, 164, 92, 0.7);
+        color: #9fb6c9;
+      }
+      [data-tema='observatorio'] .mini-barra span.is-activa {
+        background: #c8a45c;
+        border-color: #c8a45c;
+        color: #0d1b2a;
+      }
+      [data-tema='observatorio'] .mini-barra span.is-activa em {
+        color: #0d1b2a;
+      }
+      [data-tema='observatorio'] .titulo {
+        font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+        color: #e7edf2;
+      }
+      [data-tema='observatorio'] .cuerpo {
+        color: #9fb6c9;
+      }
+      [data-tema='observatorio'] .pill {
+        background: transparent;
+        border: 1px solid #c8a45c;
+        color: #e6b566;
+        border-radius: 999px;
+      }
+      [data-tema='observatorio'] .astrolabio {
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline-end: 0;
+        inline-size: 124px;
+      }
+      [data-tema='observatorio'] .coordenadas {
+        position: absolute;
+        inset-block-start: auto;
+        inset-block-end: 8px;
+        inset-inline-start: 14px;
+        font: 9px 'Courier New', monospace;
+        color: #c8a45c;
+      }
+      [data-tema='observatorio'] .estrella.is-activa {
+        outline: 2px solid #e6b566;
+        outline-offset: 3px;
+      }
+      [data-tema='observatorio'] .estrella {
+        position: absolute;
+        inline-size: 42px;
+        block-size: 42px;
+        border: 1px solid #c8a45c;
+        border-radius: 50%;
+        overflow: hidden;
+      }
+      [data-tema='observatorio'] .estrella img,
+      [data-tema='observatorio'] .estrella i {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+      }
+      [data-tema='observatorio'] .estrella i {
+        display: block;
+        background: var(--portada, #345);
+      }
+      [data-tema='observatorio'] .estrella small {
+        position: absolute;
+        inset-block-start: 45px;
+        inset-inline-start: -8px;
+        inline-size: 64px;
+        font: 8px 'Courier New', monospace;
+        color: #9fb6c9;
+        text-align: center;
+      }
+      [data-tema='observatorio'] .cartas {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+
+      /* ── 03 · Bazar nocturno ── */
+      [data-tema='bazar'] .lienzo {
+        background: #1d1b3a;
+        color: #fff5e8;
+        border: 1px solid #ff5d8f;
+      }
+      [data-tema='bazar'] .lienzo::before {
+        content: '';
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline: 0;
+        block-size: 12px;
+        background: repeating-linear-gradient(90deg, #ff5d8f 0 12px, #f2b544 12px 24px);
+      }
+      [data-tema='bazar'] .mini-barra span {
+        border-radius: 10px;
+        border-color: #5fd0a0;
+        color: #5fd0a0;
+      }
+      [data-tema='bazar'] .mini-barra span.is-activa {
+        background: #ff5d8f;
+        border-color: #ff5d8f;
+        color: #1d1b3a;
+      }
+      [data-tema='bazar'] .mini-barra span.is-activa em {
+        color: #1d1b3a;
+      }
+      [data-tema='bazar'] .titulo {
+        font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+        font-weight: 900;
+        font-size: 27px;
+        max-inline-size: 10ch;
+        text-transform: none;
+        color: #fff5e8;
+      }
+      [data-tema='bazar'] .cuerpo {
+        color: #d3c9e6;
+      }
+      [data-tema='bazar'] .pill {
+        border-radius: 999px;
+        background: #f2b544;
+        color: #1d1b3a;
+      }
+      [data-tema='bazar'] .farol {
+        position: absolute;
+        inset-block-start: 18px;
+        inline-size: 26px;
+        block-size: 34px;
+        background: #ff5d8f;
+        border: 2px solid #f2b544;
+        border-radius: 4px 4px 10px 10px;
+        box-shadow: 0 0 22px rgba(255, 93, 143, 0.5);
+      }
+      [data-tema='bazar'] .farol::after {
+        content: '';
+        position: absolute;
+        inset-block-start: -18px;
+        inset-inline-start: 11px;
+        block-size: 18px;
+        border-inline-start: 1px solid #f2b544;
+      }
+      [data-tema='bazar'] .cue {
+        position: absolute;
+        inset-block-end: 10px;
+        inset-inline-start: 14px;
+        padding: 6px 12px;
+        background: #5fd0a0;
+        color: #1d1b3a;
+        font-size: 9px;
+        font-weight: 900;
+        transform: rotate(-2deg);
+      }
+      [data-tema='bazar'] .puesto {
+        position: absolute;
+        inline-size: 84px;
+        padding-block-start: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(242, 181, 68, 0.55);
+      }
+      [data-tema='bazar'] .puesto::before {
+        content: '';
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline: 0;
+        block-size: 10px;
+        background: repeating-linear-gradient(90deg, #ff5d8f 0 8px, #fff5e8 8px 16px);
+      }
+      [data-tema='bazar'] .puesto b {
+        display: block;
+        padding: 5px 6px 4px;
+        font-size: 9px;
+      }
+      [data-tema='bazar'] .puesto .portada {
+        margin: 0 6px 6px;
+        inline-size: 100%;
+        block-size: 46px;
+        border: 0;
+      }
+
+      /* ── 04 · Noir ── */
+      [data-tema='noir'] .lienzo {
+        background:
+          repeating-linear-gradient(105deg, transparent 0 18px, rgba(255, 255, 255, 0.035) 18px 22px),
+          linear-gradient(160deg, #24242a 0 30%, #0e0e10 70%);
+        color: #cfcac3;
+        border: 1px solid #4a4744;
+      }
+      [data-tema='noir'] .mini-barra span {
+        border: 0;
+        border-bottom: 1px solid #5d5854;
+        border-radius: 0;
+        color: #9a948c;
+        font-family: 'Courier New', monospace;
+      }
+      [data-tema='noir'] .mini-barra span.is-activa {
+        background: transparent;
+        border-bottom-color: #8b2020;
+        color: #cfcac3;
+      }
+      [data-tema='noir'] .mini-barra span.is-activa em {
+        color: #cfcac3;
+      }
+      [data-tema='noir'] .titulo {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 34px;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        color: #f0ece4;
+      }
+      [data-tema='noir'] .titulo b {
+        color: #8b2020;
+        font-weight: 400;
+      }
+      [data-tema='noir'] .cuerpo {
+        color: #a7a19a;
+        font-family: 'Courier New', monospace;
+        font-size: 10px;
+      }
+      [data-tema='noir'] .pill {
+        background: transparent;
+        border: 1px solid #cfcac3;
+        color: #f0ece4;
+        font-family: 'Courier New', monospace;
+        border-radius: 0;
+      }
+      [data-tema='noir'] .foco {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-end: 30px;
+        inline-size: 110px;
+        block-size: 100%;
+        background: linear-gradient(180deg, rgba(240, 236, 228, 0.16), transparent 72%);
+        clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+      }
+      [data-tema='noir'] .cartel {
+        position: absolute;
+        inset-block-end: 104px;
+        inset-inline-end: 14px;
+        padding: 6px 10px;
+        border: 1px solid #8b2020;
+        color: #c05050;
+        font: 700 10px 'Courier New', monospace;
+        transform: rotate(4deg);
+      }
+      [data-tema='noir'] .pelicula {
+        position: absolute;
+        inset-block-start: 58px;
+        inset-inline: 12px;
+        block-size: 210px;
+        padding: 10px 14px;
+        background: #050506;
+        border-block: 12px solid #17171a;
+      }
+      [data-tema='noir'] .pelicula::before,
+      [data-tema='noir'] .pelicula::after {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        inline-size: 10px;
+        background: repeating-linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.26) 0 5px,
+          transparent 5px 12px
+        );
+      }
+      [data-tema='noir'] .pelicula::before {
+        inset-inline-start: 0;
+      }
+      [data-tema='noir'] .pelicula::after {
+        inset-inline-end: 0;
+      }
+      [data-tema='noir'] .fotograma {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        inline-size: 88px;
+        margin-inline-start: 8px;
+        color: #cfcac3;
+        font: 8px 'Courier New', monospace;
+      }
+      [data-tema='noir'] .fotograma .portada {
+        inline-size: 70px;
+        block-size: 52px;
+        border: 0;
+        filter: grayscale(1) contrast(1.15);
+      }
+      [data-tema='noir'] .fotograma.is-activo .portada {
+        outline: 2px solid #8b2020;
+      }
+
+      @media (max-width: 1100px) {
+        .galeria {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 620px) {
+        body {
+          padding: 24px 14px 44px;
+        }
+        .vistas {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="cabecera">
+      <p class="kicker">Sakura Music · taller de temas</p>
+      <h1>Cuatro caminos nuevos</h1>
+      <p class="intro">
+        Conceptos para crear skins desde cero. Ninguno reutiliza el tamagotchi, el gabinete arcade,
+        el fanzine ni el herbario actuales: cambian la paleta, la letra y sobre todo la estructura del
+        Inicio y de la biblioteca. Son mockups estáticos: sirven para elegir dirección antes de
+        ejecutar <code>npm run skin:nueva</code>.
+      </p>
+    </header>
+
+    <main class="galeria">
+      <section class="concepto" data-tema="dragon">
+        <div class="concepto-cab">
+          <span class="numero">01</span>
+          <div>
+            <h2>Dragón chino</h2>
+            <p>Tinta, cinabrio y oro. Un dragón que envuelve la interfaz.</p>
+          </div>
+          <div class="swatches">
+            <i style="background:#111413"></i><i style="background:#c1272d"></i>
+            <i style="background:#c9a227"></i><i style="background:#2f6b5d"></i>
+          </div>
+        </div>
+        <div class="vistas">
+          <figure class="vista">
+            <figcaption>Inicio</figcaption>
+            <div class="lienzo">
+              <div class="mini-barra"><b>龍 · SAKURA</b><span class="is-activa"><em>Inicio</em></span><span>Biblioteca</span><span>Buscar</span></div>
+              <h3 class="titulo">La música se eleva como el <b>dragón</b>.</h3>
+              <p class="cuerpo">Cada disco es una perla guardada por el dragón. Desenrolla el pergamino para encontrarla.</p>
+              <span class="pill">Abrir el pergamino</span>
+              <div class="sello">龍</div>
+              <svg class="dragon-arte" viewBox="0 0 220 220" role="img" aria-label="Dragón chino dibujado con trazo de tinta">
+                <g fill="none" stroke="#c9a227" stroke-width="2.4" stroke-linecap="round">
+                  <path d="M30 186c50 12 96-14 98-58 2-38-28-59-52-45-19 11-11 40 14 36 20-3 21-28 7-40" />
+                  <path d="M92 90c-6-22 14-42 40-34 22 7 22 34 3 44-16 8-30-4-27-18 2-10 12-13 19-8" />
+                  <path d="M140 80c20-8 36-2 46 12m-46-12c6-14 22-22 36-18" />
+                </g>
+                <g fill="#c1272d" stroke="#c9a227" stroke-width="1.6">
+                  <circle cx="156" cy="72" r="5" />
+                  <path d="M150 60l-14-10 18 4 4-16 5 17 17-6-13 12 12 9-18-2Z" />
+                </g>
+                <g fill="#2f6b5d" stroke="#c9a227" stroke-width="1.4">
+                  <path d="M60 150c-18-4-28-18-24-32 16 4 27 16 24 32Z" />
+                  <path d="M104 176c-14 10-32 8-41-3 13-9 30-10 41 3Z" />
+                </g>
+                <g fill="none" stroke="#f2ead8" stroke-width="1" opacity=".55">
+                  <path d="M22 40c18-10 32-6 40 4m-30 8c20-8 34-2 42 10" />
+                  <path d="M172 156c18-8 32-4 40 6m-30 8c18-6 30 0 36 10" />
+                </g>
+              </svg>
+            </div>
+          </figure>
+          <figure class="vista">
+            <figcaption>Biblioteca</figcaption>
+            <div class="lienzo">
+              <div class="mini-barra"><b>龍 · ÍNDICE</b><span>Todas</span><span class="is-activa"><em>Álbumes</em></span><span>Carpetas</span></div>
+              <div class="pergamino">
+                <span>卷之一</span><span>卷之二</span><span>卷之三</span>
+              </div>
+              <div class="hilo"></div>
+              <div class="perla" style="inset-block-start:96px; inset-inline-start:96px; --portada:#8e6bb8">01<small>Nube de jazz</small></div>
+              <div class="perla" style="inset-block-start:130px; inset-inline-start:188px; --portada:#2b5876">02<small>Perla de seda</small></div>
+              <div class="perla" style="inset-block-start:210px; inset-inline-start:120px; --portada:#d4af37">03<small>Cola del dragón</small></div>
+              <div class="sello">藏</div>
+            </div>
+          </figure>
+        </div>
+        <p class="nota"><strong>Estructura:</strong> pergamino vertical a la izquierda y perlas sobre un hilo de oro a la derecha; la pista activa brilla. La barra es una sola línea de sellos, sin rail lateral.</p>
+      </section>
+
+      <section class="concepto" data-tema="observatorio">
+        <div class="concepto-cab">
+          <span class="numero">02</span>
+          <div>
+            <h2>Observatorio</h2>
+            <p>Latón, carta estelar y coordenadas. La biblioteca es una constelación.</p>
+          </div>
+          <div class="swatches">
+            <i style="background:#0d1b2a"></i><i style="background:#c8a45c"></i>
+            <i style="background:#9fb6c9"></i><i style="background:#e6b566"></i>
+          </div>
+        </div>
+        <div class="vistas">
+          <figure class="vista">
+            <figcaption>Inicio</figcaption>
+            <div class="lienzo">
+              <div class="mini-barra"><b>◎ SAKURA</b><span class="is-activa"><em>Inicio</em></span><span>Cartas</span><span>Buscar</span></div>
+              <h3 class="titulo">Cada pista, su coordenada.</h3>
+              <p class="cuerpo">Un observatorio de música: gira el astrolabio para localizar una canción en el cielo.</p>
+              <span class="pill">Abrir el catálogo</span>
+              <div class="coordenadas">25° 42' N · 140° 12' E</div>
+              <svg class="astrolabio" viewBox="0 0 200 200" role="img" aria-label="Astrolabio de latón con estrellas">
+                <g fill="none" stroke="#c8a45c" stroke-width="1.6">
+                  <circle cx="100" cy="100" r="76" /><circle cx="100" cy="100" r="54" />
+                  <circle cx="100" cy="100" r="28" /><path d="M100 14v172M14 100h172" />
+                  <path d="M46 46l108 108M154 46L46 154" opacity=".5" />
+                </g>
+                <g fill="#e6b566"><circle cx="100" cy="24" r="3" /><circle cx="170" cy="100" r="2.5" /><circle cx="100" cy="176" r="2.5" /><circle cx="46" cy="62" r="2" /></g>
+                <circle cx="100" cy="100" r="9" fill="#0d1b2a" stroke="#e6b566" stroke-width="2" />
+              </svg>
+            </div>
+          </figure>
+          <figure class="vista">
+            <figcaption>Biblioteca</figcaption>
+            <div class="lienzo">
+              <div class="mini-barra"><b>◎ CARTA CELESTE</b><span>Estrellas</span><span class="is-activa"><em>Constelaciones</em></span></div>
+              <svg class="cartas" viewBox="0 0 254 310" preserveAspectRatio="none" aria-hidden="true">
+                <g stroke="#c8a45c" stroke-width="1" opacity=".7" fill="none">
+                  <path d="M63 117 L137 81 L205 155" />
+                  <path d="M137 81 L107 196 L191 245" />
+                </g>
+              </svg>
+              <div class="estrella" style="inset-block-start:96px; inset-inline-start:42px; --portada:#8e6bb8"><i></i><small>α · Pista 0</small></div>
+              <div class="estrella" style="inset-block-start:60px; inset-inline-start:116px; --portada:#2b5876"><i></i><small>β · Pista 1</small></div>
+              <div class="estrella is-activa" style="inset-block-start:134px; inset-inline-start:184px; --portada:#d4af37"><i></i><small>γ · Pista 2</small></div>
+              <div class="estrella" style="inset-block-start:175px; inset-inline-start:86px; --portada:#3f7d5a"><i></i><small>δ · Pista 3</small></div>
+              <div class="estrella" style="inset-block-start:224px; inset-inline-start:170px; --portada:#8e4b8e"><i></i><small>ε · Pista 4</small></div>
+            </div>
+          </figure>
+        </div>
+        <p class="nota"><strong>Estructura:</strong> nodos con carátula unidos por líneas de constelación; la pista activa se marca con un anillo de latón. Navegación circular, sin barra lateral.</p>
+      </section>
+
+      <section class="concepto" data-tema="bazar">
+        <div class="concepto-cab">
+          <span class="numero">03</span>
+          <div>
+            <h2>Bazar nocturno</h2>
+            <p>Toldos a rayas, farolillos y letreros. Cada álbum es un puesto.</p>
+          </div>
+          <div class="swatches">
+            <i style="background:#1d1b3a"></i><i style="background:#ff5d8f"></i>
+            <i style="background:#f2b544"></i><i style="background:#5fd0a0"></i>
+          </div>
+        </div>
+        <div class="vistas">
+          <figure class="vista">
+            <figcaption>Inicio</figcaption>
+            <div class="lienzo">
+              <div class="mini-barra"><b>◈ SAKURA</b><span class="is-activa"><em>Puestos</em></span><span>Colgados</span><span>Buscar</span></div>
+              <h3 class="titulo">La música se vende en puestos de noche.</h3>
+              <p class="cuerpo">Entra al bazar: cada género tiene su toldo y cada canción, su etiqueta colgada.</p>
+              <span class="pill">Entrar al bazar</span>
+              <div class="farol" style="inset-inline-start:262px"></div>
+              <div class="farol" style="inset-inline-start:330px; transform:scale(.8)"></div>
+              <div class="cue">Abierto hasta tarde</div>
+            </div>
+          </figure>
+          <figure class="vista">
+            <figcaption>Biblioteca</figcaption>
+            <div class="lienzo">
+              <div class="mini-barra"><b>◈ PUESTOS</b><span>Todos</span><span class="is-activa"><em>Géneros</em></span></div>
+              <div class="puesto" style="inset-block-start:60px; inset-inline-start:12px">
+                <b>Jazz & humo</b><span class="portada" style="--portada:#8e6bb8">♪</span>
+              </div>
+              <div class="puesto" style="inset-block-start:60px; inset-inline-start:100px">
+                <b>Seda y cúrcuma</b><span class="portada" style="--portada:#d4af37">♪</span>
+              </div>
+              <div class="puesto" style="inset-block-start:60px; inset-inline-start:188px">
+                <b>Menta fría</b><span class="portada" style="--portada:#3f7d5a">♪</span>
+              </div>
+              <div class="cue">6 canciones · 3 puestos</div>
+            </div>
+          </figure>
+        </div>
+        <p class="nota"><strong>Estructura:</strong> estantería de puestos con toldo rayado; las portadas cuelgan como mercancía. Navegación en forma de letrero luminoso, sin rail lateral.</p>
+      </section>
+
+      <section class="concepto" data-tema="noir">
+        <div class="concepto-cab">
+          <span class="numero">04</span>
+          <div>
+            <h2>Noir</h2>
+            <p>Cine negro, persianas y película. La biblioteca es una tira de fotogramas.</p>
+          </div>
+          <div class="swatches">
+            <i style="background:#0e0e10"></i><i style="background:#cfcac3"></i>
+            <i style="background:#8b2020"></i><i style="background:#4a4744"></i>
+          </div>
+        </div>
+        <div class="vistas">
+          <figure class="vista">
+            <figcaption>Inicio</figcaption>
+            <div class="lienzo">
+              <div class="mini-barra"><b>▣ SAKURA</b><span class="is-activa"><em>Expediente</em></span><span>Filmoteca</span><span>Buscar</span></div>
+              <h3 class="titulo">Una canción es un <b>testigo</b>.</h3>
+              <p class="cuerpo">Abre el expediente: la luz entra sesgada y cada pista guarda su propia historia.</p>
+              <span class="pill">Abrir expediente</span>
+              <div class="foco"></div>
+              <div class="cartel">CASO 014 · 03:20</div>
+            </div>
+          </figure>
+          <figure class="vista">
+            <figcaption>Biblioteca</figcaption>
+            <div class="lienzo">
+              <div class="mini-barra"><b>▣ FILMOTECA</b><span>Reel 01</span><span class="is-activa"><em>Reel 02</em></span></div>
+              <div class="pelicula">
+                <span class="fotograma is-activo"><span class="portada" style="--portada:#8e6bb8">01</span>Pista 0</span>
+                <span class="fotograma"><span class="portada" style="--portada:#2b5876">02</span>Pista 1</span>
+                <span class="fotograma"><span class="portada" style="--portada:#d4af37">03</span>Pista 2</span>
+                <span class="fotograma"><span class="portada" style="--portada:#3f7d5a">04</span>Pista 3</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+        <p class="nota"><strong>Estructura:</strong> tira de película desplazable con taladros laterales y fotogramas en blanco y negro; la pista activa lleva borde rojo. Navegación typewriter, sin rail lateral.</p>
+      </section>
+    </main>
+
+    <footer>
+      Mockups locales sin dependencias ni recursos externos. Los ids propuestos para el generador serían
+      <code>dragon</code>, <code>observatorio</code>, <code>bazar</code> y <code>noir</code>. Ninguno está en el catálogo actual ni entre los 18 temas retirados.
+    </footer>
+  </body>
+</html>

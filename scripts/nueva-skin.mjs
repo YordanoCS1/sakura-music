@@ -73,7 +73,9 @@ try {
   process.exit(1);
 }
 
-console.log(`Skin "${id}" creada y registrada en ${ARCHIVOS_DE_PROYECTO.length} archivos.`);
+console.log(
+  `Skin "${id}" creada y registrada en ${ARCHIVOS_DE_PROYECTO.length} archivos del proyecto.`,
+);
 console.log(`Ahora diseñá Home.tsx, Library.tsx y ${id}.css dentro de ${destino}.`);
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -212,14 +214,21 @@ function registrarEnArchivos() {
     ),
   );
 
-  // 2. Registro: import y entrada en SKINS, antes de su `};` de cierre.
+  // 2. Registro: import antes de la importación compartida (siempre la última
+  //    línea de imports de skins) y entrada en SKINS antes de su `};` de
+  //    cierre. No se ancla a `zine`: desde que hay más skins, zine no es la última.
   parchear('src/modules/themes/registry.ts', (s) =>
     reemplazar(
-      s,
-      /(import zine from '\.\/skins\/zine';\n)/,
-      (_, linea) => `${linea}import skin_${pascal} from './skins/${id}';\n`,
-      "import zine from './skins/zine'",
-    ).replace(/(  zine,\n)(};)/, `$1  '${id}': skin_${pascal},\n$2`),
+      reemplazar(
+        s,
+        /(import '\.\/skins\/_compartido';\n)/,
+        (_, linea) => `import skin_${pascal} from './skins/${id}';\n${linea}`,
+        "import './skins/_compartido'",
+      ),
+      /(export const SKINS: Partial<Record<ThemeMode, ThemeSkin>> = \{[^}]*)(\};)/,
+      (_, cuerpo, cierre) => `${cuerpo}  '${id}': skin_${pascal},\n${cierre}`,
+      'objeto SKINS',
+    ),
   );
 
   // 3. Catálogo: temas con vistas propias, entrada visible y glow.

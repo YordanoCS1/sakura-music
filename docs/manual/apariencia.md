@@ -1,10 +1,12 @@
 # Apariencia
 
-Sakura Music 2.0 ofrece **3 temas visuales, todos propios con estructura
+Sakura Music 2.0 ofrece **6 temas visuales, todos propios con estructura
 completa**: ningún tema oficial es genérico. Seleccione el que desee en **Ajustes →
 Diseño Visual**; el cambio es inmediato y se recuerda al reabrir la app.
 
-Cada tema tiene también una **barra superior y un reproductor propios**: Kawaii los dibuja como un dispositivo redondeado, Arcade como una máquina de neón y Zine como un fanzine de recortes con sombras duras.
+Cada tema tiene también una **barra superior y un reproductor propios**: Kawaii los dibuja como un dispositivo redondeado, Arcade como una máquina de neón, Zine como un fanzine de recortes con sombras duras, Herbario como una ficha de campo con reglas finas y sello rojo, Dragón chino como un pergamino oscuro con trazo de tinta y aros de latón, y Observatorio como un panel azul con medidores circulares de bronce.
+
+La navegación no comparte estructura: Kawaii mantiene el **rail lateral** del dispositivo, Arcade usa una **cubierta de botones** horizontal bajo la marquesina, Zine una **tira de recortes pegados** ligeramente girados, Herbario una **ficha de índice** con solapas y reglas finas, Dragón chino una **línea de sellos** con tipografía CJK y Observatorio **nodos redondeados** sobre fondo azul profundo. Sólo Kawaii tiene barra lateral; los demás aprovechan todo el ancho para el contenido.
 
 ## El tema por defecto: Estudio
 
@@ -12,7 +14,7 @@ Cada tema tiene también una **barra superior y un reproductor propios**: Kawaii
 |---|---|
 | **Estudio** (`space`) | **Consola de mezcla y medidores VU**: grafito, ámbar y verde LED sobre tipografía monospace. Antes se llamaba M3 Zen y era el tema genérico; hoy tiene identidad propia. |
 
-## Los otros 18 temas propios
+## Histórico: los otros 18 temas propios
 
 Cada uno de estos dieciocho tiene **Home, biblioteca, cabecera, Buscar, Cola,
 ajustes, diálogos y transiciones propios**, igual que Estudio: no se limitan a
@@ -42,6 +44,9 @@ que la app funciona sin red y el tema se puede recolorear con tokens.
 | **Kawaii** | Reproductor-tamagotchi: cada pista es una criatura. El Home muestra una concha rosa, una pantalla LCD y los botones A/B/C que cambian su ánimo; la biblioteca muestra un vivero de cápsulas con caras LCD y un panel de cuidados A/B/C. |
 | **Kawaii Arcade** | Máquina de jugar con marquesina, mueble arcade y botón Play. La biblioteca es una consola con pantalla CRT y cartuchos que se filtran por estilo. |
 | **Zine Pastel** | Fanzine de recortes: cinta de noticias, tipografía gigante, sombras duras y collage de viñetas pegadas con cinta. La biblioteca trae portada, índice y recortes girados. |
+| **Herbario** | Herbario sonoro: el Inicio muestra una ficha de campo con una rama prensada en SVG y un sello de tinta roja. La biblioteca ordena los pliegos en cajones por la primera letra del título; cada pliego lleva su portada como muestra y la pista activa se marca con un sello «En estudio». |
+| **Dragón chino** | Tinta, cinabrio y oro sobre fondo negro. El Inicio es un pergamino vertical (卷之一/二/三) con una perla que enmarca la portada y un dragón de trazo de tinta; la navegación es una línea de sellos CJK (龍, 卷, 珠). La biblioteca es un muro de tinta con una viga de oro: cada pista pende de la cuerda por su cordón de cinabrio como un rollo de papel deshilachado, con su sello rojo de numeral chino (壹, 貳, 參…) sobre la portada y el sello 正在播 en la activa; las carpetas son rollos sin desplegar con su perla. Usa tipografía CJK (`SimSun`/`Songti SC`) para los glifos. |
+| **Observatorio** | Latón y carta estelar sobre azul profundo. El Inicio muestra un astrolabio de bronce, coordenadas y una perla con anillo dorado; la navegación son nodos redondeados. La biblioteca es una mesa de mapa celeste: las pistas son cartas estelares en grandes anillos de latón, escalonadas en zigzag, con la letra griega grabada en el aro y una guía que baja hasta el cintillo con sus datos; la activa se enciende con anillo dorado y halo. Las carpetas forman el índice de constelaciones en fichas circulares. Tipografía serif local con detalles en monospace. |
 | **Manga** | Viñetas, tinta y screentone. Papel `#fbfaf7`, tinta `#101010` y un acento rojo `#d62828`. El Inicio es una portada de revista (`第 01 話`, globo de diálogo, sello 開 y línea de tiempo) y la biblioteca son páginas de viñetas con tramado halftone, globo con el título, tag **GO!** y carátulas en blanco y negro. La cabecera es negra con el glifo 漫 y la navegación lleva kanji sobre cuadrado rojo; también tiene estilo propio en Ajustes, panel "Ahora suena", playlists, paleta ⌘K, modales de metadatos, splash y transición de página `t-manga`. |
 | **Sakura** | Réplica de la skin *Woodland Illustration*: barra de búsqueda, bloque *Bloom* a la izquierda, cerezo con librero a la derecha, cinco categorías enmarcadas y tarjetas de pistas. Incluye búsqueda local y filtro por sección. Sin fotografía. |
 | **Loto Imperial** | Tríptico de seda carmesí y oro: aletas laterales con kanji 蓮, rollos con varillas doradas y sellos. |
@@ -49,13 +54,18 @@ que la app funciona sin red y el tema se puede recolorear con tokens.
 | **Tocadiscos 3D** | Estantería analógica: fundas inclinadas, discos que asoman al pasar el mouse, etiqueta *● SONANDO* y plato giratorio con la pista activa. |
 | **Karesansui** | Jardín zen: arena rastrillada, piedras de paso de bordes orgánicos y una roca mayor al fondo. |
 
-Kawaii, Arcade y Zine usan titulares con **Fraunces Variable**, igual que los tres temas presentados antes:, una fuente
-serif local de peso variable incluida en la app (sin conexión). Sus tonos de
+Kawaii, Arcade y Zine usan titulares con **Fraunces Variable**, una fuente
+serif local de peso variable incluida en la app (sin conexión). Herbario usa en
+cambio **Palatino Linotype** para sus fichas, con el cuerpo en la tipografía del
+sistema. Dragón chino recurre a la tipografía CJK del sistema (`SimSun` en
+Windows, `Songti SC` en macOS, `Noto Serif CJK SC` en Linux) para sus glifos
+龍 y 卷, y Observatorio combina una serif local con detalles en monospace para
+las coordenadas. Sus tonos de
 hover y estado activo se derivan en OKLCH desde el color de acento de cada tema,
 para que la paleta sea coherente sin valores escritos a mano.
 
 También puede crear los tuyos con el **generador de temas**: elegís un
-arquetipo entre los 3 propios (Estudio, Manga y los cinco nuevos también están disponibles), ajustás colores
+arquetipo entre los 6 propios, ajustás colores
 y el CSS se inyecta en runtime sin tocar archivos del proyecto. Los temas
 generados se guardan en `localStorage` (`sakura_temas_personalizados`) y aparecen
 en el selector.
@@ -149,20 +159,20 @@ En la **vista genérica**, hoy reservada como fallback para temas importados,
 | **Luz (Glow)** | Portadas con resplandor ambiental |
 | **Portadas** | Galería de carátulas |
 
-La vista se persiste en `sakura_view_mode`. En los **3 temas propios** no hay
+La vista se persiste en `sakura_view_mode`. En los **6 temas propios** no hay
 switcher de nueve vistas: cada tema dibuja su propia biblioteca estructural (en
 Estudio, canales con fader y VU), con Home, cabecera, Buscar, Cola, ajustes y
 diálogos a juego.
 
 ## Qué cambia y qué no
 
-Con 3 temas, al cambiar de tema cambian la paleta, la tipografía, los componentes
+Con 6 temas, al cambiar de tema cambian la paleta, la tipografía, los componentes
 y —en todos los oficiales— la estructura completa de cada pantalla. Aun así:
 
 | Sí | No |
 |---|---|
 | La paleta, la tipografía y el estilo de navegación, tarjetas y reproductor | Su música, etiquetas y portadas |
-| El layout de la biblioteca (vista propia en los 14 oficiales; 9 vistas genéricas sólo en importados) | Los atajos y controles |
+| El layout de la biblioteca (vista propia en los 6 oficiales; 9 vistas genéricas sólo en importados) | Los atajos y controles |
 | El tamaño/orientación del reproductor (flotante, fijo o mini) y los efectos (opcionales) | La lógica de descargas o escaneo |
 
 ## Problemas frecuentes
@@ -173,7 +183,7 @@ y —en todos los oficiales— la estructura completa de cada pantalla. Aun así
 | La preferencia no se guarda | `localStorage` bloqueado por el WebView | Limpiá los datos del sitio en WebView2 y vuelva a elegir |
 | Las partículas no aparecen | Están apagadas en Ajustes | Activá **Efectos atmosféricos de partículas** |
 | Texto poco legible en algún modal | Superficie heredada de estilos viejos | Reportalo: los modales nuevos usan las superficies claras del tema activo |
-| Un tema no cambia la estructura | Está usando un tema importado, que cae en la vista genérica | Seleccione uno de los 3 temas oficiales: todos traen Home, biblioteca y diálogos propios, incluido Estudio (`space`) |
+| Un tema no cambia la estructura | Está usando un tema importado, que cae en la vista genérica | Seleccione uno de los 6 temas oficiales: todos traen Home, biblioteca y diálogos propios |
 
 Más en [problemas.md](problemas.md) y en [../nuevas-funciones.md](../nuevas-funciones.md).
 

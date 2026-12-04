@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react';
-import { ChevronLeft, Folder, FolderOpen, Layers, Pencil, Trash2 } from 'lucide-react';
-import type { FolderExplorerData, ScannedTrack, ThemeMode } from '../types';
+import { ChevronLeft, FolderOpen, Layers, Pencil, Trash2 } from 'lucide-react';
+import type { CarpetaDeBiblioteca, FolderExplorerData, ScannedTrack, ThemeMode } from '../types';
 import EmptyState from './EmptyState';
 import { skinDe } from '../modules/themes/registry';
 
@@ -96,29 +96,12 @@ export default function ThemeLibrary({
 
   const total = vistaTracks.length;
 
-  const etiquetasCarpetas: Partial<Record<ThemeMode, string>> = {
-    kawaii: 'Criaturas',
-    arcade: 'Cartuchos',
-    zine: 'Recortes',
-  };
-
-  const subcarpetas = folderExplorerData.subfolders.slice(0, 12);
-  const selectorCarpetas = subcarpetas.length > 0 && (
-    <div className={`theme-folders tema-${theme}`}>
-      <span className="theme-folders-label">{etiquetasCarpetas[theme] ?? 'Carpetas'}</span>
-      {subcarpetas.map((carpeta) => (
-        <button
-          key={carpeta.relativePath}
-          type="button"
-          onClick={() => onNavigateIntoFolder(carpeta.name)}
-        >
-          <Folder className="w-3.5 h-3.5" />
-          {carpeta.name}
-          <small>{carpeta.trackCount}</small>
-        </button>
-      ))}
-    </div>
-  );
+  const carpetas: CarpetaDeBiblioteca[] = folderExplorerData.subfolders.map((carpeta) => ({
+    name: carpeta.name,
+    relativePath: carpeta.relativePath,
+    trackCount: carpeta.trackCount,
+    coverUrl: carpeta.sampleCoverUrl,
+  }));
 
   const vacio = (
     <EmptyState
@@ -177,7 +160,8 @@ export default function ThemeLibrary({
       activeTrack={activeTrack}
       getCoverSrc={getCoverSrc}
       navCarpetas={navCarpetas}
-      selectorCarpetas={selectorCarpetas}
+      carpetas={carpetas}
+      onAbrirCarpeta={onNavigateIntoFolder}
       vacio={vacio}
       acciones={acciones}
       portadaDe={portadaDe}

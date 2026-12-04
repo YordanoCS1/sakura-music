@@ -936,3 +936,80 @@ html[data-theme-transition='kawaii'] #theme-panel.panel-enter {
   gap: 6px;
   margin-block-start: 10px;
 }
+
+/* ── Nidos: las carpetas como criaturas en su cuna ── */
+.tama-nidos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-block-end: 18px;
+  padding: 12px 16px;
+  border: 2px dashed #ffb3d1;
+  border-radius: 22px;
+  background: rgba(255, 234, 244, 0.65);
+}
+
+.tama-nidos-titulo {
+  color: #e5547e;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.18em;
+}
+
+.tama-nidos-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tama-nido {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 6px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #fffaf6;
+  color: #35293d;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(229, 84, 126, 0.18);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.tama-nido:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 rgba(229, 84, 126, 0.28);
+}
+
+.tama-nido-aro {
+  display: grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff, #ffd1e8);
+  font-size: 15px;
+  overflow: hidden;
+}
+
+.tama-nido-aro img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.tama-nido-nombre {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.tama-nido small {
+  color: #9a6a7d;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+}

@@ -15,7 +15,7 @@ export interface TemaPersonalizado {
 
 const CLAVE = 'sakura_temas_personalizados';
 
-const ARQUETIPOS: Arquetipo[] = ['kawaii', 'arcade', 'zine'];
+const ARQUETIPOS: Arquetipo[] = ['kawaii', 'arcade', 'zine', 'herbario', 'dragon', 'observatorio'];
 
 function esValido(dato: unknown): dato is TemaPersonalizado {
   if (!dato || typeof dato !== 'object') return false;
@@ -53,7 +53,14 @@ export function borrarTemaPersonalizado(id: string): TemaPersonalizado[] {
   return lista;
 }
 
-const TEMAS_OFICIALES: ThemeMode[] = ['kawaii', 'arcade', 'zine'];
+const TEMAS_OFICIALES: ThemeMode[] = [
+  'kawaii',
+  'arcade',
+  'zine',
+  'herbario',
+  'dragon' as ThemeMode,
+  'observatorio' as ThemeMode,
+];
 
 export function baseDelTema(id: string, temas = temasPersonalizados()): ThemeMode {
   const encontrado = temas.find((tema) => tema.id === id)?.base;

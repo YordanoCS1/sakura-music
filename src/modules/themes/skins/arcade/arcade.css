@@ -243,11 +243,124 @@
   margin: 6px 0 0;
 }
 
+.app-shell[data-skin='arcade'] .arcade-lib-cabecera .theme-library-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+.app-shell[data-skin='arcade'] .arcade-lib-cabecera .theme-library-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 2px solid #4de8ff;
+  border-radius: 8px;
+  background: #2a1840;
+  color: #4de8ff;
+  font:
+    700 11px 'JetBrains Mono',
+    monospace;
+  cursor: pointer;
+}
+.app-shell[data-skin='arcade'] .arcade-lib-cabecera .theme-library-nav button.is-active {
+  border-color: #d6ff5c;
+  background: #ff3d9a;
+  color: #14100f;
+}
+.app-shell[data-skin='arcade'] .arcade-lib-cabecera .theme-library-nav button:disabled {
+  opacity: 0.45;
+}
+
 .arcade-lib-count {
   font:
     11px 'JetBrains Mono',
     monospace;
   color: #4de8ff;
+}
+
+/* Carpetas como una estantería de cartuchos inclinados. */
+.arcade-carpetas {
+  margin-block-end: 18px;
+  padding: 10px 14px 12px;
+  border: 2px solid #4de8ff;
+  border-radius: 10px;
+  background: #1d1129;
+  box-shadow: 4px 4px 0 #ff3d9a;
+}
+
+.arcade-carpetas-label {
+  display: block;
+  margin-block-end: 8px;
+  color: #d6ff5c;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 1px;
+}
+
+.arcade-carpetas-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.arcade-carpeta {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 9px;
+  align-items: center;
+  padding: 5px 12px 5px 6px;
+  border: 2px solid #4de8ff;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #2a1840, #1d1129);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.arcade-carpeta:hover {
+  border-color: #d6ff5c;
+  background: #3d2259;
+}
+
+.arcade-carpeta-tapa {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 34px;
+  border: 1px solid #d6ff5c;
+  border-radius: 3px;
+  background: #120a20;
+  color: #d6ff5c;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.arcade-carpeta-tapa img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.arcade-carpeta-nombre {
+  color: #d6ff5c;
+  font:
+    700 12px 'JetBrains Mono',
+    monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arcade-carpeta small {
+  color: #4de8ff;
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.5px;
 }
 
 .arcade-biblioteca {

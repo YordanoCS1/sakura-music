@@ -26,6 +26,9 @@ const GLIFOS: Partial<Record<ThemeMode, string>> = {
   kawaii: '♡',
   arcade: '★',
   zine: '✦',
+  herbario: '❧',
+  dragon: '龍',
+  observatorio: '◎',
 };
 
 /**

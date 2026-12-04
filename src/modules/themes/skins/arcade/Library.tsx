@@ -5,8 +5,10 @@ export default function ArcadeLibrary({
   vistaTracks,
   total,
   activeTrack,
+  getCoverSrc,
   navCarpetas,
-  selectorCarpetas,
+  carpetas,
+  onAbrirCarpeta,
   vacio,
   acciones,
   portadaDe,
@@ -28,7 +30,31 @@ export default function ArcadeLibrary({
         {navCarpetas}
         <span className="arcade-lib-count">1UP · {total} CARTUCHOS</span>
       </header>
-      {selectorCarpetas}
+      {carpetas.length > 0 && (
+        <div className="arcade-carpetas" role="group" aria-label="Cartuchos por carpeta">
+          <span className="arcade-carpetas-label">▸ CARPETAS · {carpetas.length}</span>
+          <div className="arcade-carpetas-fila">
+            {carpetas.map((carpeta) => (
+              <button
+                key={carpeta.relativePath}
+                type="button"
+                className="arcade-carpeta"
+                onClick={() => onAbrirCarpeta(carpeta.name)}
+              >
+                <span className="arcade-carpeta-tapa">
+                  {carpeta.coverUrl ? (
+                    <img src={getCoverSrc(carpeta.coverUrl)} alt="" loading="lazy" />
+                  ) : (
+                    <span aria-hidden="true">▣</span>
+                  )}
+                </span>
+                <span className="arcade-carpeta-nombre">{carpeta.name}</span>
+                <small>{carpeta.trackCount} TEMA·S</small>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {vistaTracks.length === 0 ? (
         vacio
       ) : (

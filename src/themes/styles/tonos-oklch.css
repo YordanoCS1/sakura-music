@@ -2,15 +2,27 @@
    No editar a mano: los tonos se derivan en OKLCH desde el acento de cada tema. */
 :root {
   --kawaii-base: #e5547e;
-  --kawaii-hover: #ff8fa8;
-  --kawaii-activo: #b23b60;
-  --kawaii-suave: #ffe4ec;
+  --kawaii-hover: #ff7ba2;
+  --kawaii-activo: #bb2a5b;
+  --kawaii-suave: #ffe5eb;
   --arcade-base: #ff3d9a;
-  --arcade-hover: #ff79bc;
-  --arcade-activo: #c41068;
-  --arcade-suave: #ffe0ef;
+  --arcade-hover: #ff6ac0;
+  --arcade-activo: #d30076;
+  --arcade-suave: #ffe5ef;
   --zine-base: #ff2e88;
-  --zine-hover: #ff72ac;
-  --zine-activo: #c01063;
-  --zine-suave: #ffe0ed;
+  --zine-hover: #ff60ad;
+  --zine-activo: #d20065;
+  --zine-suave: #ffe5ed;
+  --herbario-base: #3f6b52;
+  --herbario-hover: #628f74;
+  --herbario-activo: #1d4932;
+  --herbario-suave: #dcf6e6;
+  --dragon-base: #c9a227;
+  --dragon-hover: #f0c857;
+  --dragon-activo: #a37d00;
+  --dragon-suave: #f8eed5;
+  --observatorio-base: #c8a45c;
+  --observatorio-hover: #efca82;
+  --observatorio-activo: #a27f36;
+  --observatorio-suave: #faedd5;
 }

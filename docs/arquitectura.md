@@ -75,7 +75,7 @@ flowchart TB
 | Capa | Responsabilidad | No debe |
 |---|---|---|
 | `src/App.tsx` | Seis pestañas (`AppTab`), reproductor, editor, cola, temas. Lee `localStorage` para preferencias. | Leer tags ni lanzar `yt-dlp` directamente |
-| Componentes `src/components/` | `NowPlayingPanel` (Detalles/Letras/Álbum/Artista), `PlaylistsPanel`, `CommandPalette` (⌘K), `UndoToast`, `SystemPanel`, `VirtualizedGrid`; `ThemeLibrary`/`ThemeHome`/`ThemeNav` para los 3 temas propios. | Hablar directo con Rust: todo pasa por `invoke`/eventos |
+| Componentes `src/components/` | `NowPlayingPanel` (Detalles/Letras/Álbum/Artista), `PlaylistsPanel`, `CommandPalette` (⌘K), `UndoToast`, `SystemPanel`, `VirtualizedGrid`; `ThemeLibrary`/`ThemeHome`/`ThemeNav` para los 6 temas propios. | Hablar directo con Rust: todo pasa por `invoke`/eventos |
 | `lib.rs` | Registrar los 56 comandos propios, inicializar carpeta de datos, autorizar carpetas en el scope `asset:`, cancelar descargas al salir. | Contener lógica de parsing o pesos |
 | `catalog.rs` | Consultar iTunes, Deezer y MusicBrainz (con portadas de Cover Art Archive) vía `reqwest`, con User-Agent propio, y exponer 3 comandos Tauri. | Hacer `fetch` desde el frontend (CORS/User-Agent) ni pintar UI |
 | `validacion.rs` | Validar en la frontera IPC (longitudes, caracteres de control, rutas y lotes) y exigir scope canónico para escrituras. | Confiar en lo que manda el frontend |
@@ -89,8 +89,9 @@ flowchart TB
 > Nota: las vistas genéricas viven en `LibraryTab.tsx` (9 vistas) y usan
 > `VirtualizedGrid` con `content-visibility` condicional en bibliotecas de más
 > de 60 pistas, pero hoy son sólo fallback para temas importados: ningún tema
-> oficial las usa. Los 3 temas propios, incluidos Estudio (`space`) y los cinco nuevos, tienen
-> `ThemeLibrary`/`ThemeHome`/`ThemeNav` y sus propios diálogos, iconos y splash.
+> oficial las usa. Los 6 temas propios registrados como skins —Kawaii, Arcade,
+> Zine, Herbario, Dragón chino y Observatorio— tienen `ThemeLibrary`/`ThemeHome`/
+> `ThemeNav` y sus propios diálogos, iconos y splash.
 > `App.tsx` conserva el estado raíz y el player; las piezas grandes nuevas se
 > separan en `src/components/`.
 
@@ -268,7 +269,7 @@ Kawaii, Arcade y Zine ya no viven en las cadenas de `if` de `ThemeHome`/`ThemeLi
 
 ## Tema visual
 
-La app usa **3 temas, todos propios**: ningún tema oficial es genérico.
+La app usa **6 temas, todos propios**: ningún tema oficial es genérico.
 
 - **Estudio** (`space`, por defecto): "Consola de mezcla y medidores VU". Home
   con `EST·01`, medidor VU y rack de canales con faders; biblioteca en canales

@@ -216,11 +216,132 @@
   margin: 6px 0 0;
 }
 
+.app-shell[data-skin='zine'] .zine-lib-cabecera .theme-library-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+.app-shell[data-skin='zine'] .zine-lib-cabecera .theme-library-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 3px solid #14100f;
+  border-radius: 0;
+  background: #fffdf8;
+  color: #14100f;
+  font:
+    900 11px 'Fraunces Variable',
+    Georgia,
+    serif;
+  box-shadow: 3px 3px 0 #14100f;
+  cursor: pointer;
+}
+.app-shell[data-skin='zine'] .zine-lib-cabecera .theme-library-nav button.is-active {
+  background: #14100f;
+  color: #ffe14d;
+  box-shadow: 3px 3px 0 #ff2e88;
+}
+.app-shell[data-skin='zine'] .zine-lib-cabecera .theme-library-nav button:disabled {
+  opacity: 0.45;
+}
+
 .zine-lib-count {
   font:
     700 10px 'JetBrains Mono',
     monospace;
   letter-spacing: 0.12em;
+}
+
+/* Carpetas como sobres de recortes pegados con cinta. */
+.zine-sobres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 14px;
+  margin-block-end: 22px;
+}
+
+.zine-sobres-titulo {
+  align-self: center;
+  font:
+    900 11px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.14em;
+  transform: rotate(-2deg);
+}
+
+.zine-sobre {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px 8px 8px;
+  border: 3px solid #14100f;
+  background: #fffdf8;
+  box-shadow: 4px 4px 0 #14100f;
+  color: #14100f;
+  text-align: left;
+  cursor: pointer;
+  transform: rotate(-1.5deg);
+  transition: transform 0.12s ease;
+}
+
+.zine-sobre:nth-child(2n) {
+  background: #ffe14d;
+  transform: rotate(1.5deg);
+}
+
+.zine-sobre:nth-child(3n) {
+  background: #7be8b5;
+  transform: rotate(-0.5deg);
+}
+
+.zine-sobre:hover {
+  transform: rotate(0) translateY(-3px);
+}
+
+.zine-sobre-tapa {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  border: 2px solid #14100f;
+  background: #fffdf8;
+  font-size: 16px;
+  overflow: hidden;
+}
+
+.zine-sobre-tapa img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.zine-sobre {
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+}
+
+.zine-sobre strong {
+  font:
+    900 13px 'Fraunces Variable',
+    Georgia,
+    serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-inline-size: 18ch;
+}
+
+.zine-sobre small {
+  font:
+    700 9px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
 }
 
 .zine-biblioteca {

@@ -3,7 +3,7 @@
 Guía práctica para sumar una apariencia nueva a Sakura Music. La regla central
 es la del [ADR 0019](adr/0019-temas-propios-estructurales.md), ampliada en el
 [ADR 0022](adr/0022-cinco-temas-con-biblioteca-propia.md): **un tema propio no es
-una paleta nueva, es una estructura nueva**. Hay 3 temas oficiales y ninguno
+una paleta nueva, es una estructura nueva**. Hay 6 temas oficiales y ninguno
 puede reutilizar la biblioteca de otro con otro color.
 
 Si el objetivo es sólo probar colores, use el generador de temas de
@@ -19,7 +19,7 @@ npm run skin:nueva -- <id> "<Nombre visible>"
 
 El `id` debe ser un identificador simple en minúsculas con guiones simples entre palabras: `neko` o `neko-club`. No puede empezar ni terminar con guion, ni llevar guiones dobles (`neko--club`), porque se usa como tipo, clave de objeto y prefijo de clases CSS. El nombre visible tampoco admite `'`, `` ` ``, `\` ni `$`.
 
-El script crea `skins/<id>/` con `Home.tsx`, `Library.tsx`, `index.ts` y `<id>.css`, y registra el id en `src/types.ts` (`ThemeMode`), `registry.ts`, `themeCatalog.ts`, `themeMeta.ts`, `themeIcons.ts`, `customThemes.ts`, `CoverFullscreen.tsx` y lo importa desde `App.css`. **No copia ningún diseño**: los componentes son mínimos y hay que escribir la estructura desde cero.
+El script crea `skins/<id>/` con `Home.tsx`, `Library.tsx`, `index.ts` y `<id>.css`, y registra el id en `src/types.ts` (`ThemeMode`), `registry.ts`, `themeCatalog.ts`, `themeMeta.ts`, `themeIcons.ts`, `customThemes.ts` y `CoverFullscreen.tsx`; el CSS se importa desde el `index.ts` de la propia skin. **No copia ningún diseño**: los componentes son mínimos y hay que escribir la estructura desde cero.
 
 Al terminar, el script comprueba que cada `@import` de `App.css` existe y corre `tsc --noEmit`. **Si algo falla, revierte todos los archivos y borra la carpeta nueva**, así que un error no deja el proyecto a medio parchear. La navegación por carpetas y las acciones de pista ya tienen estilos base en `src/themes/styles/barras-unicas.css`: la skin nueva solo necesita lo propio de su tema. No hay que tocar las cadenas de `if` de las fachadas.
 
@@ -116,11 +116,11 @@ local-first y debe verse igual sin conexión.
 | Suite | Acción |
 |---|---|
 | `src/lib/contraste.test.ts` | Verificar que el texto normal supera 4.5:1 sobre la superficie del tema. |
-| `e2e/app.spec.ts` | Ampliar el test «los tres temas conservan home y biblioteca propias» con el tema nuevo, o crear uno equivalente. |
+| `e2e/app.spec.ts` | Ampliar el test «los seis temas conservan home y biblioteca propias» con el tema nuevo, o crear uno equivalente. |
 | `e2e/visuals.spec.ts` | Agregar snapshots `tema-home-win32.png` y `tema-library-win32.png` al loop visual. Hoy cubre ocho temas históricos. |
 | Captura manual | Tomar una captura real y guardarla en `docs/img/v2-<tema>.png`. |
 
-**Verificación:** `npm run pipeline` en verde (94 unitarios + 41 E2E + 59 Rust).
+**Verificación:** `npm run pipeline` en verde (76 unitarios + 32 E2E + 61 Rust).
 
 ### 9. Documentación
 

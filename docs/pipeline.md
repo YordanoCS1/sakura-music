@@ -37,12 +37,12 @@ flowchart TD
 | 2 | Tipos | `npm run typecheck` | sí | `strict` + `noUnusedLocals` del frontend |
 | 3 | Lint | `npm run lint` | sí | React Hooks y reglas de TypeScript |
 | 4 | Formato | `npm run format:check` | sí | Prettier en TS/TSX/JS/JSON/YAML |
-| 5 | Unitarios | `npm test` | sí | 94 tests: cola persistida, toast de deshacer, contrato IPC y `ErrorBoundary` |
-| 6 | E2E | `npm run test:e2e` | sí | 41 tests: arranque, splash, siete pestañas, paleta ⌘K, teclado, los tres temas y snapshots de los 8 temas del loop visual |
+| 5 | Unitarios | `npm test` | sí | 83 tests: cola persistida, toast de deshacer, contrato IPC, `ErrorBoundary`, 17 pares de contraste y registro de skins |
+| 6 | E2E | `npm run test:e2e` | sí | 34 tests: arranque, splash, siete pestañas, paleta ⌘K, teclado, los seis temas y capturas de los 6 temas del loop visual |
 | 7 | Build | `npm run build` | sí | `tsc` + bundle de producción |
 | 8 | Formato Rust | `cargo fmt --check` | sí | `rustfmt.toml` |
 | 9 | Lint Rust | `cargo clippy -D warnings` | sí | 0 avisos |
-| 10 | Tests Rust | `cargo test` | sí | 59 pruebas (incluye migraciones, playlists y lyrics) |
+| 10 | Tests Rust | `cargo test` | sí | 61 pruebas (57 de lib y 4 del CLI) |
 | 11 | Auditoría | `npm run audit` | **no** | `picomatch`: aviso *high* sin corrección |
 
 Las etapas 1–11 corren en **Windows, macOS y Linux** (matriz de 3 SO), con

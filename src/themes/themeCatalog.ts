@@ -1,11 +1,33 @@
 import type { ThemeMode, ThemeOption } from '../types';
 
-export const TEMAS_CON_VISTAS_PROPIAS: ThemeMode[] = ['kawaii', 'arcade', 'zine'];
+export const TEMAS_CON_VISTAS_PROPIAS: ThemeMode[] = [
+  'kawaii',
+  'arcade',
+  'zine',
+  'herbario',
+  'dragon',
+  'observatorio',
+];
 
 export const TEMAS_DISPONIBLES: ThemeOption[] = [
   { id: 'kawaii', nombre: 'Kawaii', descripcion: 'Reproductor tamagotchi con pantalla LCD' },
   { id: 'arcade', nombre: 'Kawaii Arcade', descripcion: 'Máquina de jugar: neón y cartuchos' },
   { id: 'zine', nombre: 'Zine Pastel', descripcion: 'Fanzine de recortes y tipografía gigante' },
+  {
+    id: 'herbario',
+    nombre: 'Herbario',
+    descripcion: 'Pliegos prensados y fichas de un herbario sonoro',
+  },
+  {
+    id: 'dragon',
+    nombre: 'Dragón chino',
+    descripcion: 'Tinta, cinabrio y oro: un dragón que envuelve la interfaz',
+  },
+  {
+    id: 'observatorio',
+    nombre: 'Observatorio',
+    descripcion: 'Latón y carta estelar: la biblioteca es una constelación',
+  },
 ];
 
 export const THEME_GLOWS: Record<
@@ -29,5 +51,23 @@ export const THEME_GLOWS: Record<
     glow2: 'bg-blue-500/20',
     accent: 'from-pink-500 to-blue-500',
     badge: 'bg-pink-500/15 text-neutral-900 border-neutral-900/30',
+  },
+  herbario: {
+    glow1: 'bg-emerald-100/25',
+    glow2: 'bg-stone-400/15',
+    accent: 'from-emerald-800 to-lime-700',
+    badge: 'bg-emerald-900/10 text-emerald-950 border-emerald-800/25',
+  },
+  dragon: {
+    glow1: 'bg-amber-500/25',
+    glow2: 'bg-red-600/20',
+    accent: 'from-amber-400 to-red-600',
+    badge: 'bg-amber-500/15 text-amber-100 border-amber-500/30',
+  },
+  observatorio: {
+    glow1: 'bg-yellow-500/25',
+    glow2: 'bg-sky-600/20',
+    accent: 'from-yellow-400 to-sky-500',
+    badge: 'bg-yellow-500/15 text-yellow-100 border-yellow-500/30',
   },
 };

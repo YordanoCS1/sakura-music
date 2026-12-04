@@ -5,11 +5,12 @@ import { writeFileSync } from 'node:fs';
 import Color from 'colorjs.io';
 
 const ACENTOS = {
-  sakura: '#e54d86',
-  loto: '#d4af37',
-  ukiyo: '#b93829',
-  vinilo: '#ff5e3a',
-  karesansui: '#3c332a',
+  kawaii: '#e5547e',
+  arcade: '#ff3d9a',
+  zine: '#ff2e88',
+  herbario: '#3f6b52',
+  dragon: '#c9a227',
+  observatorio: '#c8a45c',
 };
 
 const limite = (n, min, max) => Math.min(max, Math.max(min, n));

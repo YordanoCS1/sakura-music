@@ -33,11 +33,19 @@ const PAREJAS: { tema: string; fondo: string; texto: string; suave?: string }[] 
   { tema: 'zine · rosa', fondo: '#ff2e88', texto: '#14100f' },
   { tema: 'zine · rosa sobre negro', fondo: '#14100f', texto: '#ff2e88' },
   { tema: 'zine · azul', fondo: '#2e5bff', texto: '#fff' },
+  { tema: 'herbario', fondo: '#dfe5d8', texto: '#16342c', suave: '#3f5446' },
+  { tema: 'herbario · papel', fondo: '#f2f3e9', texto: '#16342c' },
+  { tema: 'herbario · sello', fondo: '#8b2e2c', texto: '#f2f3e9' },
+  { tema: 'dragon', fondo: '#111413', texto: '#f2ead8', suave: '#b8b09d' },
+  { tema: 'dragon · oro', fondo: '#111413', texto: '#c9a227' },
+  { tema: 'dragon · sello', fondo: '#c1272d', texto: '#f2ead8' },
+  { tema: 'observatorio', fondo: '#0d1b2a', texto: '#e7edf2', suave: '#9fb6c9' },
+  { tema: 'observatorio · latón', fondo: '#0d1b2a', texto: '#c8a45c' },
 ];
 
-describe('contraste de los 9 pares de los tres temas (WCAG AA)', () => {
+describe('contraste de los 17 pares de los seis temas (WCAG AA)', () => {
   it('cada tema tiene su par de texto sobre superficie', () => {
-    expect(PAREJAS).toHaveLength(9);
+    expect(PAREJAS).toHaveLength(17);
   });
 
   it.for(PAREJAS)('$tema: el texto principal supera 4.5:1', ({ tema, fondo, texto }) => {

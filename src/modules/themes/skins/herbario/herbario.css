@@ -1,0 +1,572 @@
+/* Herbario · ficha de campo, pliegos prensados e índice alfabético.
+   Importado desde skins/herbario/index.ts. La navegación y el reproductor
+   tienen su propia identidad en themes/styles/barras-unicas.css. */
+
+.app-shell[data-skin='herbario'] {
+  --m3-surface: #f2f3e9;
+  --m3-surface-card: #e7ebdf;
+  --m3-on-surface: #16342c;
+  --m3-on-surface-muted: #3f5446;
+  --m3-primary: #3f6b52;
+  --space-text: #16342c;
+  --space-muted: #3f5446;
+  --space-border: #a9b9a2;
+  --tema-accent: #3f6b52;
+  --tema-accent-soft: rgba(63, 107, 82, 0.12);
+  --tema-texto: #16342c;
+  --tema-texto-suave: #3f5446;
+  --tema-linea: #a9b9a2;
+  --set-on-accent-base: #f2f3e9;
+  background: #dfe5d8;
+  color: #16342c;
+}
+
+/* El editor de metadatos comparte base; aquí se viste de ficha de herbario. */
+.app-shell[data-skin='herbario'] .theme-modal {
+  --modal-fondo: #f2f3e9;
+  --modal-panel: #e7ebdf;
+  --modal-borde: #a9b9a2;
+  --modal-texto: #16342c;
+  --modal-suave: #3f5446;
+  --modal-accento: #3f6b52;
+  --modal-on-accent: #f2f3e9;
+  --modal-radio: 3px;
+  --modal-input: #fafbf6;
+  --modal-cover-radio: 2px;
+  --modal-font: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --modal-shadow: 0 18px 42px rgba(22, 52, 44, 0.24);
+}
+
+/* ── Home: la ficha de colección ── */
+.herbario-home {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: clamp(22px, 4vw, 52px);
+  align-items: center;
+  max-inline-size: 1140px;
+  margin: 0 auto;
+  padding: clamp(22px, 3.6vw, 46px);
+  background: #f2f3e9;
+  border: 1px solid #16342c;
+  box-shadow: inset 0 -6px 0 #16342c;
+}
+
+.herbario-home h1 {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, 'Iowan Old Style', Georgia, serif;
+  font-size: clamp(2rem, 1.35rem + 2.6vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  margin: 0 0 18px;
+  max-inline-size: 18ch;
+}
+
+.herbario-intro {
+  color: #3f5446;
+  font-size: 15px;
+  line-height: 1.7;
+  max-inline-size: 52ch;
+  margin: 0;
+}
+
+.herbario-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-block-start: 26px;
+}
+
+.herbario-acciones button {
+  padding: 11px 18px;
+  border: 1px solid #16342c;
+  border-radius: 0;
+  background: #16342c;
+  color: #f2f3e9;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.herbario-acciones button:hover {
+  background: #3f6b52;
+}
+
+.herbario-acciones button + button {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: #16342c;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.herbario-acciones button + button:hover {
+  background: transparent;
+  color: #8b2e2c;
+}
+
+.herbario-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 34px;
+  margin: 30px 0 0;
+  padding-block-start: 16px;
+  border-block-start: 1px solid #a9b9a2;
+}
+
+.herbario-datos div {
+  display: grid;
+  gap: 3px;
+}
+
+.herbario-datos dt {
+  color: #3f5446;
+  font-size: 12px;
+}
+
+.herbario-datos dd {
+  margin: 0;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  font-size: 21px;
+}
+
+.herbario-especimen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #e7ebdf;
+  border: 1px solid #a9b9a2;
+}
+
+.herbario-especimen svg {
+  inline-size: 100%;
+  max-inline-size: 420px;
+  block-size: auto;
+}
+
+.herbario-sello {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: -22px;
+  inset-inline-end: 18px;
+  inline-size: 92px;
+  block-size: 92px;
+  display: grid;
+  place-content: center;
+  gap: 1px;
+  border: 2px solid #8b2e2c;
+  border-radius: 50%;
+  background: #f2f3e9;
+  color: #8b2e2c;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+  transform: rotate(-12deg);
+}
+
+.herbario-sello span:last-child {
+  font-style: italic;
+}
+
+.herbario-muestra {
+  position: absolute;
+  inset-block-end: 22px;
+  inset-inline-end: 20px;
+  inline-size: 96px;
+  padding: 4px;
+  background: #f2f3e9;
+  border: 1px solid #16342c;
+}
+
+.herbario-muestra::before,
+.herbario-muestra::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -6px;
+  inline-size: 26px;
+  block-size: 11px;
+  background: #c7d3bd;
+  opacity: 0.9;
+}
+
+.herbario-muestra::before {
+  inset-inline-start: 6px;
+  transform: rotate(-8deg);
+}
+
+.herbario-muestra::after {
+  inset-inline-end: 6px;
+  transform: rotate(7deg);
+}
+
+.herbario-muestra img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: sepia(0.16) saturate(0.8);
+}
+
+.herbario-pie {
+  position: absolute;
+  inset-block-end: 6px;
+  inset-inline-start: 24px;
+  margin: 0;
+  color: #3f5446;
+  font-size: 11px;
+}
+
+@keyframes herbario-sello {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg) scale(1.18);
+  }
+}
+
+/* ── Biblioteca: cajones con pliegos ── */
+.herbario-library {
+  max-inline-size: 1200px;
+  margin: 0 auto;
+  padding-block-end: 48px;
+}
+
+.herbario-lib-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 22px;
+  margin-block-end: 18px;
+  padding-block-end: 14px;
+  border-bottom: 2px solid #16342c;
+}
+
+.herbario-lib-cabecera h1 {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, 'Iowan Old Style', Georgia, serif;
+  font-size: clamp(1.8rem, 1.3rem + 2vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.herbario-lib-cabecera p {
+  margin: 4px 0 0;
+  color: #3f5446;
+  font-size: 13px;
+}
+
+.herbario-lib-resumen {
+  color: #3f6b52;
+  font-size: 13px;
+}
+
+.app-shell[data-skin='herbario'] .herbario-lib-cabecera .theme-library-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+.app-shell[data-skin='herbario'] .herbario-lib-cabecera .theme-library-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid #a9b9a2;
+  border-radius: 0;
+  background: #f2f3e9;
+  color: #16342c;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.app-shell[data-skin='herbario'] .herbario-lib-cabecera .theme-library-nav button.is-active {
+  border-color: #16342c;
+  background: #16342c;
+  color: #f2f3e9;
+}
+
+.app-shell[data-skin='herbario'] .herbario-lib-cabecera .theme-library-nav button:disabled {
+  opacity: 0.45;
+}
+
+/* Carpetas como legajos atados con cinta verde en el estante. */
+.herbario-legajos {
+  margin-block-end: 18px;
+  padding: 12px 16px 14px;
+  border: 1px solid #a9b9a2;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 11px, rgba(22, 52, 44, 0.035) 11px 12px), #eef1e6;
+}
+
+.herbario-legajos-titulo {
+  display: block;
+  margin-block-end: 10px;
+  padding-block-end: 6px;
+  border-block-end: 1px solid #a9b9a2;
+  color: #16342c;
+  font:
+    700 11px 'Iowan Old Style',
+    'Palatino Linotype',
+    Georgia,
+    serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.herbario-legajos-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.herbario-legajo {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid #a9b9a2;
+  background: #f7f5ea;
+  color: #16342c;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(22, 52, 44, 0.12);
+}
+
+.herbario-legajo:hover {
+  border-color: #16342c;
+  box-shadow: 3px 3px 0 rgba(22, 52, 44, 0.25);
+}
+
+.herbario-legajo-funda {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 36px;
+  border: 1px solid #16342c;
+  background: #dfe6d6;
+  color: #3f6b52;
+  font-size: 15px;
+  overflow: hidden;
+}
+
+.herbario-legajo-funda img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.herbario-legajo-nombre {
+  font:
+    600 13px 'Iowan Old Style',
+    'Palatino Linotype',
+    Georgia,
+    serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.herbario-legajo small {
+  color: #3f6b52;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.herbario-cajonera {
+  display: grid;
+  gap: 20px;
+}
+
+.herbario-cajon {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  border: 1px solid #a9b9a2;
+  background: #e7ebdf;
+}
+
+.herbario-solapa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 8px;
+  background: #16342c;
+  color: #f2f3e9;
+}
+
+.herbario-solapa h2 {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1;
+  margin: 0;
+}
+
+.herbario-solapa span {
+  color: #c7d3bd;
+  font-size: 11px;
+  text-align: center;
+}
+
+.herbario-pliegos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+}
+
+.herbario-pliego {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-inline-end: 1px solid #c4cebd;
+  border-block-end: 1px solid #c4cebd;
+  background: #f2f3e9;
+}
+
+.herbario-pliego.is-activo {
+  background: #eef3e7;
+}
+
+.herbario-cubierta {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid #16342c;
+  background: #dfe5d8;
+  filter: sepia(0.14) saturate(0.82);
+}
+
+.herbario-etiqueta {
+  display: grid;
+  gap: 4px;
+}
+
+.herbario-codigo {
+  color: #3f6b52;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.herbario-etiqueta h3 {
+  margin: 0;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.herbario-abrir {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.herbario-abrir::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.herbario-etiqueta p {
+  margin: 0;
+  color: #3f5446;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.herbario-pliego footer {
+  margin-block-start: auto;
+}
+
+.app-shell[data-skin='herbario'] .herbario-pliego footer button {
+  position: relative;
+  z-index: 1;
+  border-color: #a9b9a2;
+  background: #e7ebdf;
+  color: #16342c;
+}
+
+.app-shell[data-skin='herbario'] .herbario-pliego footer button.is-fav {
+  color: #8b2e2c;
+}
+
+.herbario-sello-activo {
+  position: absolute;
+  inset-block-start: 52px;
+  inset-inline-end: 10px;
+  inline-size: 68px;
+  block-size: 68px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: 2px solid #8b2e2c;
+  border-radius: 50%;
+  background: rgba(242, 243, 233, 0.92);
+  color: #8b2e2c;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
+  transform: rotate(14deg);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .herbario-sello {
+    animation: herbario-sello 520ms ease-out both;
+  }
+}
+
+@container (min-width: 46rem) {
+  .herbario-pliegos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .herbario-home {
+    grid-template-columns: 1fr;
+  }
+
+  .herbario-cajon {
+    grid-template-columns: 1fr;
+  }
+
+  .herbario-solapa {
+    flex-direction: row;
+    padding: 10px 16px;
+  }
+
+  .herbario-solapa h2 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 600px) {
+  .herbario-pliegos {
+    grid-template-columns: 1fr;
+  }
+
+  .herbario-lib-cabecera .theme-library-nav {
+    margin-inline-start: 0;
+  }
+}

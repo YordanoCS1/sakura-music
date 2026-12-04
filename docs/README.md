@@ -48,7 +48,7 @@ docs/
   nuevas-funciones.md         playlists, deshacer, letras y paleta
   release.md                 versionado, build, firma y publicación
   pipeline.md                diagrama y etapas del CI (94/41/59 tests)
-  diseno.md                  tokens y los 3 temas propios
+  diseno.md                  tokens y los 6 temas propios
   ipc-contract.md            59 comandos Tauri y 7 eventos (contrato frontend/Rust)
   data-formats.md            SQLite, download_queue.json y preferencias
   manual/
@@ -144,7 +144,7 @@ conservan en `img/preview_*.png` como referencia histórica.
 | `data-formats.md` | 2026-11-19 | `library_db.rs`, `playlists.rs`, `queue.rs`, `paths.rs`, `localStorage` |
 | `diseno.md` | 2026-11-25 | `App.css`, `ThemeLibrary/ThemeHome/ThemeNav`, `tailwind.config.js` |
 | `desarrollo.md` | 2026-11-25 | `package.json`, `src-tauri/Cargo.toml`, `scripts/benchmark_scan.mjs` |
-| `nuevas-funciones.md` | 2026-11-25 | playlists, papelera, letras, paleta y los 3 temas |
+| `nuevas-funciones.md` | 2026-12-02 | playlists, papelera, letras, paleta y los 4 temas |
 | `pipeline.md` | 2026-11-25 | `.github/workflows/ci.yml` + `npm run pipeline` |
 | `manual/` | 2026-11-25 | interfaz real + `tauri.conf.json`, incluye `control-remoto.md` |
 | `racional-de-decisiones.md` | 2026-11-25 | 22 apartados + índice de ADRs |

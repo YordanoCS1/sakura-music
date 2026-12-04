@@ -188,15 +188,27 @@
     monospace;
   letter-spacing: 0.16em;
 }
+/* Cubierta de botones: la navegación se sube a una marquesina horizontal. */
+.app-shell[data-skin='arcade'] .app-rail-row {
+  flex-direction: column;
+}
 .app-shell[data-skin='arcade'] .theme-nav {
+  inline-size: 100%;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 20px;
+  overflow-x: auto;
   background: #1b0f2b;
-  border-inline-end: 3px solid #4de8ff;
+  border-block-end: 3px solid #4de8ff;
 }
 .app-shell[data-skin='arcade'] .theme-nav-glifo {
-  inline-size: 46px;
-  block-size: 46px;
+  inline-size: 40px;
+  block-size: 40px;
   display: grid;
   place-items: center;
+  flex: none;
   border: 3px solid #4de8ff;
   border-radius: 8px;
   background: #ff3d9a;
@@ -204,9 +216,11 @@
   font:
     900 22px 'JetBrains Mono',
     monospace;
-  box-shadow: 5px 5px 0 #d6ff5c;
+  box-shadow: 4px 4px 0 #d6ff5c;
 }
 .app-shell[data-skin='arcade'] .theme-nav-name {
+  flex: none;
+  white-space: nowrap;
   color: #4de8ff;
   font:
     900 19px 'Fraunces Variable',
@@ -214,8 +228,14 @@
     serif;
   letter-spacing: 0.04em;
 }
+.app-shell[data-skin='arcade'] .theme-nav-tabs {
+  flex-direction: row;
+  gap: 8px;
+}
 .app-shell[data-skin='arcade'] .theme-nav-tabs button {
-  padding: 8px 12px;
+  inline-size: auto;
+  padding: 10px 14px;
+  white-space: nowrap;
   border: 2px solid #4de8ff;
   border-radius: 8px;
   background: #2a1840;
@@ -223,6 +243,7 @@
   font:
     700 12px 'JetBrains Mono',
     monospace;
+  box-shadow: 3px 3px 0 #ff3d9a;
 }
 .app-shell[data-skin='arcade'] .theme-nav-tabs button.is-active {
   background: #ff3d9a;
@@ -238,12 +259,16 @@
   font-size: 11px;
 }
 .app-shell[data-skin='arcade'] .theme-nav-search {
+  inline-size: 180px;
+  margin-inline-start: auto;
   border: 2px solid #4de8ff;
   border-radius: 8px;
   background: #120a20;
   color: #4de8ff;
 }
 .app-shell[data-skin='arcade'] .theme-nav-count {
+  flex: none;
+  white-space: nowrap;
   color: #d6ff5c;
   font:
     800 10px 'JetBrains Mono',
@@ -322,15 +347,27 @@
     serif;
   letter-spacing: -0.03em;
 }
+/* Recortes pegados: la navegación pasa a una tira de papeles inclinados. */
+.app-shell[data-skin='zine'] .app-rail-row {
+  flex-direction: column;
+}
 .app-shell[data-skin='zine'] .theme-nav {
-  background: #fffdf8;
-  border-inline-end: 4px solid #14100f;
+  inline-size: 100%;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  overflow-x: auto;
+  background: #f7f3ed;
+  border-block-end: 4px solid #14100f;
 }
 .app-shell[data-skin='zine'] .theme-nav-glifo {
   inline-size: 46px;
   block-size: 46px;
   display: grid;
   place-items: center;
+  flex: none;
   border: 4px solid #14100f;
   border-radius: 0;
   background: #ff2e88;
@@ -342,6 +379,8 @@
   box-shadow: 6px 6px 0 #14100f;
 }
 .app-shell[data-skin='zine'] .theme-nav-name {
+  flex: none;
+  white-space: nowrap;
   color: #14100f;
   font:
     900 22px 'Fraunces Variable',
@@ -349,8 +388,14 @@
     serif;
   letter-spacing: -0.05em;
 }
+.app-shell[data-skin='zine'] .theme-nav-tabs {
+  flex-direction: row;
+  gap: 6px;
+}
 .app-shell[data-skin='zine'] .theme-nav-tabs button {
+  inline-size: auto;
   padding: 8px 10px;
+  white-space: nowrap;
   border: 3px solid #14100f;
   border-radius: 0;
   background: #fffdf8;
@@ -359,11 +404,18 @@
     900 12px 'Fraunces Variable',
     Georgia,
     serif;
+  box-shadow: 3px 3px 0 #14100f;
+  transform: rotate(-1.2deg);
+}
+.app-shell[data-skin='zine'] .theme-nav-tabs button:nth-child(2n) {
+  background: #ffe14d;
+  transform: rotate(1.2deg);
 }
 .app-shell[data-skin='zine'] .theme-nav-tabs button.is-active {
   background: #14100f;
   color: #ffe14d;
   box-shadow: 5px 5px 0 #ff2e88;
+  transform: rotate(0deg);
 }
 .app-shell[data-skin='zine'] .theme-nav-tab-icon {
   border: 2px solid #14100f;
@@ -378,6 +430,8 @@
   border-color: #fffdf8;
 }
 .app-shell[data-skin='zine'] .theme-nav-search {
+  inline-size: 190px;
+  margin-inline-start: auto;
   border: 3px solid #14100f;
   border-radius: 0;
   background: #fffdf8;
@@ -385,6 +439,8 @@
   font-family: 'JetBrains Mono', monospace;
 }
 .app-shell[data-skin='zine'] .theme-nav-count {
+  flex: none;
+  white-space: nowrap;
   color: #14100f;
   font:
     900 10px 'JetBrains Mono',
@@ -444,6 +500,568 @@
 }
 .app-shell[data-skin='zine'] .theme-nav-search input {
   font-size: 11px;
+}
+
+/* ==========================================================================
+   HERBARIO · ficha de campo, reglas finas y sello de tinta roja
+   ========================================================================== */
+.app-shell[data-skin='herbario'] .titlebar {
+  background: #dfe5d8;
+  border-bottom: 1px solid #16342c;
+}
+.app-shell[data-skin='herbario'] .titlebar-brand-badge {
+  background: #16342c;
+  color: #f2f3e9;
+  border: 1px solid #16342c;
+  border-radius: 0;
+  font:
+    600 11px 'Palatino Linotype',
+    'Book Antiqua',
+    Palatino,
+    Georgia,
+    serif;
+  letter-spacing: 0.02em;
+}
+/* Ficha de índice: una tira de solapas con reglas finas y marca de tinta. */
+.app-shell[data-skin='herbario'] .app-rail-row {
+  flex-direction: column;
+}
+.app-shell[data-skin='herbario'] .theme-nav {
+  inline-size: 100%;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 24px;
+  overflow-x: auto;
+  background: #e7ebdf;
+  border-block-end: 1px solid #16342c;
+  box-shadow: inset 0 -4px 0 #c7d3bd;
+}
+.app-shell[data-skin='herbario'] .theme-nav-glifo {
+  inline-size: 42px;
+  block-size: 42px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid #16342c;
+  border-radius: 50%;
+  background: #f2f3e9;
+  color: #8b2e2c;
+  font:
+    24px 'Palatino Linotype',
+    'Book Antiqua',
+    Palatino,
+    Georgia,
+    serif;
+}
+.app-shell[data-skin='herbario'] .theme-nav-name {
+  flex: none;
+  white-space: nowrap;
+  color: #16342c;
+  font:
+    600 19px 'Palatino Linotype',
+    'Book Antiqua',
+    Palatino,
+    'Iowan Old Style',
+    Georgia,
+    serif;
+  letter-spacing: -0.01em;
+}
+.app-shell[data-skin='herbario'] .theme-nav-tabs {
+  flex-direction: row;
+  gap: 0;
+}
+.app-shell[data-skin='herbario'] .theme-nav-tabs button {
+  inline-size: auto;
+  padding: 8px 12px;
+  white-space: nowrap;
+  border: 0;
+  border-inline-end: 1px solid #c4cebd;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #3f5446;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  font-size: 13px;
+  text-align: left;
+}
+.app-shell[data-skin='herbario'] .theme-nav-tabs button.is-active {
+  background: #f2f3e9;
+  color: #16342c;
+  border-bottom-color: #8b2e2c;
+  box-shadow: none;
+}
+.app-shell[data-skin='herbario'] .theme-nav-tab-icon {
+  background: transparent;
+  color: #3f6b52;
+  font-size: 12px;
+}
+.app-shell[data-skin='herbario'] .theme-nav-tabs button.is-active .theme-nav-tab-icon {
+  color: #8b2e2c;
+}
+.app-shell[data-skin='herbario'] .theme-nav-search {
+  inline-size: 200px;
+  margin-inline-start: auto;
+  border: 1px solid #a9b9a2;
+  border-radius: 0;
+  background: #f2f3e9;
+  color: #16342c;
+}
+.app-shell[data-skin='herbario'] .theme-nav-count {
+  flex: none;
+  white-space: nowrap;
+  color: #3f6b52;
+  font-size: 11px;
+}
+.app-shell[data-skin='zine'] .theme-nav-search input,
+.app-shell[data-skin='herbario'] .theme-nav-search input,
+.app-shell[data-skin='dragon'] .theme-nav-search input,
+.app-shell[data-skin='observatorio'] .theme-nav-search input {
+  background: transparent;
+  color: inherit;
+}
+
+.app-shell[data-skin='herbario'] .npr-shell {
+  border: 1px solid #16342c;
+  border-radius: 0;
+  background: #f2f3e9;
+  box-shadow: 5px 5px 0 #b9c7b2;
+  color: #16342c;
+}
+.app-shell[data-skin='herbario'] .npr-title,
+.app-shell[data-skin='herbario'] .npr-artist {
+  color: #16342c;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  font-weight: 600;
+}
+.app-shell[data-skin='herbario'] .npr-tags,
+.app-shell[data-skin='herbario'] .npr-time {
+  color: #3f5446;
+}
+.app-shell[data-skin='herbario'] .npr-cover {
+  border: 1px solid #16342c;
+  border-radius: 0;
+}
+.app-shell[data-skin='herbario'] .npr-fav {
+  color: #8b2e2c;
+  border-color: #a9b9a2;
+}
+.app-shell[data-skin='herbario'] .npr-ctl,
+.app-shell[data-skin='herbario'] .npr-vol-btn,
+.app-shell[data-skin='herbario'] .npr-mini-btn {
+  border: 1px solid #a9b9a2;
+  border-radius: 0;
+  background: #e7ebdf;
+  color: #16342c;
+}
+.app-shell[data-skin='herbario'] .npr-play {
+  border: 1px solid #16342c;
+  border-radius: 0;
+  background: #16342c;
+  color: #f2f3e9;
+}
+.app-shell[data-skin='herbario'] .npr-seek-fill,
+.app-shell[data-skin='herbario'] .npr-vol-fill {
+  background: #3f6b52;
+}
+.app-shell[data-skin='herbario'] .npr-seek-wrap,
+.app-shell[data-skin='herbario'] .npr-vol-wrap {
+  border: 1px solid #a9b9a2;
+  border-radius: 0;
+  background: #dfe5d8;
+}
+.app-shell[data-skin='herbario'] .npr-seek-wrap::before,
+.app-shell[data-skin='herbario'] .npr-vol-wrap::before {
+  border-radius: 0;
+  background: #c4cebd;
+}
+.app-shell[data-skin='herbario'] .npr-seek-fill,
+.app-shell[data-skin='herbario'] .npr-vol-fill {
+  border-radius: 0;
+  background: #3f6b52;
+  box-shadow: none;
+}
+.app-shell[data-skin='herbario'] .npr-seek,
+.app-shell[data-skin='herbario'] .npr-vol {
+  background: transparent;
+}
+.app-shell[data-skin='herbario'] .npr-seek::-webkit-slider-thumb,
+.app-shell[data-skin='herbario'] .npr-vol::-webkit-slider-thumb {
+  border: 1px solid #16342c;
+  border-radius: 0;
+  background: #f2f3e9;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+    DRAGÓN CHINO · tinta, cinabrio y oro; la barra es una línea de sellos
+    ========================================================================== */
+.app-shell[data-skin='dragon'] .titlebar {
+  background: #111413;
+  border-bottom: 1px solid #c9a227;
+}
+.app-shell[data-skin='dragon'] .titlebar-brand-badge {
+  background: #c1272d;
+  color: #f2ead8;
+  border: 1px solid #c9a227;
+  border-radius: 0;
+  font:
+    14px 'SimSun',
+    'Songti SC',
+    'Noto Serif CJK SC',
+    serif;
+  letter-spacing: 0.04em;
+}
+.app-shell[data-skin='dragon'] .titlebar-brand-name {
+  color: #f2ead8;
+  font:
+    15px 'SimSun',
+    'Songti SC',
+    'Noto Serif CJK SC',
+    serif;
+  letter-spacing: 0.14em;
+}
+/* La navegación se sube a una sola línea de sellos, sin rail lateral. */
+.app-shell[data-skin='dragon'] .app-rail-row {
+  flex-direction: column;
+}
+.app-shell[data-skin='dragon'] .theme-nav {
+  inline-size: 100%;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 24px;
+  overflow-x: auto;
+  background: #111413;
+  border-block-end: 1px solid #c9a227;
+  box-shadow: inset 0 -3px 0 #2a2f28;
+}
+.app-shell[data-skin='dragon'] .theme-nav-glifo {
+  inline-size: 44px;
+  block-size: 44px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 2px solid #c1272d;
+  border-radius: 0;
+  background: #111413;
+  color: #c1272d;
+  font:
+    26px 'SimSun',
+    'Songti SC',
+    'Noto Serif CJK SC',
+    serif;
+  box-shadow: 4px 4px 0 rgba(201, 162, 39, 0.55);
+}
+.app-shell[data-skin='dragon'] .theme-nav-name {
+  flex: none;
+  white-space: nowrap;
+  color: #c9a227;
+  font:
+    16px 'SimSun',
+    'Songti SC',
+    'Noto Serif CJK SC',
+    serif;
+  letter-spacing: 0.22em;
+}
+.app-shell[data-skin='dragon'] .theme-nav-tabs {
+  flex-direction: row;
+  gap: 8px;
+}
+.app-shell[data-skin='dragon'] .theme-nav-tabs button {
+  inline-size: auto;
+  padding: 8px 14px;
+  white-space: nowrap;
+  border: 1px solid #c9a227;
+  border-radius: 0;
+  background: transparent;
+  color: #b8b09d;
+  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.app-shell[data-skin='dragon'] .theme-nav-tabs button.is-active {
+  background: #c1272d;
+  border-color: #c1272d;
+  color: #f2ead8;
+  box-shadow: 3px 3px 0 #c9a227;
+}
+.app-shell[data-skin='dragon'] .theme-nav-tab-icon {
+  background: transparent;
+  color: #c9a227;
+  font-size: 12px;
+}
+.app-shell[data-skin='dragon'] .theme-nav-tabs button.is-active .theme-nav-tab-icon {
+  color: #f2ead8;
+}
+.app-shell[data-skin='dragon'] .theme-nav-search {
+  inline-size: 190px;
+  margin-inline-start: auto;
+  border: 1px solid #c9a227;
+  border-radius: 0;
+  background: #161a18;
+  color: #f2ead8;
+}
+.app-shell[data-skin='dragon'] .theme-nav-count {
+  flex: none;
+  white-space: nowrap;
+  color: #c9a227;
+  font:
+    12px 'SimSun',
+    'Songti SC',
+    'Noto Serif CJK SC',
+    serif;
+  letter-spacing: 0.1em;
+}
+
+.app-shell[data-skin='dragon'] .npr-shell {
+  border: 1px solid #c9a227;
+  border-radius: 0;
+  background: #111413;
+  box-shadow: 6px 6px 0 #2a2f28;
+  color: #f2ead8;
+}
+.app-shell[data-skin='dragon'] .npr-title,
+.app-shell[data-skin='dragon'] .npr-artist {
+  color: #f2ead8;
+  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
+}
+.app-shell[data-skin='dragon'] .npr-tags,
+.app-shell[data-skin='dragon'] .npr-time {
+  color: #b8b09d;
+}
+.app-shell[data-skin='dragon'] .npr-cover {
+  border: 1px solid #c9a227;
+  border-radius: 50%;
+}
+.app-shell[data-skin='dragon'] .npr-fav {
+  color: #c1272d;
+  border-color: #c9a227;
+}
+.app-shell[data-skin='dragon'] .npr-ctl,
+.app-shell[data-skin='dragon'] .npr-vol-btn,
+.app-shell[data-skin='dragon'] .npr-mini-btn {
+  border: 1px solid #c9a227;
+  border-radius: 50%;
+  background: #161a18;
+  color: #f2ead8;
+}
+.app-shell[data-skin='dragon'] .npr-play {
+  border: 1px solid #c9a227;
+  border-radius: 50%;
+  background: #c1272d;
+  color: #f2ead8;
+  box-shadow: 0 0 18px rgba(193, 39, 45, 0.5);
+}
+.app-shell[data-skin='dragon'] .npr-seek-fill,
+.app-shell[data-skin='dragon'] .npr-vol-fill {
+  background: #c9a227;
+  border-radius: 0;
+}
+.app-shell[data-skin='dragon'] .npr-seek-wrap,
+.app-shell[data-skin='dragon'] .npr-vol-wrap {
+  border: 1px solid #c9a227;
+  border-radius: 0;
+  background: #161a18;
+}
+.app-shell[data-skin='dragon'] .npr-seek-wrap::before,
+.app-shell[data-skin='dragon'] .npr-vol-wrap::before {
+  border-radius: 0;
+  background: #2a2f28;
+}
+.app-shell[data-skin='dragon'] .npr-seek,
+.app-shell[data-skin='dragon'] .npr-vol {
+  background: transparent;
+}
+.app-shell[data-skin='dragon'] .npr-seek::-webkit-slider-thumb,
+.app-shell[data-skin='dragon'] .npr-vol::-webkit-slider-thumb {
+  border: 1px solid #c9a227;
+  border-radius: 50%;
+  background: #f2ead8;
+}
+
+/* ==========================================================================
+    OBSERVATORIO · latón y carta estelar; nodos redondos sobre fondo azul
+    ========================================================================== */
+.app-shell[data-skin='observatorio'] .titlebar {
+  background: #0d1b2a;
+  border-bottom: 1px solid #c8a45c;
+}
+.app-shell[data-skin='observatorio'] .titlebar-brand-badge {
+  background: #c8a45c;
+  color: #0d1b2a;
+  border: 1px solid #e6b566;
+  border-radius: 50%;
+  font:
+    900 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.1em;
+}
+.app-shell[data-skin='observatorio'] .titlebar-brand-name {
+  color: #e7edf2;
+  font:
+    600 15px 'Iowan Old Style',
+    'Palatino Linotype',
+    Georgia,
+    serif;
+  letter-spacing: 0.02em;
+}
+/* Nodos redondos: la navegación pasa a una fila de marcas de latón. */
+.app-shell[data-skin='observatorio'] .app-rail-row {
+  flex-direction: column;
+}
+.app-shell[data-skin='observatorio'] .theme-nav {
+  inline-size: 100%;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 24px;
+  overflow-x: auto;
+  background: #0d1b2a;
+  border-block-end: 1px solid #c8a45c;
+  background-image:
+    radial-gradient(circle at 12% 40%, rgba(231, 237, 242, 0.4) 0 1px, transparent 2px),
+    radial-gradient(circle at 84% 20%, rgba(231, 237, 242, 0.32) 0 1px, transparent 2px);
+}
+.app-shell[data-skin='observatorio'] .theme-nav-glifo {
+  inline-size: 44px;
+  block-size: 44px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 2px solid #c8a45c;
+  border-radius: 50%;
+  background: #0d1b2a;
+  color: #e6b566;
+  font:
+    900 20px 'JetBrains Mono',
+    monospace;
+}
+.app-shell[data-skin='observatorio'] .theme-nav-name {
+  flex: none;
+  white-space: nowrap;
+  color: #c8a45c;
+  font:
+    700 11px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.2em;
+}
+.app-shell[data-skin='observatorio'] .theme-nav-tabs {
+  flex-direction: row;
+  gap: 8px;
+}
+.app-shell[data-skin='observatorio'] .theme-nav-tabs button {
+  inline-size: auto;
+  padding: 7px 14px;
+  white-space: nowrap;
+  border: 1px solid rgba(200, 164, 92, 0.65);
+  border-radius: 999px;
+  background: transparent;
+  color: #9fb6c9;
+  font:
+    600 12px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.04em;
+}
+.app-shell[data-skin='observatorio'] .theme-nav-tabs button.is-active {
+  background: #c8a45c;
+  border-color: #e6b566;
+  color: #0d1b2a;
+  box-shadow: 0 0 16px rgba(200, 164, 92, 0.45);
+}
+.app-shell[data-skin='observatorio'] .theme-nav-tab-icon {
+  background: transparent;
+  color: #c8a45c;
+  font-size: 12px;
+}
+.app-shell[data-skin='observatorio'] .theme-nav-tabs button.is-active .theme-nav-tab-icon {
+  color: #0d1b2a;
+}
+.app-shell[data-skin='observatorio'] .theme-nav-search {
+  inline-size: 190px;
+  margin-inline-start: auto;
+  border: 1px solid rgba(200, 164, 92, 0.65);
+  border-radius: 999px;
+  background: #0a1522;
+  color: #e7edf2;
+}
+.app-shell[data-skin='observatorio'] .theme-nav-count {
+  flex: none;
+  white-space: nowrap;
+  color: #c8a45c;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.1em;
+}
+
+.app-shell[data-skin='observatorio'] .npr-shell {
+  border: 1px solid #c8a45c;
+  border-radius: 999px;
+  background: #0d1b2a;
+  box-shadow: 0 0 26px rgba(200, 164, 92, 0.22);
+  color: #e7edf2;
+}
+.app-shell[data-skin='observatorio'] .npr-title,
+.app-shell[data-skin='observatorio'] .npr-artist {
+  color: #e7edf2;
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+}
+.app-shell[data-skin='observatorio'] .npr-tags,
+.app-shell[data-skin='observatorio'] .npr-time {
+  color: #9fb6c9;
+  font-family: 'JetBrains Mono', monospace;
+}
+.app-shell[data-skin='observatorio'] .npr-cover {
+  border: 1px solid #c8a45c;
+  border-radius: 50%;
+}
+.app-shell[data-skin='observatorio'] .npr-fav {
+  color: #e6b566;
+  border-color: #c8a45c;
+}
+.app-shell[data-skin='observatorio'] .npr-ctl,
+.app-shell[data-skin='observatorio'] .npr-vol-btn,
+.app-shell[data-skin='observatorio'] .npr-mini-btn {
+  border: 1px solid #c8a45c;
+  border-radius: 50%;
+  background: #10202f;
+  color: #e7edf2;
+}
+.app-shell[data-skin='observatorio'] .npr-play {
+  border: 1px solid #e6b566;
+  border-radius: 50%;
+  background: #c8a45c;
+  color: #0d1b2a;
+  box-shadow: 0 0 18px rgba(230, 181, 102, 0.5);
+}
+.app-shell[data-skin='observatorio'] .npr-seek-fill,
+.app-shell[data-skin='observatorio'] .npr-vol-fill {
+  background: #e6b566;
+}
+.app-shell[data-skin='observatorio'] .npr-seek-wrap,
+.app-shell[data-skin='observatorio'] .npr-vol-wrap {
+  border: 1px solid #c8a45c;
+  border-radius: 999px;
+  background: #0a1522;
+}
+.app-shell[data-skin='observatorio'] .npr-seek-wrap::before,
+.app-shell[data-skin='observatorio'] .npr-vol-wrap::before {
+  border-radius: 999px;
+  background: #10202f;
+}
+.app-shell[data-skin='observatorio'] .npr-seek,
+.app-shell[data-skin='observatorio'] .npr-vol {
+  background: transparent;
+}
+.app-shell[data-skin='observatorio'] .npr-seek::-webkit-slider-thumb,
+.app-shell[data-skin='observatorio'] .npr-vol::-webkit-slider-thumb {
+  border: 1px solid #c8a45c;
+  border-radius: 50%;
+  background: #e7edf2;
 }
 
 /* ── Ajustes finales de encuadre ── */

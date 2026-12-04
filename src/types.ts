@@ -161,8 +161,8 @@ export interface ToolProgress {
   estado: string;
 }
 
-/** Los tres temos oficiales, implementados como skins registrados. */
-export type ThemeMode = 'kawaii' | 'arcade' | 'zine';
+/** Los temas oficiales, implementados como skins registrados. */
+export type ThemeMode = 'kawaii' | 'arcade' | 'zine' | 'herbario' | 'dragon' | 'observatorio';
 
 export interface ThemeOption {
   id: string;
@@ -201,6 +201,14 @@ export interface FolderExplorerData {
   allFolderTracks: ScannedTrack[];
   currentPathStr: string;
   rootFolderName: string;
+}
+
+/** Una carpeta tal como la recibe la biblioteca de cada tema propio. */
+export interface CarpetaDeBiblioteca {
+  name: string;
+  relativePath: string;
+  trackCount: number;
+  coverUrl: string | null;
 }
 
 export interface Playlist {

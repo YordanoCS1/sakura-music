@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sakura · segunda tanda v2</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px 26px 60px;
+        background: #0b0c0f;
+        color: #e7e4dc;
+        font: 13px/1.55 'Segoe UI', system-ui, sans-serif;
+      }
+      .galeria {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(620px, 1fr));
+        gap: 22px;
+        max-width: 1460px;
+        margin: 0 auto;
+      }
+      h1 {
+        max-width: 1460px;
+        margin: 0 auto 24px;
+        font: 600 38px/1 'Palatino Linotype', Georgia, serif;
+      }
+      .concepto {
+        border: 1px solid #242832;
+        border-radius: 16px;
+        background: #14171d;
+        padding: 16px;
+      }
+      .concepto > header {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .concepto h2 {
+        margin: 0;
+        font: 600 21px 'Palatino Linotype', Georgia, serif;
+      }
+      .concepto p {
+        margin: 0;
+        color: #98a0ad;
+      }
+      .vistas {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      figcaption {
+        font: 700 10px 'Consolas', monospace;
+        letter-spacing: 0.14em;
+        color: #7c8492;
+        margin-bottom: 6px;
+      }
+      figure {
+        margin: 0;
+      }
+      .lienzo {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      /* ═══════ 1 · SUMI-E · tríptico de tinta sobre arroz ═══════ */
+      [data-tema='sumie'] .lienzo {
+        background:
+          radial-gradient(ellipse at 70% 20%, #fdfbf4, #f1ebda 70%),
+          #f1ebda;
+        color: #1a1a18;
+      }
+      [data-tema='sumie'] .papel::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.025) 0 1px,
+          transparent 1px 6px
+        );
+        pointer-events: none;
+      }
+      [data-tema='sumie'] .sello {
+        position: absolute;
+        z-index: 4;
+        inset: 8px auto auto 10px;
+        inline-size: 20px;
+        block-size: 20px;
+        border: 1.6px solid #b32f22;
+        display: grid;
+        place-items: center;
+        color: #b32f22;
+        font: 700 11px 'SimSun', serif;
+        transform: rotate(-4deg);
+      }
+      [data-tema='sumie'] .vtext {
+        position: absolute;
+        z-index: 4;
+        inset: 18px 12px auto auto;
+        writing-mode: vertical-rl;
+        font: 600 12px 'SimSun', 'Songti SC', serif;
+        letter-spacing: 0.3em;
+        color: #2b2a26;
+      }
+      [data-tema='sumie'] .tinta {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+      [data-tema='sumie'] .tinta svg {
+        inline-size: 78%;
+        block-size: auto;
+      }
+      [data-tema='sumie'] .barra {
+        position: absolute;
+        inset: auto 0 0;
+        display: flex;
+        gap: 3px;
+        padding: 5px 10px;
+        background: rgba(241, 235, 218, 0.9);
+        border-top: 1px solid #cfc6ae;
+        font: 500 8px 'Segoe UI', sans-serif;
+        z-index: 5;
+      }
+      [data-tema='sumie'] .barra span {
+        padding: 1px 6px;
+      }
+      [data-tema='sumie'] .barra span.on {
+        border-bottom: 2px solid #b32f22;
+        font-weight: 700;
+      }
+      [data-tema='sumie'] .titulo-home {
+        position: absolute;
+        z-index: 3;
+        inset: auto auto 38px 12px;
+        max-inline-size: 44%;
+        font: 600 17px/1.2 'Palatino Linotype', Georgia, serif;
+      }
+      [data-tema='sumie'] .nota {
+        position: absolute;
+        z-index: 3;
+        inset: auto auto 22px 12px;
+        font-size: 8.5px;
+        color: #6b665a;
+      }
+      /* biblioteca: tres columnas de rollos */
+      [data-tema='sumie'] .rollos {
+        position: absolute;
+        inset: 34px 10px 26px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      [data-tema='sumie'] .rollo {
+        position: relative;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        border-top: 5px solid #2b2a26;
+        border-bottom: 5px solid #2b2a26;
+        background: #fdfbf4;
+        box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.12);
+      }
+      [data-tema='sumie'] .rollo .cara {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 5px 2px;
+        border-bottom: 1px dashed #cfc6ae;
+      }
+      [data-tema='sumie'] .rollo .cover {
+        inline-size: 20px;
+        block-size: 20px;
+        border-radius: 50%;
+        filter: grayscale(0.4) contrast(1.1);
+      }
+      [data-tema='sumie'] .rollo strong {
+        font: 600 7.5px 'Palatino Linotype', Georgia, serif;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      [data-tema='sumie'] .rollo small {
+        font: 6.5px 'Segoe UI', sans-serif;
+        color: #7c7666;
+      }
+      [data-tema='sumie'] .rollo .trazo {
+        position: absolute;
+        inset: 22px 4px 4px;
+        opacity: 0.35;
+      }
+      [data-tema='sumie'] .rollo.is-activo {
+        border-color: #b32f22;
+        background: #fffdf6;
+      }
+      [data-tema='sumie'] .rollo.is-activo::after {
+        content: '官';
+        position: absolute;
+        inset: auto 3px 3px auto;
+        font: 700 11px 'SimSun', serif;
+        color: #b32f22;
+      }
+
+      /* ═══════ 2 · CARTÓGRAFO · mapa de rutas a lápiz ═══════ */
+      [data-tema='cartografo'] .lienzo {
+        background:
+          radial-gradient(ellipse at 30% 20%, #f7f0dd, #e7dcbf 75%),
+          #e7dcbf;
+        color: #3b3427;
+      }
+      [data-tema='cartografo'] .rejilla {
+        position: absolute;
+        inset: 0;
+        background:
+          repeating-linear-gradient(0deg, transparent 0 23px, #b5a98633 23px 24px),
+          repeating-linear-gradient(90deg, transparent 0 23px, #b5a98633 23px 24px);
+      }
+      [data-tema='cartografo'] .mapa {
+        position: absolute;
+        inset: 0;
+      }
+      [data-tema='cartografo'] .brújula {
+        position: absolute;
+        z-index: 2;
+        inset: 14px auto auto 14px;
+        inline-size: 48px;
+        block-size: 48px;
+        opacity: 0.75;
+      }
+      [data-tema='cartografo'] .etiqueta {
+        position: absolute;
+        z-index: 3;
+        font: 600 9px 'Consolas', monospace;
+        letter-spacing: 0.12em;
+        color: #7a6a48;
+        text-transform: uppercase;
+      }
+      [data-tema='cartografo'] .titulo-home {
+        position: absolute;
+        z-index: 3;
+        inset: auto 12px 60px auto;
+        inline-size: 52%;
+        font: 600 19px/1.15 'Palatino Linotype', Georgia, serif;
+        color: #2f2a1f;
+        text-align: right;
+      }
+      [data-tema='cartografo'] .barra {
+        position: absolute;
+        inset: auto 0 0;
+        display: flex;
+        justify-content: flex-end;
+        gap: 3px;
+        padding: 5px 10px;
+        background: rgba(231, 220, 191, 0.92);
+        border-top: 1px solid #c4b692;
+        font: 500 8px 'Segoe UI', sans-serif;
+        z-index: 5;
+      }
+      [data-tema='cartografo'] .barra span {
+        padding: 1px 6px;
+      }
+      [data-tema='cartografo'] .barra span.on {
+        border-bottom: 2px solid #a35a2a;
+        font-weight: 700;
+      }
+      /* pistas como estrellas de ruta */
+      [data-tema='cartografo'] .paradas {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+      }
+      [data-tema='cartografo'] .parada {
+        position: absolute;
+        translate: -50% -50%;
+        display: grid;
+        justify-items: center;
+        gap: 2px;
+        inline-size: 64px;
+      }
+      [data-tema='cartografo'] .parada .nodo {
+        inline-size: 34px;
+        block-size: 34px;
+        border-radius: 50%;
+        border: 2px solid #7a6a48;
+        background: #f7f0dd;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 2px 6px rgba(60, 50, 30, 0.25);
+        overflow: hidden;
+      }
+      [data-tema='cartografo'] .parada .nodo .cover {
+        inline-size: 100%;
+        block-size: 100%;
+      }
+      [data-tema='cartografo'] .parada span {
+        font: 700 6.5px 'Consolas', monospace;
+        color: #4a4030;
+        max-inline-size: 64px;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        background: rgba(247, 240, 221, 0.85);
+        padding: 0 3px;
+        border-radius: 2px;
+      }
+      [data-tema='cartografo'] .parada.is-activo .nodo {
+        border-color: #a35a2a;
+        box-shadow:
+          0 0 0 3px #a35a2a33,
+          0 0 14px #a35a2a66;
+      }
+      [data-tema='cartografo'] .parada.is-activo .nodo::after {
+        content: '';
+        position: absolute;
+        inline-size: 44px;
+        block-size: 44px;
+        border-radius: 50%;
+        border: 1px dashed #a35a2a;
+        animation: spin 12s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ═══════ 3 · CIRCO · entrada de la carpa ═══════ */
+      [data-tema='circo'] .lienzo {
+        background:
+          radial-gradient(circle at 50% 118%, #f3d9a4 0 34%, transparent 34.5%),
+          repeating-linear-gradient(
+            112deg,
+            #b3243b 0 26px,
+            #f6e8cf 26px 52px
+          );
+        color: #2c1418;
+      }
+      [data-tema='circo'] .carpa {
+        position: absolute;
+        inset: 0;
+      }
+      [data-tema='circo'] .cortina {
+        position: absolute;
+        z-index: 3;
+        inset: 0 auto 0 0;
+        inline-size: 34%;
+        background: repeating-linear-gradient(90deg, #8f1528 0 12px, #b3243b 12px 22px, #c9374f 22px 26px);
+        clip-path: polygon(0 0, 100% 0, 92% 12%, 100% 22%, 90% 34%, 100% 46%, 91% 58%, 100% 70%, 92% 82%, 100% 92%, 94% 100%, 0 100%);
+        box-shadow: inset -10px 0 24px rgba(0, 0, 0, 0.35);
+      }
+      [data-tema='circo'] .cortina-r {
+        inset: 0 0 0 auto;
+        translate: 0 0;
+        transform: scaleX(-1);
+      }
+      [data-tema='circo'] .letrero-circo {
+        position: absolute;
+        z-index: 4;
+        inset: 20px auto auto 50%;
+        translate: -50% 0;
+        display: grid;
+        justify-items: center;
+        gap: 2px;
+      }
+      [data-tema='circo'] .letrero-circo b {
+        font: 800 22px 'Georgia', serif;
+        letter-spacing: 0.02em;
+        color: #8f1528;
+        text-shadow: 0 1px 0 #f6e8cf;
+        white-space: nowrap;
+        padding: 0 10px;
+        background: #f6e8cf;
+        border: 2px solid #8f1528;
+        rotate: -2deg;
+      }
+      [data-tema='circo'] .letrero-circo i {
+        font-style: normal;
+        font: 700 7px 'Consolas', monospace;
+        letter-spacing: 0.3em;
+        color: #8f1528;
+      }
+      [data-tema='circo'] .focos i {
+        position: absolute;
+        inline-size: 3px;
+        block-size: 3px;
+        border-radius: 50%;
+        background: #fff3c4;
+        box-shadow: 0 0 6px #ffd76a;
+      }
+      [data-tema='circo'] .aro-circo {
+        position: absolute;
+        z-index: 2;
+        inset: auto auto 18px 50%;
+        translate: -50% 0;
+        inline-size: 52px;
+        block-size: 74px;
+        border-radius: 50% 50% 4px 4px;
+        border: 3px solid #8f1528;
+        background: radial-gradient(ellipse at 50% 80%, #2c1418 0 40%, #7a1224 41%);
+        display: grid;
+        place-items: center;
+        color: #ffd76a;
+        font: 700 8px 'Consolas', monospace;
+      }
+      [data-tema='circo'] .barra {
+        position: absolute;
+        inset: auto 0 0;
+        display: flex;
+        gap: 3px;
+        padding: 5px 10px;
+        background: #2c1418;
+        color: #f6e8cf;
+        font: 500 8px 'Segoe UI', sans-serif;
+        z-index: 5;
+      }
+      [data-tema='circo'] .barra span.on {
+        color: #ffd76a;
+        font-weight: 700;
+      }
+      /* biblioteca: gradas del circo */
+      [data-tema='circo'] .gradas {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+      }
+      [data-tema='circo'] .grada {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 8px 4px 4px;
+        border-radius: 999px;
+        border: 2px solid #2c1418;
+        background: #f6e8cf;
+        box-shadow: 3px 3px 0 #8f1528;
+      }
+      [data-tema='circo'] .grada .cover {
+        inline-size: 26px;
+        block-size: 26px;
+        border-radius: 50%;
+        border: 2px solid #2c1418;
+        overflow: hidden;
+      }
+      [data-tema='circo'] .grada span {
+        font: 800 7px 'Segoe UI', sans-serif;
+        white-space: nowrap;
+      }
+      [data-tema='circo'] .grada.is-activo {
+        background: #ffd76a;
+        box-shadow: 3px 3px 0 #2c1418;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Tres piezas de arte, no rejillas</h1>
+    <div class="galeria">
+      <!-- SUMI-E -->
+      <section class="concepto" data-tema="sumie">
+        <header>
+          <h2>Sumi-e · tinta sobre arroz</h2>
+          <p>
+            Trazo de pincel y sello rojo; pistas en rollos verticales abiertos. Es el pariente
+            noble del dragón.
+          </p>
+        </header>
+        <div class="vistas">
+          <figure>
+            <figcaption>Inicio</figcaption>
+            <div class="lienzo papel">
+              <span class="sello">桜</span>
+              <span class="vtext">一期一会</span>
+              <div class="tinta">
+                <svg viewBox="0 0 300 190">
+                  <defs>
+                    <linearGradient id="tinta" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#2b2a26" />
+                      <stop offset="1" stop-color="#5b5850" />
+                    </linearGradient>
+                  </defs>
+                  <!-- montaña lejana en gris -->
+                  <path
+                    d="M8 150c34-10 52-58 78-62 22-4 32 18 56 14 26-4 34-40 62-42 26-2 42 26 62 34 12 5 20 6 26 6"
+                    fill="none"
+                    stroke="#a9a394"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M60 150c18-4 28-26 44-24 12 1 18 12 30 10 16-2 22-22 40-22 16 0 24 14 38 18"
+                    fill="none"
+                    stroke="#c4bdac"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                  <!-- rama principal -->
+                  <path
+                    d="M22 178c44-8 76-38 104-74 20-26 38-46 66-58"
+                    fill="none"
+                    stroke="url(#tinta)"
+                    stroke-width="7"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M120 96c22-2 40 6 56 22 12 12 24 18 40 18"
+                    fill="none"
+                    stroke="url(#tinta)"
+                    stroke-width="4.2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M168 52c-2 26 6 46 22 60"
+                    fill="none"
+                    stroke="#3c3a34"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <!-- flores de ciruelo -->
+                  <g fill="#fbf7ec" stroke="#3c3a34" stroke-width="1.4">
+                    <circle cx="196" cy="38" r="5" />
+                    <circle cx="187" cy="44" r="5" />
+                    <circle cx="196" cy="49" r="5" />
+                    <circle cx="205" cy="44" r="5" />
+                    <circle cx="198" cy="62" r="4" />
+                    <circle cx="206" cy="57" r="4" />
+                    <circle cx="212" cy="62" r="4" />
+                    <circle cx="205" cy="69" r="4" />
+                    <circle cx="236" cy="58" r="4.5" />
+                    <circle cx="243" cy="54" r="4.5" />
+                    <circle cx="243" cy="62" r="4.5" />
+                    <circle cx="236" cy="66" r="4.5" />
+                    <circle cx="60" cy="150" r="4" />
+                    <circle cx="68" cy="146" r="4" />
+                    <circle cx="68" cy="154" r="4" />
+                    <circle cx="60" cy="158" r="4" />
+                  </g>
+                  <g fill="#b32f22">
+                    <circle cx="200" cy="44" r="1.6" />
+                    <circle cx="239" cy="60" r="1.5" />
+                    <circle cx="64" cy="152" r="1.4" />
+                  </g>
+                  <!-- pájaro -->
+                  <path d="M96 62c4-4 9-4 12 0M114 54c4-4 9-4 11 0" fill="none" stroke="#2b2a26" stroke-width="1.6" stroke-linecap="round" />
+                  <!-- hierba -->
+                  <g fill="none" stroke="#4a463e" stroke-width="1.4" stroke-linecap="round" opacity="0.8">
+                    <path d="M232 178c-2-14 2-24 8-32M240 178c2-12 8-20 16-24M226 178c-6-10-8-20-4-30" />
+                  </g>
+                </svg>
+              </div>
+              <div class="titulo-home">Un silencio dibujado con un solo pincel.</div>
+              <div class="nota">6 piezas · toca un rollo para escuchar</div>
+              <div class="barra"><span class="on">Inicio</span><span>Biblioteca</span><span>Rollos</span><span>Buscar</span></div>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>Biblioteca</figcaption>
+            <div class="lienzo papel">
+              <span class="sello">桜</span>
+              <div class="rollos">
+                <div class="rollo is-activo">
+                  <div class="cara"><span class="cover" style="background:#8e6bb8"></span><span><strong>Pista 0</strong><small>Artista 0</small></span></div>
+                  <svg class="trazo" viewBox="0 0 60 100"><path d="M10 88c16-8 22-30 18-50 10 8 16 22 22 34" fill="none" stroke="#2b2a26" stroke-width="1.6" stroke-linecap="round" /></svg>
+                </div>
+                <div class="rollo"><div class="cara"><span class="cover" style="background:#2b5876"></span><span><strong>Pista 1</strong><small>Artista 1</small></span></div></div>
+                <div class="rollo"><div class="cara"><span class="cover" style="background:#d4af37"></span><span><strong>Pista 2</strong><small>Artista 2</small></span></div></div>
+                <div class="rollo"><div class="cara"><span class="cover" style="background:#3f7d5a"></span><span><strong>Pista 3</strong><small>Artista 3</small></span></div></div>
+                <div class="rollo"><div class="cara"><span class="cover" style="background:#8e4b8e"></span><span><strong>Pista 4</strong><small>Artista 4</small></span></div></div>
+                <div class="rollo"><div class="cara"><span class="cover" style="background:#c14b32"></span><span><strong>Pista 5</strong><small>Artista 5</small></span></div></div>
+              </div>
+              <div class="barra"><span>Inicio</span><span class="on">Biblioteca</span><span>Rollos</span><span>Buscar</span></div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- CARTÓGRAFO -->
+      <section class="concepto" data-tema="cartografo">
+        <header>
+          <h2>Cartógrafo · rutas a lápiz</h2>
+          <p>
+            Mapa de navegación con rosas de los vientos, línea de rumbo punteada y las pistas como
+            puertos marcados.
+          </p>
+        </header>
+        <div class="vistas">
+          <figure>
+            <figcaption>Inicio</figcaption>
+            <div class="lienzo">
+              <div class="rejilla"></div>
+              <div class="mapa">
+                <svg viewBox="0 0 600 375" preserveAspectRatio="none" style="width:100%;height:100%">
+                  <g fill="none" stroke="#9c8d68" stroke-width="1">
+                    <path d="M0 90c60 20 120-20 180 0s120 26 190-6 160-10 230 6" />
+                    <path d="M0 150c70 30 130-14 200 6s140 20 210-12 130-6 190 8" opacity="0.7" />
+                    <path d="M0 250c80 10 110-30 190-10s120 40 200 10 130-26 210 0" />
+                    <path d="M420 0c-10 60 30 90 10 150s-30 120 10 225" opacity="0.6" />
+                    <path d="M120 0c20 80-20 130 10 210s20 110-10 165" opacity="0.6" />
+                  </g>
+                  <path
+                    d="M70 300c80-60 120-30 170-90s120-20 160-90 110-40 130-70"
+                    fill="none"
+                    stroke="#a35a2a"
+                    stroke-width="1.6"
+                    stroke-dasharray="4 6"
+                  />
+                  <g fill="none" stroke="#8a7a56" stroke-width="1">
+                    <path d="M40 330c30-40 46-40 70-10s40 30 66-6" />
+                    <path d="M470 300c26-20 40-40 70-30" />
+                  </g>
+                  <text x="300" y="48" font-family="Consolas, monospace" font-size="10" fill="#9c8d68">MARE SAKURAE</text>
+                </svg>
+              </div>
+              <svg class="brújula" viewBox="0 0 100 100">
+                <g fill="none" stroke="#7a6a48" stroke-width="1">
+                  <circle cx="50" cy="50" r="40" />
+                  <circle cx="50" cy="50" r="30" stroke-dasharray="2 3" />
+                  <path d="M50 8v84M8 50h84M20 20l60 60M80 20L20 80" opacity="0.6" />
+                </g>
+                <path d="M50 14l7 30-7 6-7-6Z" fill="#a35a2a" />
+                <path d="M50 86l-7-30 7-6 7 6Z" fill="#7a6a48" opacity="0.6" />
+                <text x="50" y="6" font-size="8" text-anchor="middle" fill="#a35a2a" font-family="Georgia">N</text>
+              </svg>
+              <span class="etiqueta" style="inset: 14px 100px auto auto">48°N · 12°E</span>
+              <span class="etiqueta" style="inset: auto auto 70px 12px">PUERTO DE SALIDA</span>
+              <div class="titulo-home">Cada canción, un puerto. Cada disco, una ruta.</div>
+              <div class="barra"><span>Inicio</span><span class="on">Rutas</span><span>Puertos</span><span>Buscar</span></div>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>Biblioteca</figcaption>
+            <div class="lienzo">
+              <div class="rejilla"></div>
+              <div class="mapa">
+                <svg viewBox="0 0 600 375" preserveAspectRatio="none" style="width:100%;height:100%">
+                  <g fill="none" stroke="#9c8d68" stroke-width="1">
+                    <path d="M0 110c60 20 120-20 180 0s120 26 190-6 160-10 230 6" />
+                    <path d="M0 260c80 10 110-30 190-10s120 40 200 10 130-26 210 0" />
+                  </g>
+                  <path
+                    d="M60 300c60-80 90-120 140-140s90-60 140-60 100-40 140-40"
+                    fill="none"
+                    stroke="#a35a2a"
+                    stroke-width="1.6"
+                    stroke-dasharray="4 6"
+                  />
+                </svg>
+              </div>
+              <svg class="brújula" viewBox="0 0 100 100">
+                <g fill="none" stroke="#7a6a48" stroke-width="1">
+                  <circle cx="50" cy="50" r="40" />
+                  <path d="M50 8v84M8 50h84" opacity="0.6" />
+                </g>
+                <path d="M50 14l7 30-7 6-7-6Z" fill="#a35a2a" />
+              </svg>
+              <div class="paradas">
+                <div class="parada is-activo" style="left: 16%; top: 72%"><span class="nodo"><span class="cover" style="background:#8e6bb8"></span></span><span>α · Pista 0</span></div>
+                <div class="parada" style="left: 33%; top: 47%"><span class="nodo"><span class="cover" style="background:#2b5876"></span></span><span>β · Pista 1</span></div>
+                <div class="parada" style="left: 50%; top: 32%"><span class="nodo"><span class="cover" style="background:#d4af37"></span></span><span>γ · Pista 2</span></div>
+                <div class="parada" style="left: 70%; top: 24%"><span class="nodo"><span class="cover" style="background:#3f7d5a"></span></span><span>δ · Pista 3</span></div>
+                <div class="parada" style="left: 86%; top: 34%"><span class="nodo"><span class="cover" style="background:#8e4b8e"></span></span><span>ε · Pista 4</span></div>
+                <div class="parada" style="left: 60%; top: 78%"><span class="nodo"><span class="cover" style="background:#c14b32"></span></span><span>ζ · Pista 5</span></div>
+              </div>
+              <span class="etiqueta" style="inset: 12px auto auto 12px">CARTA DE RUTA · 6 PUERTOS</span>
+              <div class="barra"><span>Inicio</span><span class="on">Puertos</span><span>Rutas</span><span>Buscar</span></div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- CIRCO -->
+      <section class="concepto" data-tema="circo">
+        <header>
+          <h2>Circo · bajo la carpa</h2>
+          <p>
+            Toldos a rayas, cortinas y focos; la biblioteca son las gradas con cada pista en su
+            palco.
+          </p>
+        </header>
+        <div class="vistas">
+          <figure>
+            <figcaption>Inicio</figcaption>
+            <div class="lienzo">
+              <div class="carpa"></div>
+              <div class="cortina"></div>
+              <div class="cortina cortina-r"></div>
+              <div class="focos">
+                <i style="left: 38%; bottom: 22%"></i><i style="left: 48%; bottom: 18%"></i
+                ><i style="left: 58%; bottom: 24%"></i><i style="left: 64%; bottom: 14%"></i>
+              </div>
+              <div class="letrero-circo"><b>SAKURA GRAND</b><i>EL MAYOR ESPECTÁCULO SONORO</i></div>
+              <div class="aro-circo">▶</div>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>Biblioteca</figcaption>
+            <div class="lienzo">
+              <div class="carpa"></div>
+              <div class="gradas">
+                <div class="grada is-activo" style="left: 24%; top: 16%; rotate: -2deg"><span class="cover" style="background:#8e6bb8"></span><span>Pista 0</span></div>
+                <div class="grada" style="left: 47%; top: 12%; rotate: 1deg"><span class="cover" style="background:#2b5876"></span><span>Pista 1</span></div>
+                <div class="grada" style="left: 70%; top: 16%; rotate: -1deg"><span class="cover" style="background:#d4af37"></span><span>Pista 2</span></div>
+                <div class="grada" style="left: 20%; top: 40%; rotate: 1deg"><span class="cover" style="background:#3f7d5a"></span><span>Pista 3</span></div>
+                <div class="grada" style="left: 44%; top: 38%; rotate: -1.5deg"><span class="cover" style="background:#8e4b8e"></span><span>Pista 4</span></div>
+                <div class="grada" style="left: 68%; top: 42%; rotate: 2deg"><span class="cover" style="background:#c14b32"></span><span>Pista 5</span></div>
+                <div class="grada" style="left: 46%; top: 68%; rotate: 0deg"><span class="cover" style="background:#8e6bb8"></span><span>+ 3 más</span></div>
+              </div>
+              <div class="barra"><span>Inicio</span><span class="on">Gradas</span><span>Palcos</span><span>Buscar</span></div>
+            </div>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

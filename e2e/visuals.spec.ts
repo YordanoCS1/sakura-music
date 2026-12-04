@@ -74,6 +74,9 @@ const temas = [
   { id: 'kawaii', home: '.tama-home', lib: '[data-library="kawaii"]' },
   { id: 'arcade', home: '.arcade-home', lib: '[data-library="arcade"]' },
   { id: 'zine', home: '.zine-home', lib: '[data-library="zine"]' },
+  { id: 'herbario', home: '.herbario-home', lib: '[data-library="herbario"]' },
+  { id: 'dragon', home: '.dragon-home', lib: '[data-library="dragon"]' },
+  { id: 'observatorio', home: '.observatorio-home', lib: '[data-library="observatorio"]' },
 ];
 
 for (const tema of temas) {

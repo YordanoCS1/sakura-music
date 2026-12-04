@@ -6,10 +6,12 @@ export default function ZineLibrary({
   total,
   activeTrack,
   navCarpetas,
-  selectorCarpetas,
+  carpetas,
+  onAbrirCarpeta,
   vacio,
   acciones,
   portadaDe,
+  getCoverSrc,
   onPlayTrack,
   onPresentTrack,
 }: LibrarySkinProps) {
@@ -27,7 +29,29 @@ export default function ZineLibrary({
         {navCarpetas}
         <span className="zine-lib-count">{total} RECORTES · PEGAR Y SONAR</span>
       </header>
-      {selectorCarpetas}
+      {carpetas.length > 0 && (
+        <div className="zine-sobres" aria-label="Sobres de recortes">
+          <span className="zine-sobres-titulo">SOBRES · {carpetas.length}</span>
+          {carpetas.map((carpeta) => (
+            <button
+              key={carpeta.relativePath}
+              type="button"
+              className="zine-sobre"
+              onClick={() => onAbrirCarpeta(carpeta.name)}
+            >
+              <span className="zine-sobre-tapa">
+                {carpeta.coverUrl ? (
+                  <img src={getCoverSrc(carpeta.coverUrl)} alt="" loading="lazy" />
+                ) : (
+                  <span aria-hidden="true">✂</span>
+                )}
+              </span>
+              <strong>{carpeta.name}</strong>
+              <small>{carpeta.trackCount} PIEZAS</small>
+            </button>
+          ))}
+        </div>
+      )}
       {vistaTracks.length === 0 ? (
         vacio
       ) : (
