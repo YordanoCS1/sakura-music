@@ -1074,3 +1074,421 @@
 .app-shell[data-skin='zine'] .zine-portada-lib strong {
   font-size: clamp(42px, 8vw, 96px);
 }
+
+/* ==========================================================================
+   KISSATEN · sala de escucha en nogal oscuro, latón y válvulas ámbar
+   ========================================================================== */
+.app-shell[data-skin='kissaten'] .titlebar {
+  background: #140d09;
+  border-bottom: 1px solid #4a3324;
+}
+.app-shell[data-skin='kissaten'] .titlebar-brand-badge {
+  background: rgba(232, 156, 60, 0.14);
+  color: #e89c3c;
+  border: 1px solid #d49b54;
+  border-radius: 999px;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.12em;
+}
+.app-shell[data-skin='kissaten'] .theme-nav {
+  background: linear-gradient(180deg, #160e0a, #1f140e);
+  border-inline-end: 1px solid #4a3324;
+}
+.app-shell[data-skin='kissaten'] .theme-nav-glifo {
+  inline-size: 44px;
+  block-size: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d49b54;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3a2618, #140d09);
+  color: #e89c3c;
+  font-size: 18px;
+  box-shadow: 0 0 18px rgba(232, 156, 60, 0.22);
+}
+.app-shell[data-skin='kissaten'] .theme-nav-name {
+  color: #f3e7d3;
+  font:
+    700 20px 'Iowan Old Style',
+    'Palatino Linotype',
+    Georgia,
+    serif;
+  letter-spacing: 0.04em;
+}
+.app-shell[data-skin='kissaten'] .theme-nav-tabs button {
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #b9a48c;
+  font-weight: 500;
+}
+.app-shell[data-skin='kissaten'] .theme-nav-tabs button:hover {
+  background: rgba(232, 156, 60, 0.08);
+  color: #f3e7d3;
+}
+.app-shell[data-skin='kissaten'] .theme-nav-tabs button.is-active {
+  background: linear-gradient(90deg, rgba(232, 156, 60, 0.22), rgba(184, 58, 45, 0.14));
+  border-color: rgba(212, 155, 84, 0.55);
+  color: #f3e7d3;
+}
+.app-shell[data-skin='kissaten'] .theme-nav-tab-icon {
+  border-radius: 50%;
+  background: #2b1d14;
+  color: #d49b54;
+  font-size: 11px;
+}
+.app-shell[data-skin='kissaten'] .theme-nav-tabs button.is-active .theme-nav-tab-icon {
+  background: #e89c3c;
+  color: #140d09;
+}
+.app-shell[data-skin='kissaten'] .theme-nav-search {
+  border: 1px solid #4a3324;
+  border-radius: 999px;
+  background: #120b08;
+  color: #f3e7d3;
+}
+.app-shell[data-skin='kissaten'] .theme-nav-count {
+  color: #d49b54;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.12em;
+}
+.app-shell[data-skin='kissaten'] .npr-shell {
+  border: 1px solid #d49b54;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(38, 26, 19, 0.96), rgba(20, 13, 9, 0.98));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  color: #f3e7d3;
+}
+.app-shell[data-skin='kissaten'] .npr-title,
+.app-shell[data-skin='kissaten'] .npr-artist {
+  color: #f3e7d3;
+}
+.app-shell[data-skin='kissaten'] .npr-tags,
+.app-shell[data-skin='kissaten'] .npr-time {
+  color: #b9a48c;
+}
+.app-shell[data-skin='kissaten'] .npr-cover {
+  border-radius: 50%;
+  border: 2px solid #d49b54;
+}
+.app-shell[data-skin='kissaten'] .npr-fav,
+.app-shell[data-skin='kissaten'] .npr-ctl,
+.app-shell[data-skin='kissaten'] .npr-vol-btn,
+.app-shell[data-skin='kissaten'] .npr-mini-btn {
+  border: 1px solid #4a3324;
+  border-radius: 50%;
+  background: #1a120d;
+  color: #d49b54;
+}
+.app-shell[data-skin='kissaten'] .npr-play {
+  border: 1px solid #f2b05a;
+  border-radius: 50%;
+  background: #e89c3c;
+  color: #140d09;
+  box-shadow: 0 0 18px rgba(232, 156, 60, 0.4);
+}
+.app-shell[data-skin='kissaten'] .npr-seek-fill,
+.app-shell[data-skin='kissaten'] .npr-vol-fill {
+  background: #e89c3c;
+}
+.app-shell[data-skin='kissaten'] .npr-seek-wrap,
+.app-shell[data-skin='kissaten'] .npr-vol-wrap {
+  border: 1px solid #4a3324;
+  border-radius: 999px;
+  background: #120b08;
+}
+.app-shell[data-skin='kissaten'] .npr-seek-wrap::before,
+.app-shell[data-skin='kissaten'] .npr-vol-wrap::before {
+  border-radius: 999px;
+  background: #2b1d14;
+}
+.app-shell[data-skin='kissaten'] .npr-seek::-webkit-slider-thumb,
+.app-shell[data-skin='kissaten'] .npr-vol::-webkit-slider-thumb {
+  border: 1px solid #d49b54;
+  border-radius: 50%;
+  background: #f3e7d3;
+}
+
+/* ==========================================================================
+   WALKMAN · hardware portátil translúcido, aguamarina y naranja Sony
+   ========================================================================== */
+.app-shell[data-skin='walkman'] .titlebar {
+  background: #dfe6ee;
+  border-bottom: 2px solid #1b1f27;
+}
+.app-shell[data-skin='walkman'] .titlebar-brand-badge {
+  background: #ff6a2b;
+  color: #ffffff;
+  border: 2px solid #1b1f27;
+  border-radius: 6px;
+  font:
+    800 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.08em;
+}
+.app-shell[data-skin='walkman'] .theme-nav {
+  background: rgba(223, 230, 238, 0.92);
+  border-inline-end: 2px solid #1b1f27;
+}
+.app-shell[data-skin='walkman'] .theme-nav-glifo {
+  inline-size: 44px;
+  block-size: 44px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #1b1f27;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #22c4b9, #159e95);
+  color: #ffffff;
+  font-size: 18px;
+  box-shadow: 3px 3px 0 #1b1f27;
+}
+.app-shell[data-skin='walkman'] .theme-nav-name {
+  color: #1b1f27;
+  font:
+    900 19px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.08em;
+}
+.app-shell[data-skin='walkman'] .theme-nav-tabs button {
+  padding: 8px 10px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #3f4756;
+  font-weight: 700;
+}
+.app-shell[data-skin='walkman'] .theme-nav-tabs button:hover {
+  background: #ffffff;
+  border-color: #1b1f27;
+}
+.app-shell[data-skin='walkman'] .theme-nav-tabs button.is-active {
+  background: #ff6a2b;
+  border-color: #1b1f27;
+  color: #ffffff;
+  box-shadow: 3px 3px 0 #1b1f27;
+}
+.app-shell[data-skin='walkman'] .theme-nav-tab-icon {
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #1b1f27;
+  color: #1b1f27;
+  font-size: 11px;
+}
+.app-shell[data-skin='walkman'] .theme-nav-tabs button.is-active .theme-nav-tab-icon {
+  background: #1b1f27;
+  color: #ff6a2b;
+}
+.app-shell[data-skin='walkman'] .theme-nav-search {
+  border: 2px solid #1b1f27;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1b1f27;
+}
+.app-shell[data-skin='walkman'] .theme-nav-count {
+  color: #159e95;
+  font:
+    800 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.1em;
+}
+.app-shell[data-skin='walkman'] .npr-shell {
+  border: 2px solid #1b1f27;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(21, 158, 149, 0.2), rgba(245, 247, 250, 0.96));
+  backdrop-filter: blur(12px);
+  box-shadow: 6px 6px 0 #1b1f27;
+  color: #1b1f27;
+}
+.app-shell[data-skin='walkman'] .npr-title,
+.app-shell[data-skin='walkman'] .npr-artist {
+  color: #1b1f27;
+}
+.app-shell[data-skin='walkman'] .npr-tags,
+.app-shell[data-skin='walkman'] .npr-time {
+  color: #576071;
+}
+.app-shell[data-skin='walkman'] .npr-cover {
+  border: 2px solid #1b1f27;
+  border-radius: 8px;
+}
+.app-shell[data-skin='walkman'] .npr-fav,
+.app-shell[data-skin='walkman'] .npr-ctl,
+.app-shell[data-skin='walkman'] .npr-vol-btn,
+.app-shell[data-skin='walkman'] .npr-mini-btn {
+  border: 2px solid #1b1f27;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1b1f27;
+}
+.app-shell[data-skin='walkman'] .npr-play {
+  border: 2px solid #1b1f27;
+  border-radius: 10px;
+  background: #ff6a2b;
+  color: #ffffff;
+  box-shadow: 3px 3px 0 #1b1f27;
+}
+.app-shell[data-skin='walkman'] .npr-seek-fill,
+.app-shell[data-skin='walkman'] .npr-vol-fill {
+  background: #159e95;
+}
+.app-shell[data-skin='walkman'] .npr-seek-wrap,
+.app-shell[data-skin='walkman'] .npr-vol-wrap {
+  border: 2px solid #1b1f27;
+  border-radius: 6px;
+  background: #9fb39f;
+}
+.app-shell[data-skin='walkman'] .npr-seek-wrap::before,
+.app-shell[data-skin='walkman'] .npr-vol-wrap::before {
+  border-radius: 4px;
+  background: #8aa08a;
+}
+.app-shell[data-skin='walkman'] .npr-seek::-webkit-slider-thumb,
+.app-shell[data-skin='walkman'] .npr-vol::-webkit-slider-thumb {
+  border: 2px solid #1b1f27;
+  border-radius: 4px;
+  background: #ff6a2b;
+}
+
+/* ==========================================================================
+   TANABATA · cielo estrellado, hilos suspensos y papel de deseos
+   ========================================================================== */
+.app-shell[data-skin='tanabata'] .titlebar {
+  background: #050a22;
+  border-bottom: 1px dashed rgba(127, 215, 255, 0.35);
+}
+.app-shell[data-skin='tanabata'] .titlebar-brand-badge {
+  border: 1px dashed rgba(255, 158, 199, 0.55);
+  border-radius: 0;
+  background: rgba(255, 158, 199, 0.12);
+  color: #ff9ec7;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.16em;
+}
+.app-shell[data-skin='tanabata'] .theme-nav {
+  background: linear-gradient(180deg, #050a22, #0a1434);
+  border-inline-end: 1px dashed rgba(127, 215, 255, 0.35);
+}
+.app-shell[data-skin='tanabata'] .theme-nav-glifo {
+  inline-size: 44px;
+  block-size: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed #ff9ec7;
+  border-radius: 0;
+  background: rgba(255, 158, 199, 0.08);
+  color: #ff9ec7;
+  font-size: 18px;
+  box-shadow: 0 0 18px rgba(255, 158, 199, 0.28);
+}
+.app-shell[data-skin='tanabata'] .theme-nav-name {
+  color: #e8f4ff;
+  font:
+    400 20px 'Cormorant Garamond',
+    Georgia,
+    serif;
+  letter-spacing: 0.06em;
+}
+.app-shell[data-skin='tanabata'] .theme-nav-tabs button {
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #a9c3dd;
+  font-weight: 500;
+}
+.app-shell[data-skin='tanabata'] .theme-nav-tabs button:hover {
+  background: rgba(127, 215, 255, 0.08);
+  color: #e8f4ff;
+}
+.app-shell[data-skin='tanabata'] .theme-nav-tabs button.is-active {
+  border-bottom-color: #7fd7ff;
+  background: rgba(127, 215, 255, 0.12);
+  color: #e8f4ff;
+}
+.app-shell[data-skin='tanabata'] .theme-nav-tab-icon {
+  border-radius: 0;
+  background: rgba(127, 215, 255, 0.12);
+  color: #7fd7ff;
+  font-size: 11px;
+}
+.app-shell[data-skin='tanabata'] .theme-nav-tabs button.is-active .theme-nav-tab-icon {
+  background: #7fd7ff;
+  color: #050a22;
+}
+.app-shell[data-skin='tanabata'] .theme-nav-search {
+  border: 1px dashed rgba(127, 215, 255, 0.4);
+  border-radius: 0;
+  background: #050a22;
+  color: #e8f4ff;
+}
+.app-shell[data-skin='tanabata'] .theme-nav-count {
+  color: #7fd7ff;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.12em;
+}
+.app-shell[data-skin='tanabata'] .npr-shell {
+  border: 1px dashed rgba(127, 215, 255, 0.5);
+  border-radius: 0;
+  background: linear-gradient(135deg, rgba(5, 10, 34, 0.96), rgba(20, 35, 86, 0.96));
+  box-shadow: 0 0 24px rgba(127, 215, 255, 0.16);
+  color: #e8f4ff;
+}
+.app-shell[data-skin='tanabata'] .npr-title,
+.app-shell[data-skin='tanabata'] .npr-artist {
+  color: #e8f4ff;
+}
+.app-shell[data-skin='tanabata'] .npr-tags,
+.app-shell[data-skin='tanabata'] .npr-time {
+  color: #a9c3dd;
+}
+.app-shell[data-skin='tanabata'] .npr-cover {
+  border: 1px solid #7fd7ff;
+  border-radius: 0;
+}
+.app-shell[data-skin='tanabata'] .npr-fav,
+.app-shell[data-skin='tanabata'] .npr-ctl,
+.app-shell[data-skin='tanabata'] .npr-vol-btn,
+.app-shell[data-skin='tanabata'] .npr-mini-btn {
+  border: 1px solid rgba(127, 215, 255, 0.35);
+  border-radius: 0;
+  background: #0a1434;
+  color: #7fd7ff;
+}
+.app-shell[data-skin='tanabata'] .npr-play {
+  border: 0;
+  border-radius: 0;
+  background: #7fd7ff;
+  color: #050a22;
+  box-shadow: 0 0 18px rgba(127, 215, 255, 0.45);
+}
+.app-shell[data-skin='tanabata'] .npr-seek-fill,
+.app-shell[data-skin='tanabata'] .npr-vol-fill {
+  background: #7fd7ff;
+}
+.app-shell[data-skin='tanabata'] .npr-seek-wrap,
+.app-shell[data-skin='tanabata'] .npr-vol-wrap {
+  border: 1px solid rgba(127, 215, 255, 0.3);
+  border-radius: 0;
+  background: #050a22;
+}
+.app-shell[data-skin='tanabata'] .npr-seek-wrap::before,
+.app-shell[data-skin='tanabata'] .npr-vol-wrap::before {
+  border-radius: 0;
+  background: #142356;
+}
+.app-shell[data-skin='tanabata'] .npr-seek::-webkit-slider-thumb,
+.app-shell[data-skin='tanabata'] .npr-vol::-webkit-slider-thumb {
+  border: 1px solid #7fd7ff;
+  border-radius: 0;
+  background: #ff9ec7;
+}

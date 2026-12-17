@@ -6,6 +6,7 @@ import QueueDragon from './QueueDragon';
 import QueueHerbario from './QueueHerbario';
 import QueueKawaii from './QueueKawaii';
 import QueueObservatorio from './QueueObservatorio';
+import QueueTanabata from './QueueTanabata';
 import QueueZine from './QueueZine';
 
 /** Cada tema dibuja su cola con su propio vocabulario, no con la misma fila. */
@@ -16,6 +17,9 @@ export const CUERPOS: Record<ThemeMode, ComponentType<CuerpoQueueProps>> = {
   herbario: QueueHerbario,
   dragon: QueueDragon,
   observatorio: QueueObservatorio,
+  kissaten: QueueObservatorio,
+  walkman: QueueArcade,
+  tanabata: QueueTanabata,
 };
 
 export const TEXTOS: Record<
@@ -57,5 +61,23 @@ export const TEXTOS: Record<
     etiqueta: 'ÓRBITAS · MOTOR RUST',
     titulo: 'Cartas en órbita',
     nota: 'Seguimiento de señales con yt-dlp + ffmpeg.',
+  },
+  kissaten: {
+    glifo: '◉',
+    etiqueta: 'DISQUERA · MOTOR RUST',
+    titulo: 'Discos en espera',
+    nota: 'Cada pista se prensa antes de pasar al plato.',
+  },
+  walkman: {
+    glifo: '▶',
+    etiqueta: 'GRABACIÓN · MOTOR RUST',
+    titulo: 'Pistas en cinta',
+    nota: 'Las canciones se graban en el casete en orden.',
+  },
+  tanabata: {
+    glifo: '星',
+    etiqueta: 'DESEOS · MOTOR RUST',
+    titulo: 'Deseos en la cuerda',
+    nota: 'Cada pista sube por el hilo con yt-dlp + ffmpeg antes de colgarse.',
   },
 };

@@ -48,10 +48,16 @@ interface NowPlayingPanelProps {
 
 type Vista = 'detalles' | 'letras' | 'album' | 'artista';
 
-const GLIFOS: Partial<Record<ThemeMode, string>> = {
+export const GLIFOS: Partial<Record<ThemeMode, string>> = {
   kawaii: '◕',
   arcade: '★',
   zine: '✦',
+  herbario: '❧',
+  dragon: '龍',
+  observatorio: '◎',
+  kissaten: '◉',
+  walkman: '▶',
+  tanabata: '星',
 };
 
 /** Panel "Ahora suena" ampliado, con identidad visual por tema. */

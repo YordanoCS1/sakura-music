@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import type { HomeSkinProps } from '../../contrato';
 
-export default function ArcadeHome({ tracks, getCoverSrc, onNavigate }: HomeSkinProps) {
+export default function ArcadeHome({ trackCount, tracks, getCoverSrc, onNavigate }: HomeSkinProps) {
   const [jugandoArcade, setJugandoArcade] = useState(false);
   const destacada = tracks[0];
   return (
@@ -16,7 +16,11 @@ export default function ArcadeHome({ tracks, getCoverSrc, onNavigate }: HomeSkin
           <h1>
             LA MÚSICA ES UN <em>JUEGO</em>
           </h1>
-          <p>Seis pistas, seis cartuchos. Pulsa el botón, elige un cartucho y sube de nivel.</p>
+          <p>
+            {trackCount} {trackCount === 1 ? 'pista' : 'pistas'},{' '}
+            {trackCount === 1 ? 'un cartucho' : `${trackCount} cartuchos`}. Pulsa el botón, elige un
+            cartucho y sube de nivel.
+          </p>
           <div className="arcade-acciones">
             <button type="button" onClick={() => onNavigate('library')}>
               Explorar cartuchos <ArrowRight className="w-4 h-4" />
@@ -39,9 +43,16 @@ export default function ArcadeHome({ tracks, getCoverSrc, onNavigate }: HomeSkin
                 )}
               </span>
               <span className="arcade-destacada-texto">
-                <small>MEJOR PUNTUACIÓN</small>
+                <small>MEJOR PUNTUACIÓN · #01</small>
                 <strong>{destacada.title}</strong>
                 <em>{destacada.artist}</em>
+                <span className="arcade-destacada-meta">
+                  <span>{destacada.format || 'FLAC'}</span>
+                  <span>{destacada.duration_str || '3:20'}</span>
+                </span>
+              </span>
+              <span className="arcade-destacada-cta" aria-hidden="true">
+                PLAY ▶
               </span>
             </button>
           )}
@@ -70,6 +81,11 @@ export default function ArcadeHome({ tracks, getCoverSrc, onNavigate }: HomeSkin
               SAKURA
             </text>
             <path d="M40 76 H280 L268 132 H52 Z" fill="#3d2259" stroke="#d6ff5c" strokeWidth="4" />
+            {/* Rejillas de altavoz */}
+            <g stroke="#4de8ff" strokeWidth="2" opacity="0.6">
+              <path d="M68 96 h28 M68 104 h28 M68 112 h28" />
+              <path d="M224 96 h28 M224 104 h28 M224 112 h28" />
+            </g>
             <rect
               x="58"
               y="140"
@@ -82,25 +98,27 @@ export default function ArcadeHome({ tracks, getCoverSrc, onNavigate }: HomeSkin
             />
             <rect x="72" y="154" width="176" height="122" rx="8" fill="#1d1b2a" />
             <path d="M80 162 H240 V224 H80 Z" fill="#2a1840" opacity=".6" />
+            {/* Reflejo CRT */}
+            <path d="M82 162 L134 162 L98 258 L82 258 Z" fill="#ffffff" opacity="0.05" />
             <text
               x="160"
-              y="192"
+              y="190"
               textAnchor="middle"
               fill="#4de8ff"
               fontFamily="monospace"
               fontSize="13"
             >
-              1UP 002400
+              {jugandoArcade ? 'STAGE 01 · GO!' : '1UP 002400'}
             </text>
             <text
               x="160"
-              y="226"
+              y="224"
               textAnchor="middle"
               fill="#d6ff5c"
               fontFamily="monospace"
               fontSize="12"
             >
-              INSERT COIN
+              {jugandoArcade ? '♪ PLAYING ♪' : 'INSERT COIN'}
             </text>
             <text
               x="160"

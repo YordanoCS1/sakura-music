@@ -44,7 +44,21 @@ test.beforeEach(async ({ page }) => {
         tracks_loaded: tracks.length,
       },
       get_default_music_dir: null,
-      get_download_queue: [],
+      get_download_queue: [
+        {
+          id: 'dl-visual',
+          title: 'Descarga de referencia',
+          artist: 'Artista',
+          url: 'https://www.youtube.com/watch?v=visual',
+          format: 'FLAC',
+          output_dir: 'D:\\Music',
+          status: 'descargando',
+          progress: 42,
+          speed: '1.2 MB/s',
+          created_at: 1_767_242_800,
+          file_path: null,
+        },
+      ],
       tools_status: [],
       remote_is_enabled: false,
       remote_local_ip: '127.0.0.1',
@@ -71,12 +85,40 @@ test.beforeEach(async ({ page }) => {
 });
 
 const temas = [
-  { id: 'kawaii', home: '.tama-home', lib: '[data-library="kawaii"]' },
-  { id: 'arcade', home: '.arcade-home', lib: '[data-library="arcade"]' },
-  { id: 'zine', home: '.zine-home', lib: '[data-library="zine"]' },
-  { id: 'herbario', home: '.herbario-home', lib: '[data-library="herbario"]' },
-  { id: 'dragon', home: '.dragon-home', lib: '[data-library="dragon"]' },
-  { id: 'observatorio', home: '.observatorio-home', lib: '[data-library="observatorio"]' },
+  { id: 'kawaii', home: '.tama-home', lib: '[data-library="kawaii"]', pistas: '[data-track-id]' },
+  { id: 'arcade', home: '.arcade-home', lib: '[data-library="arcade"]', pistas: '[data-track-id]' },
+  { id: 'zine', home: '.zine-home', lib: '[data-library="zine"]', pistas: '[data-track-id]' },
+  {
+    id: 'herbario',
+    home: '.herbario-home',
+    lib: '[data-library="herbario"]',
+    pistas: '[data-track-id]',
+  },
+  { id: 'dragon', home: '.dragon-home', lib: '[data-library="dragon"]', pistas: '[data-track-id]' },
+  {
+    id: 'observatorio',
+    home: '.observatorio-home',
+    lib: '[data-library="observatorio"]',
+    pistas: '[data-track-id]',
+  },
+  {
+    id: 'kissaten',
+    home: '.kissaten-home',
+    lib: '[data-library="kissaten"]',
+    pistas: '.kissaten-funda',
+  },
+  {
+    id: 'walkman',
+    home: '.walkman-home',
+    lib: '[data-library="walkman"]',
+    pistas: '.walkman-casete-card',
+  },
+  {
+    id: 'tanabata',
+    home: '.tanabata-home',
+    lib: '[data-library="tanabata"]',
+    pistas: '.tanabata-tanzaku',
+  },
 ];
 
 for (const tema of temas) {
@@ -93,8 +135,37 @@ for (const tema of temas) {
 
     await page.getByRole('tab', { name: /Biblioteca/ }).click();
     await expect(page.locator(tema.lib)).toBeVisible();
-    await expect(page.locator('[data-track-id]')).toHaveCount(6);
+    await expect(page.locator(tema.pistas)).toHaveCount(6);
     await page.waitForTimeout(250);
     await page.screenshot({ path: `test-results/referencia-${tema.id}-library.png` });
   });
 }
+
+test('cola y panel ahora suena por tema', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto('/');
+  await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+
+  for (const tema of temas) {
+    await page.evaluate((id) => localStorage.setItem('sakura_theme', id), tema.id);
+    await page.reload();
+    await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+    await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', tema.id);
+
+    await page.getByRole('tab', { name: /Cola/ }).click();
+    await expect(page.locator('.tqueue')).toBeVisible();
+    await page.waitForTimeout(200);
+    await page.screenshot({ path: `test-results/referencia-${tema.id}-queue.png` });
+
+    await page.getByRole('tab', { name: /Biblioteca/ }).click();
+    await page
+      .getByRole('button', { name: /Reproducir/ })
+      .first()
+      .click();
+    await page.locator('.npr-cover').click();
+    const panel = page.getByRole('dialog', { name: 'Ahora reproduciendo' });
+    await expect(panel).toBeVisible();
+    await page.waitForTimeout(200);
+    await page.screenshot({ path: `test-results/referencia-${tema.id}-panel.png` });
+  }
+});

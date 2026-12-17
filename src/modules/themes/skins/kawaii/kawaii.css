@@ -646,6 +646,12 @@ html[data-theme-transition='kawaii'] #theme-panel.panel-enter {
   color: #35293d;
 }
 
+.tama-botones button.is-active {
+  outline: 3px solid #35293d;
+  outline-offset: 2px;
+  transform: translateY(-2px);
+}
+
 .tama-acciones {
   display: flex;
   gap: 10px;
@@ -670,6 +676,7 @@ html[data-theme-transition='kawaii'] #theme-panel.panel-enter {
 }
 
 .tama-dispositivo {
+  position: relative;
   inline-size: min(100%, 340px);
   margin: 0 auto;
   padding: 26px 24px 18px;
@@ -679,19 +686,42 @@ html[data-theme-transition='kawaii'] #theme-panel.panel-enter {
   box-shadow: 0 26px 50px rgba(90, 50, 80, 0.22);
 }
 
+.tama-aro {
+  position: absolute;
+  inset-block-start: -18px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  inline-size: 34px;
+  block-size: 20px;
+  border: 5px solid #ff9dc1;
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+}
+
 .tama-lcd {
-  block-size: 210px;
+  block-size: 316px;
+  padding: 10px 14px;
   border-radius: 18px;
   background: #1d1b2a;
   box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.7);
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 14px;
+  gap: 8px;
   color: #8ff0c9;
   font-family: 'JetBrains Mono', monospace;
   position: relative;
   overflow: hidden;
+}
+
+.tama-hud {
+  inline-size: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: #ff9dc1;
+  opacity: 0.9;
 }
 
 .tama-lcd::after {
@@ -702,8 +732,27 @@ html[data-theme-transition='kawaii'] #theme-panel.panel-enter {
   pointer-events: none;
 }
 
+.tama-portada {
+  inline-size: 178px;
+  block-size: 178px;
+  padding: 6px;
+  border: 3px solid #ff9dc1;
+  border-radius: 14px;
+  background: #fff7fb;
+  box-shadow: 0 6px 18px rgba(90, 50, 80, 0.28);
+  rotate: -2deg;
+}
+
+.tama-portada img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
 .tama-cara {
-  font-size: 70px;
+  font-size: 40px;
   line-height: 1;
 }
 

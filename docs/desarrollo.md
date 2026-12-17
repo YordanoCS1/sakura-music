@@ -4,6 +4,8 @@ Guía para quien se mete al código de Sakura Music 2.0: cómo instalar el entor
 cómo correr tests y tipos, qué scripts hay y cómo agregar piezas nuevas sin
 romper las garantías existentes.
 
+> Estado actual: 9 temas propios. Las cifras anteriores (3, 6, 14, 18, 21) son históricas; el catálogo vigente se lista en docs/manual/apariencia.md.
+
 ## Entorno
 
 ```powershell
@@ -27,11 +29,11 @@ Sakura_Music/
 ├── src/                          # Frontend (React 19 + TypeScript)
 │   ├── App.tsx                   # estado raíz: 7 pestañas (AppTab), player, editor, cola
 │   ├── main.tsx                  # entrada de React
-│   ├── App.css                   # Tailwind + tokens --m3-* / --accent-* / --theme-* de los 6 temas
+│   ├── App.css                   # Tailwind + tokens --m3-* / --accent-* / --theme-* de los 9 temas
 │   ├── types.ts                  # tipos compartidos (ScannedTrack, ViewMode, AppTab, ThemeMode, …)
 │   ├── components/
 │   │   ├── ZenTopNav.tsx         # navegación superior (pestañas + indicador)
-│   │   ├── ThemeNav.tsx          # navegación de los 6 temas propios
+│   │   ├── ThemeNav.tsx          # navegación de los 9 temas propios
 │   │   ├── ThemeHome.tsx         # inicio de los temas propios
 │   │   ├── ThemeLibrary.tsx      # biblioteca propia (no usa las 9 vistas genéricas)
 │   │   ├── ThemeQueue.tsx        # cola propia
@@ -180,7 +182,7 @@ de deshacer y el fallback del `ErrorBoundary`; los 41 tests E2E de `e2e/`
 verifican arranque, splash, las 7 pestañas, paleta ⌘K y teclado. Todo lo demás
 se verifica a mano: búsqueda real en YouTube, descarga en los 4 formatos,
 playlist completa, edición individual y en lote (incluido el mensaje de fallos
-parciales), iTunes/Deezer/MusicBrainz, letras `.lrc`, playlists, los 6 temas y
+parciales), iTunes/Deezer/MusicBrainz, letras `.lrc`, playlists, los 9 temas y
 sus efectos, cancelación y reintento de filas.
 
 ## Recetas para extender
@@ -205,7 +207,7 @@ bloque `.app-shell[data-skin='id']` en `src/App.css` con `--m3-*`, `--space-*`,
 `LibraryTab` de 9 vistas. Es el único camino genérico que queda: ningún tema
 oficial lo usa.
 
-**Propio (los 14 oficiales, incluido Estudio):** además de lo anterior, cree sus
+**Propio (los 9 oficiales):** además de lo anterior, cree sus
 `ThemeLibrary`/`ThemeHome`/`ThemeNav` según corresponda, con cabecera, Buscar,
 Cola, ajustes, diálogos y transiciones propios, más iconos y splash propios.
 Revisá `ViewMode` y el switcher si agregás vistas. Verificá el handoff del glifo
@@ -213,7 +215,7 @@ con `view-transition-name: sakura-glifo`. Si el tema es `space`, recordá aplica
 también `data-skin="space"` y sumar su transición (`t-estudio`).
 
 Corré `npm run build` para validar tipos y clases Tailwind. Los cambios
-limitados a la paleta usan `accent-*`; los 6 temas propios requieren estilos de
+limitados a la paleta usan `accent-*`; los 9 temas propios requieren estilos de
 superficie además de los tokens de color. Ver [ADR 0012](adr/0012-temas-multiples.md).
 
 ### Agregar una playlist o una operación de papelera

@@ -6,6 +6,8 @@ instaladores, actualizadores ni artefactos de release**: compila y ejecuta tests
 en tres plataformas. El porqué está en
 [racional-de-decisiones.md](racional-de-decisiones.md#9-sin-instalador-actualizador-ni-firma).
 
+> Estado actual: 9 temas propios. Las cifras anteriores (3, 6, 14, 18, 21) son históricas; el catálogo vigente se lista en docs/manual/apariencia.md.
+
 ## Diagrama
 
 ```mermaid
@@ -38,7 +40,7 @@ flowchart TD
 | 3 | Lint | `npm run lint` | sí | React Hooks y reglas de TypeScript |
 | 4 | Formato | `npm run format:check` | sí | Prettier en TS/TSX/JS/JSON/YAML |
 | 5 | Unitarios | `npm test` | sí | 83 tests: cola persistida, toast de deshacer, contrato IPC, `ErrorBoundary`, 17 pares de contraste y registro de skins |
-| 6 | E2E | `npm run test:e2e` | sí | 34 tests: arranque, splash, siete pestañas, paleta ⌘K, teclado, los seis temas y capturas de los 6 temas del loop visual |
+| 6 | E2E | `npm run test:e2e` | sí | 34 tests: arranque, splash, siete pestañas, paleta ⌘K, teclado, los nueve temas y capturas de los 9 temas del loop visual |
 | 7 | Build | `npm run build` | sí | `tsc` + bundle de producción |
 | 8 | Formato Rust | `cargo fmt --check` | sí | `rustfmt.toml` |
 | 9 | Lint Rust | `cargo clippy -D warnings` | sí | 0 avisos |

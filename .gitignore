@@ -50,3 +50,5 @@ legacy_python/scripts/__pycache__/
 # Crash dumps
 src-tauri/crash.txt
 crash.txt
+.codegraphy/*
+.codemap/*

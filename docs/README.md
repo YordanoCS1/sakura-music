@@ -6,6 +6,8 @@ Esta carpeta contiene la documentación técnica y de referencia del proyecto Sa
 > **Sakura Music 2.0:** el proyecto fue reescrito de Python/PySide6 a **Tauri 2.0 (Rust) + React 19 + TypeScript + Tailwind CSS**.
 > El código fuente de la versión 1.0 en Python se conserva íntegro en `legacy_python/` como referencia histórica. Ver [ADR 0009](adr/0009-migracion-tauri-2-rust.md) para el contexto de la migración, [ADR 0010](adr/0010-cierre-seguridad-atomicidad.md) para lo que se corrigió después y [ADR 0012](adr/0012-temas-multiples.md) para el sistema de 3 temas (todos propios, incluidos Sakura, Loto, La Gran Ola, Tocadiscos 3D, Karesansui, Kawaii, Arcade y Zine) y [ADR 0019](adr/0019-temas-propios-estructurales.md) para la identidad estructural de cada uno.
 
+> Estado actual: 9 temas propios. Las cifras anteriores (3, 6, 14, 18, 21) son históricas; el catálogo vigente se lista en docs/manual/apariencia.md.
+
 ## Por dónde empezar
 
 | Si desea… | Leé |
@@ -48,7 +50,7 @@ docs/
   nuevas-funciones.md         playlists, deshacer, letras y paleta
   release.md                 versionado, build, firma y publicación
   pipeline.md                diagrama y etapas del CI (94/41/59 tests)
-  diseno.md                  tokens y los 6 temas propios
+  diseno.md                  tokens y los 9 temas propios
   ipc-contract.md            59 comandos Tauri y 7 eventos (contrato frontend/Rust)
   data-formats.md            SQLite, download_queue.json y preferencias
   manual/

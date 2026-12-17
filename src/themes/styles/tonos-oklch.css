@@ -25,4 +25,16 @@
   --observatorio-hover: #efca82;
   --observatorio-activo: #a27f36;
   --observatorio-suave: #faedd5;
+  --kissaten-base: #e89c3c;
+  --kissaten-hover: #ffc366;
+  --kissaten-activo: #c07700;
+  --kissaten-suave: #ffebd6;
+  --walkman-base: #ff6a2b;
+  --walkman-hover: #ff9257;
+  --walkman-activo: #d44100;
+  --walkman-suave: #ffe7dd;
+  --tanabata-base: #7fd7ff;
+  --tanabata-hover: #a6ffff;
+  --tanabata-activo: #58b0d7;
+  --tanabata-suave: #d8f4ff;
 }

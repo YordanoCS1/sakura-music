@@ -180,22 +180,32 @@
 }
 
 .observatorio-estrella-anillo img {
-  inline-size: 56px;
-  block-size: 56px;
+  inline-size: 174px;
+  block-size: 174px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #e6b566;
-  box-shadow: 0 0 16px rgba(230, 181, 102, 0.5);
+  border: 4px solid #e6b566;
+  box-shadow:
+    0 0 0 8px rgba(200, 164, 92, 0.35),
+    0 0 26px rgba(230, 181, 102, 0.55);
 }
 
 .observatorio-estrella-anillo small {
-  color: #9fb6c9;
+  color: #e7edf2;
   font:
-    10px 'JetBrains Mono',
+    700 11px 'JetBrains Mono',
     monospace;
   letter-spacing: 0.06em;
   text-align: center;
   max-inline-size: 18ch;
+}
+
+.observatorio-estrella-anillo span {
+  color: #9fb6c9;
+  font:
+    10px 'JetBrains Mono',
+    monospace;
+  text-align: center;
 }
 
 /* ── Biblioteca: las cartas estelares caídas sobre el mapa ── */

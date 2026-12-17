@@ -6,6 +6,8 @@ ADR [0013](adr/0013-playlists-persistentes.md) a
 [data-formats.md](data-formats.md) y el contrato IPC en
 [ipc-contract.md](ipc-contract.md).
 
+> Estado actual: 9 temas propios. Las cifras anteriores (3, 6, 14, 18, 21) son históricas; el catálogo vigente se lista en docs/manual/apariencia.md.
+
 ## Identidad visual y presentación
 
 El fondo se tiñe con los colores dominantes de la carátula (`cover-glow-layer`) y transiciona suavemente al cambiar de pista. Cada tema tiene una animación de entrada propia, desactivada con `prefers-reduced-motion`. La barra de título muestra una insignia con el glifo del tema activo. Las microinteracciones usan `sonidoUI()` al cambiar de pestaña, marcar favorito o completar una descarga.
@@ -59,7 +61,7 @@ transición `t-estudio`. Paleta: grafito `#15181a`, panel `#1d2226`, ámbar
 `#f0a23c`, verde LED `#7ee081` y texto `#f2ede6`, con tipografía monospace.
 Mantiene `data-theme="space"` fijo y aplica también `data-skin="space"`. Sumó
 los snapshots `space-home-win32.png` y `space-library-win32.png` y el badge
-**PROPIO** en la galería. Los 6 temas oficiales son propios: `LibraryTab` y
+**PROPIO** en la galería. Los 9 temas oficiales son propios: `LibraryTab` y
 `ZenTopNav` quedan como fallback para temas importados.
 
 ## Cinco temas nuevos con biblioteca propia
@@ -106,9 +108,9 @@ base.
 
 ## Galería de temas y estados de carga
 
-La **galería de temas** muestra las 14 apariencias · 14 con identidad propia como
+La **galería de temas** muestra las 9 apariencias · 9 con identidad propia como
 miniaturas con preview en vivo y aplicación directa (todas con badge **PROPIO**).
-Los **estados de carga** tienen 14 variantes (un
+Los **estados de carga** tienen 9 variantes (un
 indicador distinto por tema) y aparecen en escaneo, búsqueda online, letras y
 guardado de metadatos. Ver [contraste.md](contraste.md) para la auditoría AA.
 

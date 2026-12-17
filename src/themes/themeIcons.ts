@@ -60,6 +60,33 @@ export const ICONOS_TEMA: Record<string, Record<AppTab, string>> = {
     playlists: '♫',
     stats: '◈',
   },
+  kissaten: {
+    home: '◉',
+    library: '◎',
+    search: '⌕',
+    queue: '≡',
+    settings: '⚙',
+    playlists: '♫',
+    stats: '◈',
+  },
+  walkman: {
+    home: '▶',
+    library: '▭',
+    search: '⌕',
+    queue: '≡',
+    settings: '⚙',
+    playlists: '♫',
+    stats: '◈',
+  },
+  tanabata: {
+    home: '星',
+    library: '願',
+    search: '⌕',
+    queue: '≡',
+    settings: '⚙',
+    playlists: '♫',
+    stats: '✧',
+  },
 };
 
 /** Estilo tipográfico de los glifos, por tema. */
@@ -70,6 +97,9 @@ export const ESTILO_ICONOS: Record<string, 'kanji' | 'symbol' | 'mono'> = {
   herbario: 'symbol',
   dragon: 'kanji',
   observatorio: 'symbol',
+  kissaten: 'symbol',
+  walkman: 'mono',
+  tanabata: 'kanji',
 };
 
 export function iconosDe(tema: string): Record<AppTab, string> {

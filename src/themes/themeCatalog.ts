@@ -7,6 +7,9 @@ export const TEMAS_CON_VISTAS_PROPIAS: ThemeMode[] = [
   'herbario',
   'dragon',
   'observatorio',
+  'kissaten',
+  'walkman',
+  'tanabata',
 ];
 
 export const TEMAS_DISPONIBLES: ThemeOption[] = [
@@ -20,13 +23,28 @@ export const TEMAS_DISPONIBLES: ThemeOption[] = [
   },
   {
     id: 'dragon',
-    nombre: 'Dragón chino',
-    descripcion: 'Tinta, cinabrio y oro: un dragón que envuelve la interfaz',
+    nombre: 'Santuario del Dragón',
+    descripcion: 'Laca oscura, cinabrio y oro: perlas imperiales en un santuario de tinta',
   },
   {
     id: 'observatorio',
     nombre: 'Observatorio',
     descripcion: 'Latón y carta estelar: la biblioteca es una constelación',
+  },
+  {
+    id: 'kissaten',
+    nombre: 'Kissaten Vinilo',
+    descripcion: 'Nogal, válvulas ámbar y un tocadiscos de 33⅓ RPM',
+  },
+  {
+    id: 'walkman',
+    nombre: 'Walkman 90s',
+    descripcion: 'Carcasa translúcida, cinta CrO₂ y botones físicos',
+  },
+  {
+    id: 'tanabata',
+    nombre: 'Tanabata',
+    descripcion: 'Tiras de papel colgadas de hilos bajo un cielo estrellado: cian y rosa',
   },
 ];
 
@@ -69,5 +87,23 @@ export const THEME_GLOWS: Record<
     glow2: 'bg-sky-600/20',
     accent: 'from-yellow-400 to-sky-500',
     badge: 'bg-yellow-500/15 text-yellow-100 border-yellow-500/30',
+  },
+  kissaten: {
+    glow1: 'bg-amber-600/25',
+    glow2: 'bg-orange-800/20',
+    accent: 'from-amber-400 to-red-700',
+    badge: 'bg-amber-500/15 text-amber-100 border-amber-500/30',
+  },
+  walkman: {
+    glow1: 'bg-teal-400/25',
+    glow2: 'bg-orange-500/20',
+    accent: 'from-teal-500 to-orange-500',
+    badge: 'bg-teal-500/15 text-slate-900 border-slate-900/30',
+  },
+  tanabata: {
+    glow1: 'bg-sky-300/25',
+    glow2: 'bg-pink-300/20',
+    accent: 'from-sky-300 to-pink-300',
+    badge: 'bg-sky-400/15 text-sky-50 border-sky-300/30',
   },
 };

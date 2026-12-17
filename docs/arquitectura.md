@@ -5,6 +5,8 @@ renderiza React, un backend Rust que escanea el disco, edita tags y orquesta
 `yt-dlp` / `ffmpeg`, y un sistema de archivos local. No hay servidor, cuentas ni
 base de datos remota. La versión 1.0 en PySide6 vive en `legacy_python/`.
 
+> Estado actual: 9 temas propios. Las cifras anteriores (3, 6, 14, 18, 21) son históricas; el catálogo vigente se lista en docs/manual/apariencia.md.
+
 ## Vista de contexto
 
 ```mermaid
@@ -31,7 +33,7 @@ flowchart TB
         TABS["7 pestañas (AppTab):<br/>home · library · search · queue<br/>playlists · settings"]
         PLAYER["PlayerBar + NowPlayingPanel<br/>Detalles · Letras · Álbum · Artista<br/>asset: + Blob URL"]
         PANEL["PlaylistsPanel · CommandPalette ⌘K<br/>UndoToast · SystemPanel<br/>VirtualizedGrid en LibraryTab"]
-        THEME["3 propios (ThemeLibrary/Home/Nav)<br/>Estudio = space · data-skin={tema}<br/>LibraryTab/ZenTopNav: fallback importados"]
+        THEME["9 propios (ThemeLibrary/Home/Nav)<br/>Estudio = space · data-skin={tema}<br/>LibraryTab/ZenTopNav: fallback importados"]
     end
 
     subgraph IPC["IPC Tauri"]
@@ -75,7 +77,7 @@ flowchart TB
 | Capa | Responsabilidad | No debe |
 |---|---|---|
 | `src/App.tsx` | Seis pestañas (`AppTab`), reproductor, editor, cola, temas. Lee `localStorage` para preferencias. | Leer tags ni lanzar `yt-dlp` directamente |
-| Componentes `src/components/` | `NowPlayingPanel` (Detalles/Letras/Álbum/Artista), `PlaylistsPanel`, `CommandPalette` (⌘K), `UndoToast`, `SystemPanel`, `VirtualizedGrid`; `ThemeLibrary`/`ThemeHome`/`ThemeNav` para los 6 temas propios. | Hablar directo con Rust: todo pasa por `invoke`/eventos |
+| Componentes `src/components/` | `NowPlayingPanel` (Detalles/Letras/Álbum/Artista), `PlaylistsPanel`, `CommandPalette` (⌘K), `UndoToast`, `SystemPanel`, `VirtualizedGrid`; `ThemeLibrary`/`ThemeHome`/`ThemeNav` para los 9 temas propios. | Hablar directo con Rust: todo pasa por `invoke`/eventos |
 | `lib.rs` | Registrar los 56 comandos propios, inicializar carpeta de datos, autorizar carpetas en el scope `asset:`, cancelar descargas al salir. | Contener lógica de parsing o pesos |
 | `catalog.rs` | Consultar iTunes, Deezer y MusicBrainz (con portadas de Cover Art Archive) vía `reqwest`, con User-Agent propio, y exponer 3 comandos Tauri. | Hacer `fetch` desde el frontend (CORS/User-Agent) ni pintar UI |
 | `validacion.rs` | Validar en la frontera IPC (longitudes, caracteres de control, rutas y lotes) y exigir scope canónico para escrituras. | Confiar en lo que manda el frontend |
@@ -89,8 +91,8 @@ flowchart TB
 > Nota: las vistas genéricas viven en `LibraryTab.tsx` (9 vistas) y usan
 > `VirtualizedGrid` con `content-visibility` condicional en bibliotecas de más
 > de 60 pistas, pero hoy son sólo fallback para temas importados: ningún tema
-> oficial las usa. Los 6 temas propios registrados como skins —Kawaii, Arcade,
-> Zine, Herbario, Dragón chino y Observatorio— tienen `ThemeLibrary`/`ThemeHome`/
+> oficial las usa. Los 9 temas propios registrados como skins —Kawaii, Arcade,
+> Zine, Herbario, Dragón chino, Observatorio, Kissaten, Walkman y Tanabata— tienen `ThemeLibrary`/`ThemeHome`/
 > `ThemeNav` y sus propios diálogos, iconos y splash.
 > `App.tsx` conserva el estado raíz y el player; las piezas grandes nuevas se
 > separan en `src/components/`.
@@ -269,7 +271,7 @@ Kawaii, Arcade y Zine ya no viven en las cadenas de `if` de `ThemeHome`/`ThemeLi
 
 ## Tema visual
 
-La app usa **6 temas, todos propios**: ningún tema oficial es genérico.
+La app usa **9 temas, todos propios**: ningún tema oficial es genérico.
 
 - **Estudio** (`space`, por defecto): "Consola de mezcla y medidores VU". Home
   con `EST·01`, medidor VU y rack de canales con faders; biblioteca en canales
@@ -279,9 +281,9 @@ La app usa **6 temas, todos propios**: ningún tema oficial es genérico.
   suena", playlists, paleta ⌘K, estadísticas, modales de metadatos, splash y
   transición `t-estudio`. Fija `data-theme="space"` y aplica además
   `data-skin="space"`.
-- **Los otros dieciocho:** `sumie`, `byobu`, `shoji`, `origami`, `swiss`,
+- **Otros temas históricos (retirados):** `sumie`, `byobu`, `shoji`, `origami`, `swiss`,
   `sumiink`, `moonlit`, `ledger`, `shonen`, `ghost`, `samurai`, `kawaii`,
-  `manga`, `sakura`, `loto`, `ukiyo`, `vinilo`, `karesansui`, `kawaii` (tamagotchi), `arcade` y `zine`. Cada uno
+  `manga`, `sakura`, `loto`, `ukiyo`, `vinilo` y `karesansui`. Cada uno
   fija `data-theme="space"` y usa `data-skin={tema}`, con `ThemeLibrary`,
   `ThemeHome` y `ThemeNav` propios: cabecera, Buscar, Cola, ajustes, diálogos,
   transiciones, iconos y splash propios. `manga` ("Viñetas, tinta y screentone")

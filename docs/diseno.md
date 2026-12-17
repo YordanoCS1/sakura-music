@@ -1,11 +1,13 @@
 # Sistema de diseño
 
-Sakura Music usa **6 temas, todos propios**: ningún tema oficial es genérico.
+Sakura Music usa **9 temas, todos propios**: ningún tema oficial es genérico.
 Cada uno redefine la estructura completa con `ThemeLibrary`/`ThemeHome`/
 `ThemeNav`. El tema por defecto es **Kawaii**. La vista genérica `LibraryTab`/`ZenTopNav` sigue en el código
 sólo como fallback para temas importados; ningún tema oficial la usa. Prototipos
 de referencia en `docs/prototipos/` (históricos) y `docs/temas/` (propuestas). La
 fuente de verdad son `tailwind.config.js` y `App.css`.
+
+> Estado actual: 9 temas propios. Las cifras anteriores (3, 6, 14, 18, 21) son históricas; el catálogo vigente se lista en docs/manual/apariencia.md.
 
 ## Capas de tokens
 
@@ -23,7 +25,7 @@ Los tokens de la capa 3 **no se escriben a mano**: se derivan en OKLCH a partir
 del acento de cada tema con `npm run paletas`, que genera
 `src/themes/styles/tonos-oklch.css` (archivo generado, no editar). Así los
 estados de hover, activo y superficie mantienen una relación perceptual uniforme entre
-los seis temas, en vez de depender de valores elegidos uno por uno.
+los nueve temas, en vez de depender de valores elegidos uno por uno.
 
 
 ## Tipografía de exhibición
@@ -37,7 +39,7 @@ red, y se carga bajo demanda. La declaración y los selectores viven en
 
 ## Temas disponibles
 
-### Catálogo vigente (6 skins)
+### Catálogo vigente (9 skins)
 
 | Id | Nombre | Personalidad |
 |---|---|---|
@@ -47,6 +49,9 @@ red, y se carga bajo demanda. La declaración y los selectores viven en
 | `herbario` | Herbario | **Herbario sonoro**: ficha de campo con rama prensada y biblioteca de pliegos en cajones alfabéticos; verde salvia, tinta verde y sello rojo |
 | `dragon` | Dragón chino | **Tinta, cinabrio y oro**: muro de rollos colgados de una viga de oro; cada pista es un rollo deshilachado con su sello rojo de numeral chino sobre la portada |
 | `observatorio` | Observatorio | **Latón y carta estelar**: cartas estelares en grandes anillos de latón escalonadas sobre el mapa celeste, con letra griega y guía al cintillo |
+| `kissaten` | Kissaten Vinilo | **Bar de escucha**: plato, brazo y fundas LP de los 60 |
+| `walkman` | Walkman 90s | **Carcasa translúcida con casete**: carretes y LCD |
+| `tanabata` | Tanabata | **Cielo nocturno con *tanzaku***: hilos con tiras de papel y halo cian |
 
 ### Histórico de temas propios (retirados del código)
 
@@ -98,7 +103,7 @@ el encabezado `IDENTIDAD POR TEMA`.
 
 | Familia | Cantidad | Biblioteca | Navegación | Superficies |
 |---|---|---|---|---|
-| Propios (`space`, `sumie`, `byobu`, `shoji`, `origami`, `swiss`, `sumiink`, `moonlit`, `ledger`, `shonen`, `ghost`, `samurai`, `kawaii`, `manga`, `sakura`, `loto`, `ukiyo`, `vinilo`, `karesansui`, `arcade`, `zine`) | 21 | `ThemeLibrary` propio | `ThemeHome` + `ThemeNav` propios | `data-skin={tema}`, estilos, iconos y splash propios |
+| Propios (`kawaii`, `arcade`, `zine`, `herbario`, `dragon`, `observatorio`, `kissaten`, `walkman`, `tanabata`) | 9 | `ThemeLibrary` propio | `ThemeHome` + `ThemeNav` propios | `data-skin={tema}`, estilos, iconos y splash propios |
 | Fallback (temas importados) | — | `LibraryTab` con 9 vistas + `VirtualizedGrid` | `ZenTopNav` | Tokens + `App.css`; ningún tema oficial la usa |
 
 ### Notas visuales de Estudio
@@ -158,7 +163,7 @@ No se usan `gray-*` de Tailwind: los neutros salen de `ink-*` para que un cambio
 ### Paleta por tema
 
 La paleta de cada tema es un conjunto de variables, no una lista de clases: los
-6 temas propios pueden cambiar fondo, tipografía, borde y sombra además del
+9 temas propios pueden cambiar fondo, tipografía, borde y sombra además del
 acento. Por eso las superficies se leen siempre desde `--m3-*` y `--theme-*`, y
 los componentes usan `accent-*` para seguir el tema sin duplicar estilos. La
 paleta de comandos (`CommandPalette`, ⌘K) y los diálogos se estilizan con esos

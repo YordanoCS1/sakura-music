@@ -6,9 +6,11 @@ No reemplaza a los [ADRs](adr/README.md): los ADRs registran cada decisión
 importante de forma formal y atómica; acá se cuenta el hilo conductor en
 lenguaje directo y se enlaza el ADR correspondiente cuando existe.
 
+> Estado actual: 9 temas propios. Las cifras anteriores (3, 6, 14, 18, 21) son históricas; el catálogo vigente se lista en docs/manual/apariencia.md.
+
 Cuando una decisión nueva cambia el rumbo, se agrega un ADR nuevo en vez de
 reescribir los viejos. Las cifras históricas de los ADRs se conservan; la cifra
-vigente de temas es **19**.
+vigente de temas es **9**.
 
 ## Cómo leer cada apartado
 
@@ -500,7 +502,7 @@ en [ipc-contract.md](ipc-contract.md).
 reproducir y buscar; la interfaz se organiza en seis pestañas
 (ver [ADR 0020](adr/0020-paleta-de-comandos.md)).
 
-**Por qué.** Con 21 temas, seis pestañas y cientos de pistas, cambiar de sección
+**Por qué.** Con 9 temas, seis pestañas y cientos de pistas, cambiar de sección
 o de tema recorriendo Ajustes era lento. Los atajos existentes cubrían
 reproducción, no navegación.
 
@@ -568,7 +570,7 @@ evita que alguien "recupere" una idea por ignorar por qué se fue.
 
 | Decisión anterior | Por qué se retiró | Qué quedó en su lugar |
 |---|---|---|
-| Glassmorphism y 4 paletas ([ADR 0009](adr/0009-migracion-tauri-2-rust.md)) | No daba identidad propia; chocaba con la estructura por tema | 21 temas con `data-skin` y vistas propias |
+| Glassmorphism y 4 paletas ([ADR 0009](adr/0009-migracion-tauri-2-rust.md)) | No daba identidad propia; chocaba con la estructura por tema | 9 temas con `data-skin` y vistas propias |
 | Yoru, Hanabi y Aizuri | Eran variantes de paleta sin Home ni biblioteca estructurales | Retirados; se favorecieron temas con identidad real |
 | Manifiestos JSON para deshacer ediciones de tags ([ADR 0007](adr/0007-deshacer-con-manifiestos.md)) | No cubrían archivos borrados | Papelera + `deleted_tracks` ([ADR 0014](adr/0014-papelera-y-deshacer.md)) |
 | Cola 100 % en memoria | Se perdía al cerrar la app | `download_queue.json` ([ADR 0011](adr/0011-cola-persistente.md)) |
@@ -623,7 +625,7 @@ sobre un área de 760×663 px, que fuerza repintar cada frame, y el
 `backdrop-filter` aplicado sobre fondos animados.
 
 **Alternativas descartadas.** Mantener la foto como fondo (peso y baja flexibilidad),
-virtualizar `ThemeLibrary` completo para los 21 temas (cambio mucho más grande) y
+virtualizar `ThemeLibrary` completo para los 9 temas (cambio mucho más grande) y
 conservar las animaciones continuas (inaceptables con bibliotecas grandes).
 
 **Consecuencia.** El tema queda en ~60 FPS sin foto ni animaciones continuas.
@@ -662,4 +664,4 @@ final de `App.css`), `src/components/ThemeHome.tsx` y `ThemeLibrary.tsx`.
 | 20 | Miniaturas `covers/thumbs/` | Redimensionar por render, usar originales | § 20 |
 | 21 | Decisiones retiradas | — | § 21 |
 | 22 | Principios rectores | — | § 22 |
-| 23 | Animaciones continuas limitadas en Sakura | Quitar la foto, virtualizar los 21 temas | § 23 |
+| 23 | Animaciones continuas limitadas en Sakura | Quitar la foto, virtualizar los 9 temas | § 23 |

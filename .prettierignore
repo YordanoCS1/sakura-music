@@ -6,6 +6,8 @@ src-tauri/gen/
 coverage/
 test-results/
 playwright-report/
+.codemap/
+.codegraphy/
 legacy_python/
 docs/temas/
 docs/prototipos/

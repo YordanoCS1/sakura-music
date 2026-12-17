@@ -4,6 +4,8 @@ La pestaña **Buscar** es la puerta de entrada de la app. Desde ahí buscás en
 YouTube, resolvés playlists y descargás pistas sueltas. Todo lo que se encola
 aparece en **Cola**.
 
+> Estado actual: 9 temas propios. Las cifras anteriores (3, 6, 14, 18, 21) son históricas; el catálogo vigente se lista en docs/manual/apariencia.md.
+
 ## Buscar por texto
 
 1. Escribí un título o un artista en el buscador y pulsá **Buscar** (o Enter).
@@ -101,7 +103,7 @@ persistentes en SQLite. Cómo crearlas, renombrarlas y reordenarlas está en
 
 Desde cualquier pestaña puede apretar `Ctrl+K` / `⌘K` para abrir la **paleta de
 comandos**: navegación, cambio de tema, reproducción y búsqueda de pistas con
-**↑↓**, **↵** y **esc**. Está disponible en los 21 temas y se detalla en
+**↑↓**, **↵** y **esc**. Está disponible en los 9 temas y se detalla en
 [apariencia.md](apariencia.md).
 
 

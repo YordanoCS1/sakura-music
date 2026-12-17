@@ -1,0 +1,748 @@
+digraph {
+
+    graph [
+        label="sakura_desktop_lib",
+        labelloc=t,
+
+        pad=0.4,
+
+        // Consider rendering the graph using a different layout algorithm, such as:
+        // [dot, neato, twopi, circo, fdp, sfdp]
+        layout=neato,
+        overlap=false,
+        splines="line",
+        rankdir=LR,
+
+        fontname="Helvetica", 
+        fontsize="36",
+    ];
+
+    node [
+        fontname="monospace",
+        fontsize="10",
+        shape="record",
+        style="filled",
+    ];
+
+    edge [
+        fontname="monospace",
+        fontsize="10",
+    ];
+
+    "sakura_desktop_lib" [label="crate|sakura_desktop_lib", fillcolor="#5397c8"]; // "crate" node
+    "sakura_desktop_lib::AppInfo" [label="pub struct|AppInfo", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::abrir_archivo" [label="pub(crate) fn|abrir_archivo", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::abrir_carpeta" [label="pub(crate) fn|abrir_carpeta", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::allow_track_paths" [label="pub(crate) fn|allow_track_paths", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::backup_database" [label="pub(crate) fn|backup_database", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::borrar_registro_descargas" [label="pub(crate) fn|borrar_registro_descargas", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::cancel_all_downloads" [label="pub(crate) fn|cancel_all_downloads", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::cancel_download" [label="pub(crate) fn|cancel_download", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::carpeta_de_descargas" [label="pub(crate) fn|carpeta_de_descargas", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::catalog" [label="pub mod|catalog", fillcolor="#81c169"]; // "mod" node
+    "sakura_desktop_lib::catalog::CatalogAlbum" [label="pub struct|catalog::CatalogAlbum", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::catalog::CatalogAlbumTrack" [label="pub struct|catalog::CatalogAlbumTrack", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::catalog::CatalogCandidate" [label="pub struct|catalog::CatalogCandidate", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::catalog::get_json" [label="pub(self) async fn|catalog::get_json", fillcolor="#db5367"]; // "async fn" node
+    "sakura_desktop_lib::catalog::http_client" [label="pub(self) async fn|catalog::http_client", fillcolor="#db5367"]; // "async fn" node
+    "sakura_desktop_lib::catalog::itunes_hd" [label="pub(self) fn|catalog::itunes_hd", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::catalog::open_catalog_album" [label="pub async fn|catalog::open_catalog_album", fillcolor="#81c169"]; // "async fn" node
+    "sakura_desktop_lib::catalog::open_deezer_album" [label="pub(self) async fn|catalog::open_deezer_album", fillcolor="#db5367"]; // "async fn" node
+    "sakura_desktop_lib::catalog::open_itunes_album" [label="pub(self) async fn|catalog::open_itunes_album", fillcolor="#db5367"]; // "async fn" node
+    "sakura_desktop_lib::catalog::open_musicbrainz_album" [label="pub(self) async fn|catalog::open_musicbrainz_album", fillcolor="#db5367"]; // "async fn" node
+    "sakura_desktop_lib::catalog::search_catalog_albums" [label="pub async fn|catalog::search_catalog_albums", fillcolor="#81c169"]; // "async fn" node
+    "sakura_desktop_lib::catalog::search_catalog_songs" [label="pub async fn|catalog::search_catalog_songs", fillcolor="#81c169"]; // "async fn" node
+    "sakura_desktop_lib::catalog::search_deezer_albums" [label="pub(self) async fn|catalog::search_deezer_albums", fillcolor="#db5367"]; // "async fn" node
+    "sakura_desktop_lib::catalog::search_deezer_songs" [label="pub(self) async fn|catalog::search_deezer_songs", fillcolor="#db5367"]; // "async fn" node
+    "sakura_desktop_lib::catalog::search_itunes_albums" [label="pub(self) async fn|catalog::search_itunes_albums", fillcolor="#db5367"]; // "async fn" node
+    "sakura_desktop_lib::catalog::search_itunes_songs" [label="pub(self) async fn|catalog::search_itunes_songs", fillcolor="#db5367"]; // "async fn" node
+    "sakura_desktop_lib::catalog::search_musicbrainz_albums" [label="pub(self) async fn|catalog::search_musicbrainz_albums", fillcolor="#db5367"]; // "async fn" node
+    "sakura_desktop_lib::catalog::search_musicbrainz_songs" [label="pub(self) async fn|catalog::search_musicbrainz_songs", fillcolor="#db5367"]; // "async fn" node
+    "sakura_desktop_lib::catalog::urlencoding" [label="pub(self) fn|catalog::urlencoding", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::check_downloader_tools" [label="pub(crate) fn|check_downloader_tools", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::cleanup_temp_covers" [label="pub(crate) fn|cleanup_temp_covers", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::clear_download_history" [label="pub(crate) fn|clear_download_history", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::clear_library_cache" [label="pub(crate) fn|clear_library_cache", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::copiar_arbol" [label="pub(crate) fn|copiar_arbol", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::create_playlist" [label="pub(crate) fn|create_playlist", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::current_memory_usage" [label="pub(crate) fn|current_memory_usage", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::delete_library_track" [label="pub(crate) fn|delete_library_track", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::delete_playlist" [label="pub(crate) fn|delete_playlist", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::delete_track_lyrics" [label="pub(crate) fn|delete_track_lyrics", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::doctor_database" [label="pub(crate) fn|doctor_database", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::downloader" [label="pub mod|downloader", fillcolor="#81c169"]; // "mod" node
+    "sakura_desktop_lib::downloader::DownloadManager" [label="pub struct|downloader::DownloadManager", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::downloader::DownloadManager::acquire" [label="pub fn|downloader::DownloadManager::acquire", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::DownloadManager::cancel" [label="pub fn|downloader::DownloadManager::cancel", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::DownloadManager::cancel_all" [label="pub fn|downloader::DownloadManager::cancel_all", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::DownloadManager::finish" [label="pub fn|downloader::DownloadManager::finish", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::DownloadManager::is_cancelled" [label="pub fn|downloader::DownloadManager::is_cancelled", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::DownloadManager::new" [label="pub fn|downloader::DownloadManager::new", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::DownloadManager::register_job" [label="pub(self) fn|downloader::DownloadManager::register_job", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::DownloadManager::register_pid" [label="pub fn|downloader::DownloadManager::register_pid", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::DownloadManager::release" [label="pub fn|downloader::DownloadManager::release", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::DownloadManager::set_max_concurrent" [label="pub fn|downloader::DownloadManager::set_max_concurrent", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::DownloadManager::unregister_pid" [label="pub fn|downloader::DownloadManager::unregister_pid", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::DownloadProgressEvent" [label="pub struct|downloader::DownloadProgressEvent", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::downloader::DownloaderStatus" [label="pub struct|downloader::DownloaderStatus", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::downloader::LineasTolerantes" [label="pub(self) struct|downloader::LineasTolerantes", fillcolor="#db5367"]; // "struct" node
+    "sakura_desktop_lib::downloader::LineasTolerantes::Item" [label="pub(self) type|downloader::LineasTolerantes::Item", fillcolor="#db5367"]; // "type" node
+    "sakura_desktop_lib::downloader::LineasTolerantes::new" [label="pub(self) fn|downloader::LineasTolerantes::new", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::LineasTolerantes::next" [label="pub(self) fn|downloader::LineasTolerantes::next", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::ManagerInner" [label="pub(self) struct|downloader::ManagerInner", fillcolor="#db5367"]; // "struct" node
+    "sakura_desktop_lib::downloader::OnlineSearchEvent" [label="pub struct|downloader::OnlineSearchEvent", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::downloader::OnlineSearchResult" [label="pub struct|downloader::OnlineSearchResult", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::downloader::PlaylistInfo" [label="pub struct|downloader::PlaylistInfo", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::downloader::PlaylistItemEvent" [label="pub struct|downloader::PlaylistItemEvent", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::downloader::binary_name" [label="pub(self) fn|downloader::binary_name", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::configure_ytdlp_temp_dir" [label="pub(self) fn|downloader::configure_ytdlp_temp_dir", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::emit_progress" [label="pub(self) fn|downloader::emit_progress", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::es_error_formato" [label="pub(self) fn|downloader::es_error_formato", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::es_transitorio" [label="pub(self) fn|downloader::es_transitorio", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::estado_de_error" [label="pub(self) fn|downloader::estado_de_error", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::execute_download" [label="pub fn|downloader::execute_download", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::extract_video_id" [label="pub fn|downloader::extract_video_id", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::filtrar_ids_archivo" [label="pub(self) fn|downloader::filtrar_ids_archivo", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::find_downloaded_file" [label="pub(self) fn|downloader::find_downloaded_file", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::find_ffmpeg_binary" [label="pub fn|downloader::find_ffmpeg_binary", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::find_ytdlp_binary" [label="pub fn|downloader::find_ytdlp_binary", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::get_status" [label="pub fn|downloader::get_status", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::guardar_historial" [label="pub(self) fn|downloader::guardar_historial", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::incrustar_portada" [label="pub(self) fn|downloader::incrustar_portada", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::kill_pid" [label="pub(self) fn|downloader::kill_pid", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::mensaje_error" [label="pub(self) fn|downloader::mensaje_error", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::nombre_descarga" [label="pub(self) fn|downloader::nombre_descarga", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::nueva_command" [label="pub(self) fn|downloader::nueva_command", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::parse_progress_line" [label="pub(self) fn|downloader::parse_progress_line", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::parse_result_line" [label="pub(self) fn|downloader::parse_result_line", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::portada_hd" [label="pub(self) fn|downloader::portada_hd", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::quitar_ids_archivo" [label="pub fn|downloader::quitar_ids_archivo", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::resolve_playlist" [label="pub fn|downloader::resolve_playlist", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::run_download" [label="pub(self) fn|downloader::run_download", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::ruta_archive" [label="pub(self) fn|downloader::ruta_archive", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::search_youtube" [label="pub fn|downloader::search_youtube", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::vaciar_archivo_descargas" [label="pub fn|downloader::vaciar_archivo_descargas", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::downloader::which_binary" [label="pub(self) fn|downloader::which_binary", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::downloader::ya_descargado" [label="pub(self) fn|downloader::ya_descargado", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::empty_trash" [label="pub(crate) fn|empty_trash", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::exportar_biblioteca" [label="pub(crate) fn|exportar_biblioteca", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::get_app_info" [label="pub(crate) fn|get_app_info", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::get_cached_library" [label="pub(crate) fn|get_cached_library", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::get_default_music_dir" [label="pub(crate) fn|get_default_music_dir", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::get_download_queue" [label="pub(crate) fn|get_download_queue", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::get_playlist" [label="pub(crate) fn|get_playlist", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::get_system_logs" [label="pub(crate) fn|get_system_logs", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::guardar_imagen" [label="pub(crate) fn|guardar_imagen", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::importar_biblioteca" [label="pub(crate) fn|importar_biblioteca", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::install_downloader_tools" [label="pub(crate) async fn|install_downloader_tools", fillcolor="#f8c04c"]; // "async fn" node
+    "sakura_desktop_lib::leer_imagen_base64" [label="pub(crate) fn|leer_imagen_base64", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::library_db" [label="pub mod|library_db", fillcolor="#81c169"]; // "mod" node
+    "sakura_desktop_lib::library_db::Borrado" [label="pub struct|library_db::Borrado", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::library_db::DatabaseInfo" [label="pub struct|library_db::DatabaseInfo", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::library_db::DoctorResultado" [label="pub struct|library_db::DoctorResultado", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::library_db::DownloadHistoryItem" [label="pub struct|library_db::DownloadHistoryItem", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::library_db::ScanEntry" [label="pub struct|library_db::ScanEntry", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::library_db::backup_a" [label="pub fn|library_db::backup_a", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::backup_database" [label="pub fn|library_db::backup_database", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::borrar_historial_por_urls" [label="pub fn|library_db::borrar_historial_por_urls", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::cached_tracks" [label="pub fn|library_db::cached_tracks", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::clear" [label="pub fn|library_db::clear", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::clear_download_history" [label="pub fn|library_db::clear_download_history", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::consulta_fts" [label="pub(self) fn|library_db::consulta_fts", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::library_db::crear_backup" [label="pub(self) fn|library_db::crear_backup", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::library_db::create_schema" [label="pub(crate) fn|library_db::create_schema", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::library_db::database_info" [label="pub fn|library_db::database_info", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::delete_track" [label="pub fn|library_db::delete_track", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::delete_track_on" [label="pub(self) fn|library_db::delete_track_on", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::library_db::doctor" [label="pub fn|library_db::doctor", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::doctor_detallado" [label="pub fn|library_db::doctor_detallado", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::empty_trash" [label="pub fn|library_db::empty_trash", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::import_tracks" [label="pub fn|library_db::import_tracks", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::initialize" [label="pub fn|library_db::initialize", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::insert_legacy_cache" [label="pub(self) fn|library_db::insert_legacy_cache", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::library_db::list_download_history" [label="pub fn|library_db::list_download_history", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::mover_archivo" [label="pub(self) fn|library_db::mover_archivo", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::library_db::open_connection" [label="pub(crate) fn|library_db::open_connection", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::library_db::podar_backups" [label="pub(self) fn|library_db::podar_backups", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::library_db::read_entry" [label="pub(crate) fn|library_db::read_entry", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::library_db::read_tracks" [label="pub(self) fn|library_db::read_tracks", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::library_db::restore_deleted_track" [label="pub fn|library_db::restore_deleted_track", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::root_desde" [label="pub(self) fn|library_db::root_desde", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::library_db::root_path" [label="pub fn|library_db::root_path", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::scan_needed" [label="pub fn|library_db::scan_needed", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::search_tracks" [label="pub fn|library_db::search_tracks", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::search_tracks_on" [label="pub fn|library_db::search_tracks_on", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::sync_scan" [label="pub fn|library_db::sync_scan", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::sync_scan_on" [label="pub(self) fn|library_db::sync_scan_on", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::library_db::tamano_base" [label="pub(self) fn|library_db::tamano_base", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::library_db::track_by_id" [label="pub fn|library_db::track_by_id", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::trash_count" [label="pub fn|library_db::trash_count", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::upsert_on" [label="pub(crate) fn|library_db::upsert_on", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::library_db::upsert_track" [label="pub fn|library_db::upsert_track", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::vacuum_database" [label="pub fn|library_db::vacuum_database", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::validar_archivo_de_biblioteca" [label="pub fn|library_db::validar_archivo_de_biblioteca", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::validar_portada_temporal" [label="pub fn|library_db::validar_portada_temporal", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_db::validar_scope" [label="pub(self) fn|library_db::validar_scope", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::library_scan_needed" [label="pub(crate) fn|library_scan_needed", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::library_watcher" [label="pub mod|library_watcher", fillcolor="#81c169"]; // "mod" node
+    "sakura_desktop_lib::library_watcher::LibraryWatcher" [label="pub struct|library_watcher::LibraryWatcher", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::library_watcher::LibraryWatcher::default" [label="pub(self) fn|library_watcher::LibraryWatcher::default", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::library_watcher::LibraryWatcher::new" [label="pub fn|library_watcher::LibraryWatcher::new", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_watcher::LibraryWatcher::watch" [label="pub fn|library_watcher::LibraryWatcher::watch", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::library_watcher::WatcherState" [label="pub(self) struct|library_watcher::WatcherState", fillcolor="#db5367"]; // "struct" node
+    "sakura_desktop_lib::list_download_history" [label="pub(crate) fn|list_download_history", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::list_playlists" [label="pub(crate) fn|list_playlists", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::logging" [label="pub mod|logging", fillcolor="#81c169"]; // "mod" node
+    "sakura_desktop_lib::logging::escribir" [label="pub(self) fn|logging::escribir", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::logging::hora" [label="pub(self) fn|logging::hora", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::logging::info" [label="pub fn|logging::info", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::logging::read_logs" [label="pub fn|logging::read_logs", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::logging::redactar" [label="pub(self) fn|logging::redactar", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::logging::warn" [label="pub fn|logging::warn", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::lyrics" [label="pub mod|lyrics", fillcolor="#81c169"]; // "mod" node
+    "sakura_desktop_lib::lyrics::LrclibTrack" [label="pub(self) struct|lyrics::LrclibTrack", fillcolor="#db5367"]; // "struct" node
+    "sakura_desktop_lib::lyrics::LyricLine" [label="pub struct|lyrics::LyricLine", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::lyrics::LyricsSearchResult" [label="pub struct|lyrics::LyricsSearchResult", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::lyrics::LyricsSearchResult::from" [label="pub(self) fn|lyrics::LyricsSearchResult::from", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::lyrics::archivo_de_letras" [label="pub(self) fn|lyrics::archivo_de_letras", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::lyrics::codificar" [label="pub(self) fn|lyrics::codificar", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::lyrics::delete_for" [label="pub fn|lyrics::delete_for", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::lyrics::desde_json" [label="pub(self) fn|lyrics::desde_json", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::lyrics::logging_info" [label="pub(self) fn|lyrics::logging_info", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::lyrics::parse_lrc" [label="pub fn|lyrics::parse_lrc", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::lyrics::parsear_tiempo" [label="pub(self) fn|lyrics::parsear_tiempo", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::lyrics::read_for" [label="pub fn|lyrics::read_for", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::lyrics::save_for" [label="pub fn|lyrics::save_for", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::lyrics::search_online" [label="pub async fn|lyrics::search_online", fillcolor="#81c169"]; // "async fn" node
+    "sakura_desktop_lib::paths" [label="pub mod|paths", fillcolor="#81c169"]; // "mod" node
+    "sakura_desktop_lib::paths::bin_dir" [label="pub fn|paths::bin_dir", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::paths::cache_file" [label="pub fn|paths::cache_file", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::paths::cover_thumbs_dir" [label="pub fn|paths::cover_thumbs_dir", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::paths::covers_dir" [label="pub fn|paths::covers_dir", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::paths::data_dir" [label="pub fn|paths::data_dir", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::paths::ensure_data_dir" [label="pub fn|paths::ensure_data_dir", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::paths::init" [label="pub fn|paths::init", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::paths::library_db_file" [label="pub fn|paths::library_db_file", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::paths::log_file" [label="pub fn|paths::log_file", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::paths::queue_file" [label="pub fn|paths::queue_file", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::paths::trash_dir" [label="pub fn|paths::trash_dir", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::permitir_redescarga" [label="pub(crate) fn|permitir_redescarga", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::playlist_add_tracks" [label="pub(crate) fn|playlist_add_tracks", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::playlist_remove_track" [label="pub(crate) fn|playlist_remove_track", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::playlist_reorder" [label="pub(crate) fn|playlist_reorder", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::playlists" [label="pub mod|playlists", fillcolor="#81c169"]; // "mod" node
+    "sakura_desktop_lib::playlists::Playlist" [label="pub struct|playlists::Playlist", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::playlists::PlaylistDetail" [label="pub struct|playlists::PlaylistDetail", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::playlists::add_tracks" [label="pub fn|playlists::add_tracks", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::playlists::ahora" [label="pub(self) fn|playlists::ahora", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::playlists::create" [label="pub fn|playlists::create", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::playlists::delete" [label="pub fn|playlists::delete", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::playlists::detail" [label="pub fn|playlists::detail", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::playlists::get" [label="pub fn|playlists::get", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::playlists::leer_playlist" [label="pub(self) fn|playlists::leer_playlist", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::playlists::list" [label="pub fn|playlists::list", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::playlists::remove_track" [label="pub fn|playlists::remove_track", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::playlists::rename" [label="pub fn|playlists::rename", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::playlists::reorder" [label="pub fn|playlists::reorder", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::preparar_directorio_datos" [label="pub(crate) fn|preparar_directorio_datos", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::prepare_library_watch" [label="pub(crate) fn|prepare_library_watch", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::queue" [label="pub mod|queue", fillcolor="#81c169"]; // "mod" node
+    "sakura_desktop_lib::queue::PersistedDownload" [label="pub struct|queue::PersistedDownload", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::queue::is_active_status" [label="pub(self) fn|queue::is_active_status", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::queue::load_queue" [label="pub fn|queue::load_queue", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::queue::reconcile_status" [label="pub fn|queue::reconcile_status", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::queue::save_queue" [label="pub fn|queue::save_queue", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::read_lyrics" [label="pub(crate) fn|read_lyrics", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::remote" [label="pub mod|remote", fillcolor="#81c169"]; // "mod" node
+    "sakura_desktop_lib::remote::Remote" [label="pub struct|remote::Remote", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::remote::RemoteCommand" [label="pub enum|remote::RemoteCommand", fillcolor="#81c169"]; // "enum" node
+    "sakura_desktop_lib::remote::RemoteState" [label="pub struct|remote::RemoteState", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::remote::RemoteState::default" [label="pub(self) fn|remote::RemoteState::default", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::a_valor" [label="pub(self) fn|remote::a_valor", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::abrir_sesion" [label="pub(self) fn|remote::abrir_sesion", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::archivo_seguro" [label="pub(self) fn|remote::archivo_seguro", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::arg" [label="pub(self) fn|remote::arg", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::arg_opcional" [label="pub(self) fn|remote::arg_opcional", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::atender" [label="pub(self) fn|remote::atender", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::biblioteca_json" [label="pub(self) fn|remote::biblioteca_json", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::buscar_dist" [label="pub(self) fn|remote::buscar_dist", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::cookie_token" [label="pub(self) fn|remote::cookie_token", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::decodificar_url" [label="pub(self) fn|remote::decodificar_url", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::emitir" [label="pub(self) fn|remote::emitir", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::generar_pin" [label="pub(self) fn|remote::generar_pin", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::generar_token" [label="pub(self) fn|remote::generar_token", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::iniciar" [label="pub fn|remote::iniciar", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::remote::ip_local" [label="pub fn|remote::ip_local", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::remote::json_o_vacio" [label="pub(self) fn|remote::json_o_vacio", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::leer_directo" [label="pub(self) fn|remote::leer_directo", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::mime" [label="pub(self) fn|remote::mime", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::pagina" [label="pub(self) fn|remote::pagina", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::pagina_login" [label="pub(self) fn|remote::pagina_login", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::parametro" [label="pub(self) fn|remote::parametro", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::pin_actual" [label="pub fn|remote::pin_actual", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::remote::puente" [label="pub(self) fn|remote::puente", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::remote" [label="pub fn|remote::remote", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::remote::responder" [label="pub(self) fn|remote::responder", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::responder_bytes" [label="pub(self) fn|remote::responder_bytes", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::responder_extra" [label="pub(self) fn|remote::responder_extra", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::responder_invoke" [label="pub fn|remote::responder_invoke", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::remote::semilla" [label="pub(self) fn|remote::semilla", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::servir_archivo_datos" [label="pub(self) fn|remote::servir_archivo_datos", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::servir_cover" [label="pub(self) fn|remote::servir_cover", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::servir_estatico" [label="pub(self) fn|remote::servir_estatico", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::sesion_valida" [label="pub(self) fn|remote::sesion_valida", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::remote::set_activo" [label="pub fn|remote::set_activo", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::remote_is_enabled" [label="pub(crate) fn|remote_is_enabled", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::remote_local_ip" [label="pub(crate) fn|remote_local_ip", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::remote_pin" [label="pub(crate) fn|remote_pin", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::remote_responder" [label="pub(crate) fn|remote_responder", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::remote_set_enabled" [label="pub(crate) fn|remote_set_enabled", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::remote_update_state" [label="pub(crate) fn|remote_update_state", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::rename_playlist" [label="pub(crate) fn|rename_playlist", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::resolve_playlist" [label="pub(crate) fn|resolve_playlist", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::restore_deleted_track" [label="pub(crate) fn|restore_deleted_track", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::run" [label="pub fn|run", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::save_download_queue" [label="pub(crate) fn|save_download_queue", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::save_temp_cover" [label="pub(crate) fn|save_temp_cover", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::save_track_lyrics" [label="pub(crate) fn|save_track_lyrics", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::scan_library" [label="pub(crate) fn|scan_library", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::scanner" [label="pub mod|scanner", fillcolor="#81c169"]; // "mod" node
+    "sakura_desktop_lib::scanner::BatchUpdateResult" [label="pub struct|scanner::BatchUpdateResult", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::scanner::ScannedTrack" [label="pub struct|scanner::ScannedTrack", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::scanner::cover_extension" [label="pub(self) fn|scanner::cover_extension", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::scanner::detect_image_ext" [label="pub fn|scanner::detect_image_ext", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::scanner::ensure_cover_thumbnail" [label="pub(self) fn|scanner::ensure_cover_thumbnail", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::scanner::extract_cover_art" [label="pub(self) fn|scanner::extract_cover_art", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::scanner::file_fingerprint" [label="pub fn|scanner::file_fingerprint", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::scanner::fnv1a_128" [label="pub(self) fn|scanner::fnv1a_128", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::scanner::format_duration" [label="pub(self) fn|scanner::format_duration", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::scanner::list_audio_files" [label="pub fn|scanner::list_audio_files", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::scanner::scan_audio_file" [label="pub fn|scanner::scan_audio_file", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::scanner::update_batch_tags" [label="pub fn|scanner::update_batch_tags", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::scanner::update_track_tags" [label="pub fn|scanner::update_track_tags", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::scanner::write_atomic" [label="pub fn|scanner::write_atomic", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::scanner::write_atomic_with_retries" [label="pub(self) fn|scanner::write_atomic_with_retries", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::scanner::write_cover_thumbnail" [label="pub(self) fn|scanner::write_cover_thumbnail", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::search_library_fts" [label="pub(crate) fn|search_library_fts", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::search_lyrics" [label="pub(crate) async fn|search_lyrics", fillcolor="#f8c04c"]; // "async fn" node
+    "sakura_desktop_lib::search_online" [label="pub(crate) fn|search_online", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::set_download_concurrency" [label="pub(crate) fn|set_download_concurrency", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::start_download" [label="pub(crate) fn|start_download", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::tools" [label="pub mod|tools", fillcolor="#81c169"]; // "mod" node
+    "sakura_desktop_lib::tools::ToolProgress" [label="pub struct|tools::ToolProgress", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::tools::ToolStatus" [label="pub struct|tools::ToolStatus", fillcolor="#81c169"]; // "struct" node
+    "sakura_desktop_lib::tools::datos_de" [label="pub(self) fn|tools::datos_de", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::tools::descargar" [label="pub(self) async fn|tools::descargar", fillcolor="#db5367"]; // "async fn" node
+    "sakura_desktop_lib::tools::destino" [label="pub(self) fn|tools::destino", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::tools::estado" [label="pub(self) fn|tools::estado", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::tools::estados" [label="pub fn|tools::estados", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::tools::extraer_ffmpeg" [label="pub(self) fn|tools::extraer_ffmpeg", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::tools::instalar" [label="pub async fn|tools::instalar", fillcolor="#81c169"]; // "async fn" node
+    "sakura_desktop_lib::tools::nombre_binario" [label="pub(self) fn|tools::nombre_binario", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::tools::verificar_hash" [label="pub(self) fn|tools::verificar_hash", fillcolor="#db5367"]; // "fn" node
+    "sakura_desktop_lib::tools_status" [label="pub(crate) fn|tools_status", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::trash_count" [label="pub(crate) fn|trash_count", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::update_batch_metadata" [label="pub(crate) fn|update_batch_metadata", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::update_track_metadata" [label="pub(crate) fn|update_track_metadata", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::vacuum_database" [label="pub(crate) fn|vacuum_database", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::validacion" [label="pub mod|validacion", fillcolor="#81c169"]; // "mod" node
+    "sakura_desktop_lib::validacion::cantidad" [label="pub fn|validacion::cantidad", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::validacion::numero" [label="pub fn|validacion::numero", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::validacion::ruta" [label="pub fn|validacion::ruta", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::validacion::texto" [label="pub fn|validacion::texto", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::validacion::texto_opcional" [label="pub fn|validacion::texto_opcional", fillcolor="#81c169"]; // "fn" node
+    "sakura_desktop_lib::validar_edicion" [label="pub(crate) fn|validar_edicion", fillcolor="#f8c04c"]; // "fn" node
+    "sakura_desktop_lib::validar_lote" [label="pub(crate) fn|validar_lote", fillcolor="#f8c04c"]; // "fn" node
+
+    "sakura_desktop_lib" -> "sakura_desktop_lib::AppInfo" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::abrir_archivo" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::abrir_carpeta" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::allow_track_paths" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::backup_database" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::borrar_registro_descargas" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::cancel_all_downloads" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::cancel_download" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::carpeta_de_descargas" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::catalog" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::check_downloader_tools" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::cleanup_temp_covers" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::clear_download_history" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::clear_library_cache" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::copiar_arbol" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::create_playlist" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::current_memory_usage" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::delete_library_track" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::delete_playlist" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::delete_track_lyrics" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::doctor_database" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::downloader" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::downloader::DownloadManager" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::downloader::DownloaderStatus" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::downloader::OnlineSearchResult" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::empty_trash" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::exportar_biblioteca" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::get_app_info" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::get_cached_library" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::get_default_music_dir" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::get_download_queue" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::get_playlist" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::get_system_logs" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::guardar_imagen" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::importar_biblioteca" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::install_downloader_tools" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::leer_imagen_base64" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::library_db" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::library_scan_needed" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::library_watcher" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::list_download_history" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::list_playlists" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::logging" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::lyrics" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::paths" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::permitir_redescarga" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::playlist_add_tracks" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::playlist_remove_track" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::playlist_reorder" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::playlists" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::preparar_directorio_datos" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::prepare_library_watch" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::queue" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::queue::PersistedDownload" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::read_lyrics" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::remote" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::remote_is_enabled" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::remote_local_ip" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::remote_pin" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::remote_responder" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::remote_set_enabled" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::remote_update_state" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::rename_playlist" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::resolve_playlist" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::restore_deleted_track" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::run" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::save_download_queue" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::save_temp_cover" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::save_track_lyrics" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::scan_library" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::scanner" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::scanner::BatchUpdateResult" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::scanner::ScannedTrack" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::search_library_fts" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::search_lyrics" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::search_online" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::set_download_concurrency" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::start_download" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::tools" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::tools_status" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::trash_count" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::update_batch_metadata" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::update_track_metadata" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::vacuum_database" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::validacion" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::validar_edicion" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib" -> "sakura_desktop_lib::validar_lote" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::allow_track_paths" -> "sakura_desktop_lib::scanner::ScannedTrack" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::CatalogAlbum" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::CatalogAlbumTrack" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::CatalogCandidate" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::get_json" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::http_client" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::itunes_hd" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::open_catalog_album" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::open_deezer_album" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::open_itunes_album" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::open_musicbrainz_album" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::search_catalog_albums" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::search_catalog_songs" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::search_deezer_albums" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::search_deezer_songs" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::search_itunes_albums" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::search_itunes_songs" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::search_musicbrainz_albums" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::search_musicbrainz_songs" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::catalog" -> "sakura_desktop_lib::catalog::urlencoding" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::check_downloader_tools" -> "sakura_desktop_lib::downloader::DownloaderStatus" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::DownloadManager" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::DownloadProgressEvent" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::DownloaderStatus" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::LineasTolerantes" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::ManagerInner" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::OnlineSearchEvent" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::OnlineSearchResult" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::PlaylistInfo" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::PlaylistItemEvent" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::binary_name" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::configure_ytdlp_temp_dir" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::emit_progress" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::es_error_formato" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::es_transitorio" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::estado_de_error" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::execute_download" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::extract_video_id" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::filtrar_ids_archivo" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::find_downloaded_file" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::find_ffmpeg_binary" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::find_ytdlp_binary" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::get_status" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::guardar_historial" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::incrustar_portada" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::kill_pid" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::mensaje_error" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::nombre_descarga" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::nueva_command" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::parse_progress_line" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::parse_result_line" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::portada_hd" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::quitar_ids_archivo" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::resolve_playlist" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::run_download" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::ruta_archive" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::search_youtube" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::vaciar_archivo_descargas" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::which_binary" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::downloader::ya_descargado" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::library_db" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::paths" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader" -> "sakura_desktop_lib::scanner" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::DownloadManager" -> "sakura_desktop_lib::downloader::DownloadManager::acquire" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader::DownloadManager" -> "sakura_desktop_lib::downloader::DownloadManager::cancel" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader::DownloadManager" -> "sakura_desktop_lib::downloader::DownloadManager::cancel_all" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader::DownloadManager" -> "sakura_desktop_lib::downloader::DownloadManager::finish" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader::DownloadManager" -> "sakura_desktop_lib::downloader::DownloadManager::is_cancelled" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader::DownloadManager" -> "sakura_desktop_lib::downloader::DownloadManager::new" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader::DownloadManager" -> "sakura_desktop_lib::downloader::DownloadManager::register_job" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader::DownloadManager" -> "sakura_desktop_lib::downloader::DownloadManager::register_pid" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader::DownloadManager" -> "sakura_desktop_lib::downloader::DownloadManager::release" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader::DownloadManager" -> "sakura_desktop_lib::downloader::DownloadManager::set_max_concurrent" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader::DownloadManager" -> "sakura_desktop_lib::downloader::DownloadManager::unregister_pid" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader::DownloadManager" -> "sakura_desktop_lib::downloader::ManagerInner" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::DownloadManager::acquire" -> "sakura_desktop_lib::downloader::DownloadManager" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::DownloadManager::cancel" -> "sakura_desktop_lib::downloader::DownloadManager" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::DownloadManager::cancel_all" -> "sakura_desktop_lib::downloader::DownloadManager" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::DownloadManager::finish" -> "sakura_desktop_lib::downloader::DownloadManager" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::DownloadManager::is_cancelled" -> "sakura_desktop_lib::downloader::DownloadManager" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::DownloadManager::new" -> "sakura_desktop_lib::downloader::DownloadManager" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::DownloadManager::register_job" -> "sakura_desktop_lib::downloader::DownloadManager" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::DownloadManager::register_pid" -> "sakura_desktop_lib::downloader::DownloadManager" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::DownloadManager::release" -> "sakura_desktop_lib::downloader::DownloadManager" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::DownloadManager::set_max_concurrent" -> "sakura_desktop_lib::downloader::DownloadManager" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::DownloadManager::unregister_pid" -> "sakura_desktop_lib::downloader::DownloadManager" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::LineasTolerantes" -> "sakura_desktop_lib::downloader::LineasTolerantes::Item" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader::LineasTolerantes" -> "sakura_desktop_lib::downloader::LineasTolerantes::new" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader::LineasTolerantes" -> "sakura_desktop_lib::downloader::LineasTolerantes::next" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::downloader::LineasTolerantes::new" -> "sakura_desktop_lib::downloader::LineasTolerantes" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::LineasTolerantes::next" -> "sakura_desktop_lib::downloader::LineasTolerantes" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::OnlineSearchEvent" -> "sakura_desktop_lib::downloader::OnlineSearchResult" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::PlaylistItemEvent" -> "sakura_desktop_lib::downloader::OnlineSearchResult" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::get_status" -> "sakura_desktop_lib::downloader::DownloaderStatus" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::downloader::run_download" -> "sakura_desktop_lib::downloader::DownloadManager" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::get_app_info" -> "sakura_desktop_lib::AppInfo" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::Borrado" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::DatabaseInfo" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::DoctorResultado" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::DownloadHistoryItem" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::ScanEntry" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::backup_a" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::backup_database" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::borrar_historial_por_urls" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::cached_tracks" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::clear" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::clear_download_history" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::consulta_fts" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::crear_backup" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::create_schema" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::database_info" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::delete_track" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::delete_track_on" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::doctor" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::doctor_detallado" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::empty_trash" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::import_tracks" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::initialize" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::insert_legacy_cache" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::list_download_history" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::mover_archivo" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::open_connection" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::podar_backups" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::read_entry" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::read_tracks" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::restore_deleted_track" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::root_desde" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::root_path" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::scan_needed" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::search_tracks" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::search_tracks_on" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::sync_scan" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::sync_scan_on" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::tamano_base" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::track_by_id" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::trash_count" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::upsert_on" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::upsert_track" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::vacuum_database" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::validar_archivo_de_biblioteca" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::validar_portada_temporal" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::library_db::validar_scope" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::logging" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::paths" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::library_db" -> "sakura_desktop_lib::scanner::ScannedTrack" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::library_db::DoctorResultado" -> "sakura_desktop_lib::library_db::DatabaseInfo" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::library_db::ScanEntry" -> "sakura_desktop_lib::scanner::ScannedTrack" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::library_db::import_tracks" -> "sakura_desktop_lib::scanner::ScannedTrack" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::library_db::sync_scan" -> "sakura_desktop_lib::library_db::ScanEntry" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::library_db::sync_scan_on" -> "sakura_desktop_lib::library_db::ScanEntry" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::library_db::upsert_on" -> "sakura_desktop_lib::library_db::ScanEntry" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::library_db::upsert_track" -> "sakura_desktop_lib::scanner::ScannedTrack" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::library_watcher" -> "sakura_desktop_lib::library_watcher::LibraryWatcher" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_watcher" -> "sakura_desktop_lib::library_watcher::WatcherState" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_watcher::LibraryWatcher" -> "sakura_desktop_lib::library_watcher::LibraryWatcher::default" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_watcher::LibraryWatcher" -> "sakura_desktop_lib::library_watcher::LibraryWatcher::new" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_watcher::LibraryWatcher" -> "sakura_desktop_lib::library_watcher::LibraryWatcher::watch" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::library_watcher::LibraryWatcher::default" -> "sakura_desktop_lib::library_watcher::LibraryWatcher" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::library_watcher::LibraryWatcher::new" -> "sakura_desktop_lib::library_watcher::LibraryWatcher" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::library_watcher::LibraryWatcher::watch" -> "sakura_desktop_lib::library_watcher::LibraryWatcher" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::logging" -> "sakura_desktop_lib::logging::escribir" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::logging" -> "sakura_desktop_lib::logging::hora" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::logging" -> "sakura_desktop_lib::logging::info" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::logging" -> "sakura_desktop_lib::logging::read_logs" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::logging" -> "sakura_desktop_lib::logging::redactar" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::logging" -> "sakura_desktop_lib::logging::warn" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::logging" -> "sakura_desktop_lib::paths" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::catalog" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::library_db" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::lyrics::LrclibTrack" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::lyrics::LyricLine" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::lyrics::LyricsSearchResult" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::lyrics::archivo_de_letras" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::lyrics::codificar" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::lyrics::delete_for" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::lyrics::desde_json" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::lyrics::logging_info" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::lyrics::parse_lrc" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::lyrics::parsear_tiempo" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::lyrics::read_for" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::lyrics::save_for" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::lyrics::search_online" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::lyrics" -> "sakura_desktop_lib::scanner" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::lyrics::LyricsSearchResult" -> "sakura_desktop_lib::lyrics::LyricsSearchResult::from" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::lyrics::LyricsSearchResult::from" -> "sakura_desktop_lib::lyrics::LrclibTrack" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::lyrics::LyricsSearchResult::from" -> "sakura_desktop_lib::lyrics::LyricsSearchResult" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::paths" -> "sakura_desktop_lib::paths::bin_dir" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::paths" -> "sakura_desktop_lib::paths::cache_file" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::paths" -> "sakura_desktop_lib::paths::cover_thumbs_dir" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::paths" -> "sakura_desktop_lib::paths::covers_dir" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::paths" -> "sakura_desktop_lib::paths::data_dir" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::paths" -> "sakura_desktop_lib::paths::ensure_data_dir" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::paths" -> "sakura_desktop_lib::paths::init" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::paths" -> "sakura_desktop_lib::paths::library_db_file" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::paths" -> "sakura_desktop_lib::paths::log_file" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::paths" -> "sakura_desktop_lib::paths::queue_file" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::paths" -> "sakura_desktop_lib::paths::trash_dir" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::library_db" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::playlists::Playlist" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::playlists::PlaylistDetail" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::playlists::add_tracks" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::playlists::ahora" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::playlists::create" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::playlists::delete" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::playlists::detail" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::playlists::get" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::playlists::leer_playlist" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::playlists::list" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::playlists::remove_track" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::playlists::rename" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::playlists::reorder" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::playlists" -> "sakura_desktop_lib::scanner::ScannedTrack" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::playlists::PlaylistDetail" -> "sakura_desktop_lib::playlists::Playlist" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::prepare_library_watch" -> "sakura_desktop_lib::library_watcher::LibraryWatcher" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::queue" -> "sakura_desktop_lib::paths" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::queue" -> "sakura_desktop_lib::queue::PersistedDownload" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::queue" -> "sakura_desktop_lib::queue::is_active_status" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::queue" -> "sakura_desktop_lib::queue::load_queue" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::queue" -> "sakura_desktop_lib::queue::reconcile_status" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::queue" -> "sakura_desktop_lib::queue::save_queue" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::queue" -> "sakura_desktop_lib::scanner" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::Remote" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::RemoteCommand" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::RemoteState" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::a_valor" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::abrir_sesion" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::archivo_seguro" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::arg" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::arg_opcional" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::atender" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::biblioteca_json" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::buscar_dist" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::cookie_token" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::decodificar_url" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::emitir" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::generar_pin" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::generar_token" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::iniciar" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::ip_local" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::json_o_vacio" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::leer_directo" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::mime" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::pagina" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::pagina_login" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::parametro" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::pin_actual" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::puente" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::remote" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::responder" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::responder_bytes" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::responder_extra" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::responder_invoke" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::semilla" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::servir_archivo_datos" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::servir_cover" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::servir_estatico" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::sesion_valida" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote" -> "sakura_desktop_lib::remote::set_activo" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote::Remote" -> "sakura_desktop_lib::remote::RemoteState" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::remote::RemoteState" -> "sakura_desktop_lib::remote::RemoteState::default" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::remote::RemoteState::default" -> "sakura_desktop_lib::remote::RemoteState" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::remote::emitir" -> "sakura_desktop_lib::remote::RemoteCommand" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::scan_library" -> "sakura_desktop_lib::library_watcher::LibraryWatcher" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::paths" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::BatchUpdateResult" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::ScannedTrack" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::cover_extension" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::detect_image_ext" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::ensure_cover_thumbnail" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::extract_cover_art" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::file_fingerprint" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::fnv1a_128" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::format_duration" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::list_audio_files" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::scan_audio_file" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::update_batch_tags" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::update_track_tags" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::write_atomic" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::write_atomic_with_retries" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner" -> "sakura_desktop_lib::scanner::write_cover_thumbnail" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::scanner::update_batch_tags" -> "sakura_desktop_lib::scanner::BatchUpdateResult" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::downloader" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::logging" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::paths" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::scanner" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::tools::ToolProgress" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::tools::ToolStatus" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::tools::datos_de" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::tools::descargar" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::tools::destino" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::tools::estado" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::tools::estados" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::tools::extraer_ffmpeg" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::tools::instalar" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::tools::nombre_binario" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::tools" -> "sakura_desktop_lib::tools::verificar_hash" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::tools::estado" -> "sakura_desktop_lib::tools::ToolStatus" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::update_batch_metadata" -> "sakura_desktop_lib::scanner::BatchUpdateResult" [label="uses", color="#7f7f7f", style="dashed"] [constraint=false]; // "uses" edge
+    "sakura_desktop_lib::validacion" -> "sakura_desktop_lib::validacion::cantidad" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::validacion" -> "sakura_desktop_lib::validacion::numero" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::validacion" -> "sakura_desktop_lib::validacion::ruta" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::validacion" -> "sakura_desktop_lib::validacion::texto" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+    "sakura_desktop_lib::validacion" -> "sakura_desktop_lib::validacion::texto_opcional" [label="owns", color="#000000", style="solid"] [constraint=true]; // "owns" edge
+
+}

@@ -20,6 +20,16 @@ interface ThemeQueueProps {
 
 type Filtro = 'todas' | 'activas' | 'terminadas' | 'errores' | 'canceladas';
 
+/**
+ * Los temos nuevos reutilizan una de las composiciones existentes. Esta clase
+ * extra hace que hereden también su CSS sin duplicar las reglas.
+ */
+const BASE_CSS: Partial<Record<ThemeMode, string>> = {
+  kissaten: 'tema-observatorio',
+  walkman: 'tema-arcade',
+  tanabata: 'tema-tanabata',
+};
+
 /** Cola de descargas: la estructura cambia con el tema, la lógica no. */
 export default function ThemeQueue({
   theme,
@@ -70,7 +80,7 @@ export default function ThemeQueue({
   const texto = TEXTOS[theme] ?? TEXTOS.kawaii;
 
   return (
-    <div className={`tqueue tema-${theme}`}>
+    <div className={`tqueue tema-${theme} ${BASE_CSS[theme] ?? ''}`}>
       <header className="tqueue-hero">
         <span className="tqueue-glifo" aria-hidden="true">
           {texto.glifo}

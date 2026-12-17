@@ -1,12 +1,16 @@
 # Apariencia
 
-Sakura Music 2.0 ofrece **6 temas visuales, todos propios con estructura
+Sakura Music 2.0 ofrece **9 temas visuales, todos propios con estructura
 completa**: ningún tema oficial es genérico. Seleccione el que desee en **Ajustes →
 Diseño Visual**; el cambio es inmediato y se recuerda al reabrir la app.
 
 Cada tema tiene también una **barra superior y un reproductor propios**: Kawaii los dibuja como un dispositivo redondeado, Arcade como una máquina de neón, Zine como un fanzine de recortes con sombras duras, Herbario como una ficha de campo con reglas finas y sello rojo, Dragón chino como un pergamino oscuro con trazo de tinta y aros de latón, y Observatorio como un panel azul con medidores circulares de bronce.
 
 La navegación no comparte estructura: Kawaii mantiene el **rail lateral** del dispositivo, Arcade usa una **cubierta de botones** horizontal bajo la marquesina, Zine una **tira de recortes pegados** ligeramente girados, Herbario una **ficha de índice** con solapas y reglas finas, Dragón chino una **línea de sellos** con tipografía CJK y Observatorio **nodos redondeados** sobre fondo azul profundo. Sólo Kawaii tiene barra lateral; los demás aprovechan todo el ancho para el contenido.
+
+Los dos temas añadidos después mantienen la misma regla: **Kissaten Vinilo** es un bar de escucha de los 60 con plato, brazo y fundas LP; **Walkman 90s** es una carcasa translúcida con casete, carretes y LCD.
+
+**Tanabata** es el noveno tema: un cielo azul noche sembrado de estrellas del que cuelgan hilos con tiras de papel *tanzaku*. El Inicio presenta los deseos colgados y una portada protagonista con halo cian; la biblioteca convierte cada canción en una tira suspendida con su deseo y sello, y la pista activa brilla en rosa. La navegación y el reproductor usan filetes discontinuos y tipografía serif local.
 
 ## El tema por defecto: Estudio
 
@@ -45,7 +49,7 @@ que la app funciona sin red y el tema se puede recolorear con tokens.
 | **Kawaii Arcade** | Máquina de jugar con marquesina, mueble arcade y botón Play. La biblioteca es una consola con pantalla CRT y cartuchos que se filtran por estilo. |
 | **Zine Pastel** | Fanzine de recortes: cinta de noticias, tipografía gigante, sombras duras y collage de viñetas pegadas con cinta. La biblioteca trae portada, índice y recortes girados. |
 | **Herbario** | Herbario sonoro: el Inicio muestra una ficha de campo con una rama prensada en SVG y un sello de tinta roja. La biblioteca ordena los pliegos en cajones por la primera letra del título; cada pliego lleva su portada como muestra y la pista activa se marca con un sello «En estudio». |
-| **Dragón chino** | Tinta, cinabrio y oro sobre fondo negro. El Inicio es un pergamino vertical (卷之一/二/三) con una perla que enmarca la portada y un dragón de trazo de tinta; la navegación es una línea de sellos CJK (龍, 卷, 珠). La biblioteca es un muro de tinta con una viga de oro: cada pista pende de la cuerda por su cordón de cinabrio como un rollo de papel deshilachado, con su sello rojo de numeral chino (壹, 貳, 參…) sobre la portada y el sello 正在播 en la activa; las carpetas son rollos sin desplegar con su perla. Usa tipografía CJK (`SimSun`/`Songti SC`) para los glifos. |
+| **Dragón chino** | Papel crudo, tinta y cinabrio sobre fondo de tinta. El Inicio abre con el pergamino de Chen Rong y enmarca la portada como una perla sobre papel; la navegación es una línea de sellos CJK (龍, 卷, 珠). La biblioteca es una estantería de fundas de LP, con la disposición de Kissaten pero con identidad propia: cada canción es una funda de cristal dentro de un marco con el dragón de Hokusai, con el vinilo asomando, sello de numeral chino (壹, 貳, 參…) y la portada protagonista. La que suena lleva el sello 奏 y el marco encendido. Las carpetas son capítulos del rollo con su perla. El dragón de Hokusai aparece solo en la animación de arranque. Usa tipografía CJK (`SimSun`/`Songti SC`) para los glifos. |
 | **Observatorio** | Latón y carta estelar sobre azul profundo. El Inicio muestra un astrolabio de bronce, coordenadas y una perla con anillo dorado; la navegación son nodos redondeados. La biblioteca es una mesa de mapa celeste: las pistas son cartas estelares en grandes anillos de latón, escalonadas en zigzag, con la letra griega grabada en el aro y una guía que baja hasta el cintillo con sus datos; la activa se enciende con anillo dorado y halo. Las carpetas forman el índice de constelaciones en fichas circulares. Tipografía serif local con detalles en monospace. |
 | **Manga** | Viñetas, tinta y screentone. Papel `#fbfaf7`, tinta `#101010` y un acento rojo `#d62828`. El Inicio es una portada de revista (`第 01 話`, globo de diálogo, sello 開 y línea de tiempo) y la biblioteca son páginas de viñetas con tramado halftone, globo con el título, tag **GO!** y carátulas en blanco y negro. La cabecera es negra con el glifo 漫 y la navegación lleva kanji sobre cuadrado rojo; también tiene estilo propio en Ajustes, panel "Ahora suena", playlists, paleta ⌘K, modales de metadatos, splash y transición de página `t-manga`. |
 | **Sakura** | Réplica de la skin *Woodland Illustration*: barra de búsqueda, bloque *Bloom* a la izquierda, cerezo con librero a la derecha, cinco categorías enmarcadas y tarjetas de pistas. Incluye búsqueda local y filtro por sección. Sin fotografía. |
@@ -64,8 +68,26 @@ las coordenadas. Sus tonos de
 hover y estado activo se derivan en OKLCH desde el color de acento de cada tema,
 para que la paleta sea coherente sin valores escritos a mano.
 
+**Recursos locales.** El tema Dragón sirve dos imágenes desde el propio
+repositorio, sin URLs externas: la app funciona igual sin conexión.
+
+- `src/modules/themes/skins/dragon/dragon-arte.jpg`: *Matsuri Yatai Dragon*
+  (龍図), de **Katsushika Hokusai** (1760–1849), 1844. Dominio público
+  ([archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hokusai_Dragon.jpg)).
+  Es la imagen de la animación de arranque del tema (`public/images/dragon-splash.jpg`).
+- `src/modules/themes/skins/dragon/dragon-pergamino.jpg`: detalle de *Nueve
+  dragones* (九龍圖), de **Chen Rong** (陳容, f. 1244), tinta y color sobre papel.
+  Dominio público, Museo de Bellas Artes de Boston
+  ([archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chen_Rong_-_Nine_Dragons.jpg)).
+  Es la imagen estructural del tema: abre el Inicio y la Biblioteca como un
+  pergamino desplegado y da la paleta de papel, tinta y cinabrio al resto de la
+  interfaz.
+
+Ambas son reproducciones de obras de dominio público sin restricciones
+conocidas de copyright; se conservan localmente y no se descargan en runtime.
+
 También puede crear los tuyos con el **generador de temas**: elegís un
-arquetipo entre los 6 propios, ajustás colores
+arquetipo entre los 9 propios, ajustás colores
 y el CSS se inyecta en runtime sin tocar archivos del proyecto. Los temas
 generados se guardan en `localStorage` (`sakura_temas_personalizados`) y aparecen
 en el selector.
@@ -159,14 +181,14 @@ En la **vista genérica**, hoy reservada como fallback para temas importados,
 | **Luz (Glow)** | Portadas con resplandor ambiental |
 | **Portadas** | Galería de carátulas |
 
-La vista se persiste en `sakura_view_mode`. En los **6 temas propios** no hay
+La vista se persiste en `sakura_view_mode`. En los **9 temas propios** no hay
 switcher de nueve vistas: cada tema dibuja su propia biblioteca estructural (en
 Estudio, canales con fader y VU), con Home, cabecera, Buscar, Cola, ajustes y
 diálogos a juego.
 
 ## Qué cambia y qué no
 
-Con 6 temas, al cambiar de tema cambian la paleta, la tipografía, los componentes
+Con 9 temas, al cambiar de tema cambian la paleta, la tipografía, los componentes
 y —en todos los oficiales— la estructura completa de cada pantalla. Aun así:
 
 | Sí | No |
@@ -183,7 +205,7 @@ y —en todos los oficiales— la estructura completa de cada pantalla. Aun así
 | La preferencia no se guarda | `localStorage` bloqueado por el WebView | Limpiá los datos del sitio en WebView2 y vuelva a elegir |
 | Las partículas no aparecen | Están apagadas en Ajustes | Activá **Efectos atmosféricos de partículas** |
 | Texto poco legible en algún modal | Superficie heredada de estilos viejos | Reportalo: los modales nuevos usan las superficies claras del tema activo |
-| Un tema no cambia la estructura | Está usando un tema importado, que cae en la vista genérica | Seleccione uno de los 6 temas oficiales: todos traen Home, biblioteca y diálogos propios |
+| Un tema no cambia la estructura | Está usando un tema importado, que cae en la vista genérica | Seleccione uno de los 9 temas oficiales: todos traen Home, biblioteca y diálogos propios |
 
 Más en [problemas.md](problemas.md) y en [../nuevas-funciones.md](../nuevas-funciones.md).
 

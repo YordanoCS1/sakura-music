@@ -4,6 +4,8 @@ Un caso de uso describe **qué logra un actor usando Sakura Music**, no cómo es
 implementado. Los flujos se escriben contra el código real de la v2: cuando una
 regla vive en un módulo Rust o en `src/App.tsx`, se nombra el archivo.
 
+> Estado actual: 9 temas propios. Las cifras anteriores (3, 6, 14, 18, 21) son históricas; el catálogo vigente se lista en docs/manual/apariencia.md.
+
 ## Actores
 
 | Actor | Tipo | Qué quiere |
@@ -302,7 +304,7 @@ Tabla).
 
 **Flujo principal**
 
-1. La app ofrece **3 temas, todos propios**: **Estudio** (`space`, "Consola de
+1. La app ofrece **9 temas, todos propios**: **Estudio** (`space`, "Consola de
    mezcla y medidores VU") y Sumi-e, Byōbu, Shōji, Origami, Swiss, Sumi Ink,
    Moonlit, Ledger, Shōnen, Fantasmas, Samurái, Kawaii, **Manga**, **Sakura**,
    **Loto Imperial**, **La Gran Ola**, **Tocadiscos 3D** y **Karesansui**. En
@@ -317,7 +319,7 @@ Tabla).
    `ThemeHome`/`ThemeNav` propios. Manga ("Viñetas, tinta y screentone") muestra
    una portada de revista en Inicio y páginas de viñetas en biblioteca, con papel
    `#fbfaf7`, tinta `#101010` y acento rojo `#d62828`. El valor se persiste en
-   `sakura_theme`; `ThemeMode` reúne los 14 identificadores. `LibraryTab` y
+   `sakura_theme`; `ThemeMode` reúne los 9 identificadores. `LibraryTab` y
    `ZenTopNav` siguen en el código sólo como fallback para temas importados.
 2. Los valores de superficie (`--m3-surface`, `--m3-primary`, etc.) y los
    `--accent-*` de `App.css` definen la paleta; Tailwind mapea `accent-*` a esas
@@ -390,8 +392,8 @@ Ajustes).
    `[data-skin='...']` y sus tokens `--m3-*` en `App.css` y el valor en
    `ThemeMode` (`src/types.ts`); reutiliza `LibraryTab`. Para un **tema propio**,
    además cree sus `ThemeLibrary`/`ThemeHome`/`ThemeNav` con diálogos,
-   transiciones, iconos y splash propios (los 14 oficiales lo son, incluido
-   Estudio); `manga` es arquetipo disponible en
+   transiciones, iconos y splash propios (los 9 oficiales lo son);
+   `manga` es arquetipo disponible en
    `ThemeGeneratorModal`/`customThemes.ts`.
 4. Para una **vista** nueva, agregá `ViewMode` y una rama en `LibraryTab.tsx` sin
    antiparse con las otras vistas.

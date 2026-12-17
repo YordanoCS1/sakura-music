@@ -1,68 +1,80 @@
-﻿/* Dragón chino · tinta, cinabrio y oro sobre pergamino.
-   Importado desde skins/dragon/index.ts. La navegación y el reproductor
-   tienen su propia identidad en themes/styles/barras-unicas.css. */
+﻿/* Santuario del Dragón · tinta, cinabrio y papel.
+   El tema se construye alrededor del pergamino de Chen Rong: papel crudo,
+   trazo negro, sellos rojos y filetes de oro. El dragón de Hokusai vive en
+   la animación de arranque, no se repite dentro de la app. */
 
 .app-shell[data-skin='dragon'] {
-  --m3-surface: #111413;
-  --m3-surface-card: #161a18;
-  --m3-on-surface: #f2ead8;
-  --m3-on-surface-muted: #b8b09d;
-  --m3-primary: #c9a227;
-  --space-text: #f2ead8;
-  --space-muted: #b8b09d;
-  --space-border: #3a3a2f;
-  --tema-accent: #c9a227;
-  --tema-accent-soft: rgba(201, 162, 39, 0.14);
-  --tema-texto: #f2ead8;
-  --tema-texto-suave: #b8b09d;
-  --tema-linea: #3a3a2f;
-  --set-on-accent-base: #111413;
-  background: #111413;
-  color: #f2ead8;
+  --m3-surface: #0e0d0b;
+  --m3-surface-card: #171510;
+  --m3-on-surface: #efe4cc;
+  --m3-on-surface-muted: #b3a88f;
+  --m3-primary: #b23a2e;
+  --space-text: #efe4cc;
+  --space-muted: #b3a88f;
+  --space-border: rgba(176, 141, 67, 0.32);
+  --tema-accent: #b23a2e;
+  --tema-accent-soft: rgba(178, 58, 46, 0.14);
+  --tema-texto: #efe4cc;
+  --tema-texto-suave: #b3a88f;
+  --tema-linea: rgba(176, 141, 67, 0.3);
+  --set-on-accent-base: #f7efdd;
+  background:
+    radial-gradient(circle at 14% 8%, rgba(178, 58, 46, 0.11), transparent 40%),
+    repeating-linear-gradient(90deg, transparent 0 26px, rgba(239, 228, 204, 0.012) 26px 27px),
+    #0e0d0b;
+  color: #efe4cc;
 }
 
-/* El editor de metadatos se viste de pergamino con sellos de tinta. */
 .app-shell[data-skin='dragon'] .theme-modal {
-  --modal-fondo: #111413;
-  --modal-panel: #161a18;
-  --modal-borde: #3a3a2f;
-  --modal-texto: #f2ead8;
-  --modal-suave: #b8b09d;
-  --modal-accento: #c1272d;
-  --modal-on-accent: #f2ead8;
+  --modal-fondo: #0e0d0b;
+  --modal-panel: #171510;
+  --modal-borde: rgba(176, 141, 67, 0.32);
+  --modal-texto: #efe4cc;
+  --modal-suave: #b3a88f;
+  --modal-accento: #b23a2e;
+  --modal-on-accent: #f7efdd;
   --modal-radio: 2px;
-  --modal-input: #101312;
-  --modal-cover-radio: 50%;
-  --modal-font: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', 'Palatino Linotype', serif;
+  --modal-input: #12100d;
+  --modal-cover-radio: 2px;
+  --modal-font: 'Songti SC', 'SimSun', 'Noto Serif CJK SC', Georgia, serif;
   --modal-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
 }
 
-/* ── Home: el pergamino, la perla y el dragón de tinta ── */
+/* ── Home: el pergamino manda, la música se guarda en papel ── */
 .dragon-home {
   position: relative;
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr) minmax(0, 0.7fr);
-  gap: clamp(16px, 3vw, 40px);
+  grid-template-columns: 54px minmax(0, 1fr) minmax(0, 0.6fr);
+  gap: clamp(16px, 3vw, 38px);
   align-items: center;
   max-inline-size: 1180px;
   margin: 0 auto;
-  padding: clamp(22px, 3.6vw, 46px);
-  background:
-    radial-gradient(circle at 82% 30%, rgba(201, 162, 39, 0.12), transparent 46%),
-    repeating-linear-gradient(135deg, transparent 0 22px, rgba(242, 234, 216, 0.02) 22px 23px),
-    #111413;
-  border: 1px solid #3a3a2f;
+  padding: clamp(18px, 3vw, 38px);
+  background: #14120f;
+  border: 1px solid var(--tema-linea);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.dragon-chen-scroll {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  block-size: clamp(92px, 12vw, 150px);
+  object-fit: cover;
+  object-position: center;
+  border-block: 1px solid rgba(176, 141, 67, 0.5);
+  filter: sepia(0.2) contrast(1.08) brightness(0.94);
+  animation: dragon-desenrollar 900ms ease-out both;
 }
 
 .dragon-pergamino {
   display: grid;
   place-content: start center;
-  gap: 14px;
-  padding: 18px 10px;
-  border-inline-end: 1px solid #c9a227;
-  color: #c9a227;
-  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
-  font-size: 15px;
+  gap: 12px;
+  padding-block: 12px;
+  border-inline-end: 1px solid var(--tema-linea);
+  color: #b08d43;
+  font-family: 'Songti SC', 'SimSun', 'Noto Serif CJK SC', serif;
+  font-size: 14px;
 }
 
 .dragon-pergamino span {
@@ -78,42 +90,46 @@
 .dragon-sello {
   position: absolute;
   z-index: 2;
-  inset-block-start: -6px;
+  inset-block-start: -10px;
   inset-inline-end: 0;
-  inline-size: 46px;
-  block-size: 46px;
+  inline-size: 44px;
+  block-size: 44px;
   display: grid;
   place-items: center;
-  border: 2px solid #c1272d;
-  border-radius: 2px;
-  background: rgba(193, 39, 45, 0.06);
-  color: #c1272d;
-  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
-  font-size: 26px;
-  transform: rotate(-8deg);
+  border: 1px solid #b23a2e;
+  color: #c44635;
+  background: rgba(178, 58, 46, 0.06);
+  font:
+    24px/1 'Songti SC',
+    'SimSun',
+    serif;
+  transform: rotate(-7deg);
 }
 
 .dragon-home h1 {
-  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', 'Palatino Linotype', Georgia, serif;
-  font-size: clamp(2rem, 1.35rem + 2.6vw, 3.3rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: 0.01em;
   margin: 0 0 18px;
-  max-inline-size: 16ch;
+  max-inline-size: 17ch;
+  color: #f1e6cf;
+  font:
+    400 clamp(2rem, 1.35rem + 2.6vw, 3.3rem) / 1.1 'Songti SC',
+    'SimSun',
+    'Noto Serif CJK SC',
+    Georgia,
+    serif;
+  letter-spacing: 0.02em;
 }
 
 .dragon-home h1 em {
+  color: #c44635;
   font-style: normal;
-  color: #c1272d;
 }
 
 .dragon-intro {
-  color: #b8b09d;
-  font-size: 15px;
-  line-height: 1.7;
   max-inline-size: 46ch;
   margin: 0;
+  color: #b9ae96;
+  font-size: 15px;
+  line-height: 1.75;
 }
 
 .dragon-acciones {
@@ -126,17 +142,19 @@
 
 .dragon-acciones button {
   padding: 11px 18px;
-  border: 1px solid #c9a227;
+  border: 1px solid #b23a2e;
   border-radius: 0;
-  background: #c1272d;
-  color: #f2ead8;
-  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
-  font-size: 14px;
+  background: #b23a2e;
+  color: #f7efdd;
+  font:
+    14px 'Songti SC',
+    'SimSun',
+    serif;
   cursor: pointer;
 }
 
 .dragon-acciones button:hover {
-  box-shadow: 4px 4px 0 #c9a227;
+  box-shadow: 3px 3px 0 rgba(176, 141, 67, 0.55);
   transform: translate(-2px, -2px);
 }
 
@@ -144,7 +162,7 @@
   padding-inline: 0;
   border: 0;
   background: transparent;
-  color: #c9a227;
+  color: #b08d43;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -152,7 +170,7 @@
 .dragon-acciones button + button:hover {
   box-shadow: none;
   transform: none;
-  color: #f2ead8;
+  color: #f1e6cf;
 }
 
 .dragon-datos {
@@ -161,7 +179,7 @@
   gap: 14px 34px;
   margin: 30px 0 0;
   padding-block-start: 16px;
-  border-block-start: 1px solid #3a3a2f;
+  border-block-start: 1px solid var(--tema-linea);
 }
 
 .dragon-datos div {
@@ -170,544 +188,461 @@
 }
 
 .dragon-datos dt {
-  color: #b8b09d;
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  color: #a89c84;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .dragon-datos dd {
   margin: 0;
-  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
-  font-size: 21px;
+  color: #f1e6cf;
+  font:
+    18px 'Songti SC',
+    'SimSun',
+    serif;
 }
 
 .dragon-arte {
   position: relative;
   display: grid;
   place-items: center;
-  gap: 16px;
-  padding: 22px;
+  gap: 14px;
   min-block-size: 260px;
-  background: #161a18;
-  border: 1px solid #3a3a2f;
-}
-
-.dragon-arte svg {
-  inline-size: 100%;
-  max-inline-size: 240px;
-  block-size: auto;
-  opacity: 0.96;
+  padding: 22px;
+  background: linear-gradient(160deg, #e9ddc2, #d7c6a3);
+  border: 1px solid #b08d43;
+  box-shadow: inset 0 0 0 5px rgba(35, 29, 22, 0.05);
+  color: #231d16;
 }
 
 .dragon-muestra {
   display: grid;
   justify-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .dragon-perla {
-  display: grid;
-  place-items: center;
-  inline-size: 72px;
-  block-size: 72px;
-  border: 2px solid #c9a227;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #fff8e4, #b99034 72%, #6d5118);
-  box-shadow: 0 0 18px rgba(201, 162, 39, 0.4);
+  inline-size: 112px;
+  block-size: 112px;
   overflow: hidden;
+  border: 1px solid #b23a2e;
+  border-radius: 50%;
+  background: #cbb894;
 }
 
 .dragon-perla img {
-  inline-size: 58px;
-  block-size: 58px;
-  border-radius: 50%;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: cover;
 }
 
 .dragon-muestra small {
-  color: #b8b09d;
+  max-inline-size: 18ch;
+  overflow: hidden;
+  color: #4a3f31;
   font-size: 11px;
-  text-align: center;
-  max-inline-size: 20ch;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dragon-pie {
   margin: 0;
-  color: #b8b09d;
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  color: #6b5b45;
+  font:
+    10px 'JetBrains Mono',
+    Consolas,
+    monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-/* ── Biblioteca: rollos de papel colgados del muro de tinta ── */
-.dragon-library {
-  max-inline-size: 1180px;
-  margin: 0 auto;
-  padding-block-end: 48px;
+/* ── Biblioteca: estantería de fundas con marco de dragón ── */
+.dragon-biblioteca {
+  padding: clamp(16px, 3vw, 34px);
+  color: #efe4cc;
 }
 
-.dragon-lib-cabecera {
+.dragon-scroll-cabecera {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 12px 22px;
-  margin-block-end: 4px;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-block-end: 16px;
+  border-block-end: 1px solid var(--tema-linea);
+  background: linear-gradient(90deg, rgba(178, 58, 46, 0.08), transparent 60%);
 }
 
-.dragon-lib-titulos {
+.dragon-scroll-titulo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   min-inline-size: 0;
 }
 
-.dragon-lib-cabecera h1 {
-  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', 'Palatino Linotype', Georgia, serif;
-  font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.5rem);
-  font-weight: 600;
-  line-height: 1.1;
+.dragon-scroll-sello {
+  inline-size: 46px;
+  block-size: 46px;
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b23a2e;
+  color: #c44635;
+  font:
+    26px/1 'Songti SC',
+    'SimSun',
+    serif;
+  transform: rotate(-6deg);
+}
+
+.dragon-scroll-kicker {
+  margin: 0 0 4px;
+  color: #b08d43;
+  font:
+    10px 'JetBrains Mono',
+    Consolas,
+    monospace;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.dragon-scroll-titulo h1 {
   margin: 0;
+  color: #f1e6cf;
+  font:
+    400 clamp(1.7rem, 1.2rem + 1.8vw, 2.6rem) / 1.1 'Songti SC',
+    'SimSun',
+    Georgia,
+    serif;
 }
 
-.dragon-lib-cabecera p {
-  margin: 4px 0 0;
-  color: #b8b09d;
-  font-size: 13px;
+.dragon-scroll-titulo p:last-child {
+  margin: 6px 0 0;
+  color: #b3a88f;
+  font-size: 12px;
 }
 
-.app-shell[data-skin='dragon'] .dragon-lib-cabecera .theme-library-nav {
+.dragon-biblioteca .theme-library-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin-inline-start: auto;
+  border-color: var(--tema-linea);
+  background: rgba(23, 21, 16, 0.7);
 }
 
-.app-shell[data-skin='dragon'] .dragon-lib-cabecera .theme-library-nav button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border: 1px solid #c9a227;
+.dragon-biblioteca .theme-library-nav button {
+  border: 1px solid var(--tema-linea);
   border-radius: 0;
-  background: transparent;
-  color: #b8b09d;
-  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
+  background: #171510;
+  color: #b3a88f;
+  font-family: 'Songti SC', 'SimSun', serif;
+}
+
+.dragon-biblioteca .theme-library-nav button.is-active {
+  border-color: #b23a2e;
+  background: #b23a2e;
+  color: #f7efdd;
+}
+
+.dragon-capitulos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-block: 18px;
+}
+
+.dragon-capitulos-etiqueta {
+  color: #b08d43;
+  font:
+    20px 'Songti SC',
+    'SimSun',
+    serif;
+}
+
+.dragon-capitulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid var(--tema-linea);
+  border-radius: 0;
+  background: #171510;
+  color: #efe4cc;
+  font-family: 'Songti SC', 'SimSun', serif;
   font-size: 12px;
   cursor: pointer;
 }
 
-.app-shell[data-skin='dragon'] .dragon-lib-cabecera .theme-library-nav button.is-active {
-  background: #c1272d;
-  border-color: #c1272d;
-  color: #f2ead8;
+.dragon-capitulo:hover {
+  border-color: #b23a2e;
 }
 
-.app-shell[data-skin='dragon'] .dragon-lib-cabecera .theme-library-nav button:disabled {
-  opacity: 0.4;
+.dragon-capitulo-perla {
+  inline-size: 26px;
+  block-size: 26px;
+  flex: 0 0 26px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #b08d43;
+  border-radius: 50%;
+  color: #b08d43;
+  font-size: 11px;
 }
 
-/* Las carpetas: rollos sin desplegar con su perla, sobre una bandeja de tinta. */
-.dragon-carpetas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-  margin-block-end: 18px;
-  padding: 10px 16px;
-  border: 1px solid #3a3a2f;
-  border-inline-start: 3px solid #c9a227;
-  background: linear-gradient(90deg, rgba(201, 162, 39, 0.08), transparent 60%);
+.dragon-capitulo-perla img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
 }
 
-.dragon-carpetas-etiqueta {
-  color: #c1272d;
-  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
-  font-size: 22px;
-  line-height: 1;
+.dragon-capitulo small {
+  color: #b3a88f;
+  font-size: 10px;
 }
 
-.dragon-carpetas-fila {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+/* Estantería: una funda por disco, con vinilo asomando y marco de dragón. */
+.dragon-estanteria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 20px;
+  margin-block-start: 22px;
+  padding-block-end: 12px;
+  border-block-end: 6px solid #7c1f1b;
+  box-shadow: 0 6px 0 #3a0d0b;
 }
 
-.dragon-carpeta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 12px 4px 4px;
-  border: 1px solid rgba(201, 162, 39, 0.55);
-  border-radius: 0;
-  background: #171a18;
-  color: #f2ead8;
+.dragon-funda-marco {
+  padding: 6px;
+  border: 1px solid rgba(176, 141, 67, 0.65);
+  border-radius: 18px;
+  background:
+    linear-gradient(rgba(14, 13, 11, 0.68), rgba(14, 13, 11, 0.68)),
+    url('./dragon-arte.jpg') center / cover;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.dragon-funda-marco[aria-current='true'] {
+  border-color: rgba(255, 155, 141, 0.85);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(178, 58, 46, 0.35);
+}
+
+.dragon-funda {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(14, 13, 11, 0.58);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.dragon-funda-vinilo {
+  position: absolute;
+  inset-block-start: 24px;
+  inset-inline-end: -8px;
+  inline-size: 104px;
+  block-size: 104px;
+  border: 1px solid rgba(176, 141, 67, 0.5);
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #161512 0 4px, #1e1c18 5px 7px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+}
+
+.dragon-funda-cover {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #b23a2e;
+  border-radius: 2px;
+  background: #cbb894;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
   cursor: pointer;
 }
 
-.dragon-carpeta:hover {
-  border-color: #c9a227;
-  background: #1e221f;
-}
-
-.dragon-carpeta-perla {
-  display: grid;
-  place-items: center;
-  inline-size: 28px;
-  block-size: 28px;
-  border: 1px solid #c9a227;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #fff8e4, #b99034 72%, #6d5118);
-  color: #3a2a0a;
-  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
-  font-size: 13px;
-  overflow: hidden;
-}
-
-.dragon-carpeta-perla img {
+.dragon-funda-cover img {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
 }
 
-.dragon-carpeta-nombre {
-  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
-  font-size: 13px;
-  max-inline-size: 16ch;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.dragon-carpeta small {
-  color: #c9a227;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-}
-
-/* El muro: fondo de tinta con una viga de oro de la que penden los rollos. */
-.dragon-muro {
-  position: relative;
-  margin-block-start: 26px;
-  padding: 0 6px 44px;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(201, 162, 39, 0.07), transparent 65%),
-    repeating-linear-gradient(180deg, transparent 0 7px, rgba(242, 234, 216, 0.018) 7px 8px),
-    #131613;
-  border: 1px solid #2e2e26;
-  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6);
-}
-
-.dragon-cuerda {
-  position: relative;
-  z-index: 1;
-  block-size: 10px;
-  margin: 22px 18px 0;
-  border-radius: 5px;
-  background: linear-gradient(180deg, #c3a044, #8a6a1c 55%, #4d3a10);
-  box-shadow:
-    0 2px 5px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 240, 190, 0.35);
-}
-
-.dragon-cuerda::before,
-.dragon-cuerda::after {
-  content: '';
-  position: absolute;
-  inset-block-start: 50%;
-  inline-size: 22px;
-  block-size: 22px;
-  translate: 0 -50%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #e0b050, #8a6a1c 62%, #4a3a10);
-  border: 1px solid #c9a227;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
-}
-
-.dragon-cuerda::before {
-  inset-inline-start: -28px;
-}
-
-.dragon-cuerda::after {
-  inset-inline-end: -28px;
-}
-
-.dragon-rollos {
-  list-style: none;
-  margin: 0;
-  padding: 0 20px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
-  gap: 4px clamp(20px, 2.6vw, 40px);
-}
-
-.dragon-rollo {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-block-start: 14px;
-}
-
-.dragon-clavo {
-  position: absolute;
-  z-index: 3;
-  inset-block-start: 4px;
-  inline-size: 13px;
-  block-size: 13px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffd27a, #c9a227 55%, #6d5118);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
-}
-
-.dragon-cordon {
-  inline-size: 2px;
-  block-size: 34px;
-  background: linear-gradient(180deg, #d4363c, #8a1418);
-  box-shadow: 0 0 6px rgba(193, 39, 45, 0.6);
-}
-
-/* La tablilla: papel de barro con bordes deshilachados, como un rollo
-   desplegado, con la portada grande bajo su sello. */
-.dragon-tablilla {
-  position: relative;
-  inline-size: 100%;
-  margin-block-start: -1px;
-  padding: 0 0 16px;
-  background:
-    radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.35), transparent 62%),
-    linear-gradient(180deg, #e9dfc4, #ddd0ae);
-  color: #201a10;
-  box-shadow:
-    0 12px 18px -10px rgba(0, 0, 0, 0.9),
-    inset 0 0 0 1px rgba(120, 90, 40, 0.35);
-}
-
-.dragon-tablilla::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: -8px;
-  block-size: 9px;
-  background: linear-gradient(180deg, #ddd0ae, transparent 90%);
-  clip-path: polygon(
-    0 0,
-    4% 80%,
-    8% 20%,
-    12% 90%,
-    17% 30%,
-    22% 100%,
-    27% 25%,
-    33% 85%,
-    38% 15%,
-    44% 95%,
-    50% 30%,
-    56% 100%,
-    62% 20%,
-    68% 90%,
-    74% 25%,
-    80% 95%,
-    86% 15%,
-    92% 85%,
-    96% 25%,
-    100% 90%,
-    100% 0
-  );
-  pointer-events: none;
-}
-
-/* la sombra de la tablilla también va colgada */
-.dragon-tablilla::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 -10px;
-  block-size: 10px;
-  background: radial-gradient(ellipse at 50% 0%, rgba(0, 0, 0, 0.5), transparent 70%);
-  opacity: 0.7;
-  pointer-events: none;
-}
-
-.dragon-rollo.is-activa .dragon-tablilla {
-  background:
-    radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.3), transparent 62%),
-    linear-gradient(180deg, #f6eed9, #e8dbbb);
-  box-shadow:
-    0 0 0 2px #c1272d,
-    0 14px 22px -10px rgba(0, 0, 0, 0.9);
-}
-
-.dragon-fila {
-  display: grid;
-  gap: 0;
-  padding: 0 14px;
-}
-
-/* La perla con la portada: el pliego se pinta como una lámina grande. */
-.dragon-perla-mini {
+.dragon-funda-etiqueta {
   position: relative;
   display: grid;
-  place-items: center;
-  inline-size: 100%;
-  aspect-ratio: 4 / 5;
-  margin-block-start: -1px;
-  border: 0;
-  border-radius: 0;
-  background: #2a2214;
-  overflow: hidden;
+  gap: 3px;
 }
 
-.dragon-perla-mini img {
-  inline-size: 100%;
-  block-size: 100%;
-  border-radius: 0;
-  object-fit: cover;
-}
-
-/* El sello del numeral, centrado sobre la portada como un cuño. */
 .dragon-sello-num {
   display: grid;
   place-items: center;
-  inline-size: 42px;
-  block-size: 42px;
-  margin: -21px auto 0;
-  position: relative;
-  z-index: 2;
-  border: 2px solid #c1272d;
-  background: #e9dfc4;
-  color: #c1272d;
-  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
-  font-size: 19px;
-  transform: rotate(-3deg);
+  inline-size: 24px;
+  block-size: 24px;
+  border: 1px solid rgba(255, 155, 141, 0.6);
+  color: #ff9b8d;
+  font:
+    12px 'Songti SC',
+    'SimSun',
+    serif;
 }
 
-.dragon-rollo.is-activa .dragon-sello-num {
-  background: #c1272d;
-  color: #f2ead8;
-  box-shadow: 0 0 14px rgba(193, 39, 45, 0.55);
-}
-
-.dragon-rollo.is-activa .dragon-perla-mini {
-  box-shadow: inset 0 0 0 3px #c1272d;
-}
-
-.dragon-info {
-  min-inline-size: 0;
-  display: grid;
-  gap: 2px;
-  padding: 10px 14px 0;
-  text-align: center;
-}
-
-.dragon-info h3 {
-  margin: 0;
-  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.25;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.dragon-abrir {
+.dragon-funda-etiqueta button {
   padding: 0;
   border: 0;
   background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
+  color: #f1e6cf;
+  font:
+    600 13px 'Songti SC',
+    'SimSun',
+    serif;
+  text-align: start;
   cursor: pointer;
-}
-
-.dragon-abrir:hover {
-  color: #8a1418;
-}
-
-.dragon-info p {
-  margin: 0;
-  color: #5c4f33;
-  font-size: 12px;
-  line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.dragon-pie-fila {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-block-start: 6px;
+.dragon-funda-etiqueta button:hover {
+  color: #ff9b8d;
 }
 
-.dragon-duracion {
-  color: #6a5c3e;
-  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
-  font-size: 12px;
+.dragon-funda-etiqueta small {
+  color: #b3a88f;
+  font-size: 10px;
 }
 
-.dragon-pie-fila > div {
+.dragon-funda-sello {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: 0;
+  inline-size: 30px;
+  block-size: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ff6b5a;
+  background: rgba(178, 58, 46, 0.9);
+  color: #f7efdd;
+  font:
+    18px 'Songti SC',
+    'SimSun',
+    serif;
+  transform: rotate(-8deg);
+}
+
+.dragon-funda-acciones {
   display: flex;
   gap: 4px;
+  padding-block-start: 8px;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.app-shell[data-skin='dragon'] .dragon-pie-fila button {
-  border: 1px solid rgba(120, 90, 40, 0.35);
-  background: rgba(255, 255, 255, 0.3);
-  color: #5c4f33;
+.dragon-funda-acciones button {
+  border: 1px solid rgba(255, 155, 141, 0.4);
+  border-radius: 8px;
+  background: rgba(14, 13, 11, 0.35);
+  color: #ff9b8d;
 }
 
-.app-shell[data-skin='dragon'] .dragon-pie-fila button.is-fav {
-  color: #c1272d;
+@media (max-width: 900px) {
+  .dragon-estanteria {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
 }
 
-.dragon-sello-play {
-  position: absolute;
-  z-index: 3;
-  inset-block-start: 12px;
-  inset-inline-end: -8px;
-  padding: 3px 9px;
-  border: 1.5px solid #c1272d;
-  background: #c1272d;
-  color: #f2ead8;
-  font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  transform: rotate(3deg);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-  pointer-events: none;
+/* Panel «Ahora suena» y diálogos: el mismo cristal que la biblioteca. */
+.np-panel.tema-dragon .np-panel-inner {
+  background: linear-gradient(160deg, rgba(20, 18, 15, 0.86), rgba(9, 12, 22, 0.7));
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  backdrop-filter: blur(22px) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-@media (max-width: 1000px) {
-  .dragon-rollos {
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+.np-panel.tema-dragon .np-panel-glifo {
+  border: 1px dashed rgba(255, 155, 141, 0.7);
+  border-radius: 4px;
+  background: rgba(178, 58, 46, 0.8);
+  color: #f7efdd;
+  box-shadow: 0 0 18px rgba(178, 58, 46, 0.4);
+}
+
+.np-panel.tema-dragon .np-panel-tabs button.is-active {
+  border-color: #b23a2e;
+  color: #ff9b8d;
+}
+
+.app-shell[data-skin='dragon'] .theme-modal {
+  background: rgba(14, 13, 11, 0.74);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+}
+
+/* Respiración del marco de dragón, desactivada con movimiento reducido. */
+@keyframes dragon-marco-brillo {
+  0%,
+  100% {
+    box-shadow:
+      0 26px 60px rgba(0, 0, 0, 0.6),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  50% {
+    box-shadow:
+      0 26px 60px rgba(0, 0, 0, 0.6),
+      0 0 22px rgba(178, 58, 46, 0.24),
+      inset 0 0 0 1px rgba(255, 155, 141, 0.3);
+  }
+}
+
+.dragon-marco,
+.dragon-fila-marco {
+  animation: dragon-marco-brillo 5s ease-in-out infinite;
+}
+
+.dragon-fila-marco:nth-child(2n) {
+  animation-delay: -2.5s;
+}
+
+@keyframes dragon-desenrollar {
+  from {
+    opacity: 0;
+    transform: scaleX(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dragon-home *,
+  .dragon-biblioteca * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
 
 @media (max-width: 900px) {
   .dragon-home {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .dragon-pergamino {
-    grid-auto-flow: column;
-    justify-content: center;
-    border-inline-end: 0;
-    border-block-end: 1px solid #c9a227;
-    padding: 12px;
-  }
-}
-
-@media (max-width: 600px) {
-  .dragon-lib-cabecera .theme-library-nav {
-    margin-inline-start: 0;
-  }
-
-  .dragon-rollos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-inline: 14px;
-    gap: 4px 18px;
-  }
-
-  .dragon-sello-num {
-    inline-size: 36px;
-    block-size: 36px;
-    font-size: 17px;
+    display: none;
   }
 }

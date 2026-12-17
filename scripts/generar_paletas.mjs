@@ -11,6 +11,9 @@ const ACENTOS = {
   herbario: '#3f6b52',
   dragon: '#c9a227',
   observatorio: '#c8a45c',
+  kissaten: '#e89c3c',
+  walkman: '#ff6a2b',
+  tanabata: '#7fd7ff',
 };
 
 const limite = (n, min, max) => Math.min(max, Math.max(min, n));

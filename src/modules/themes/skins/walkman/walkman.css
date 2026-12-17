@@ -1,0 +1,728 @@
+/* Walkman 90s · plástico translúcido aguamarina, naranja Sony y cintas CrO₂. */
+
+.app-shell[data-skin='walkman'] {
+  --m3-surface: #e8ecf2;
+  --m3-surface-card: #f5f7fa;
+  --m3-on-surface: #1b1f27;
+  --m3-on-surface-muted: #576071;
+  --m3-primary: #ff6a2b;
+  --space-text: #1b1f27;
+  --space-muted: #576071;
+  --space-border: #c5cedb;
+  --tema-accent: #ff6a2b;
+  --tema-accent-soft: rgba(255, 106, 43, 0.14);
+  --tema-texto: #1b1f27;
+  --tema-texto-suave: #576071;
+  --tema-linea: #c5cedb;
+  --set-on-accent-base: #ffffff;
+  background:
+    radial-gradient(#c7d0dd 1px, transparent 1px) 0 0 / 18px 18px,
+    #e8ecf2;
+  color: #1b1f27;
+}
+
+.app-shell[data-skin='walkman'] .theme-modal {
+  --modal-fondo: #e8ecf2;
+  --modal-panel: #f5f7fa;
+  --modal-borde: #1b1f27;
+  --modal-texto: #1b1f27;
+  --modal-suave: #576071;
+  --modal-accento: #ff6a2b;
+  --modal-on-accent: #ffffff;
+  --modal-radio: 12px;
+  --modal-input: #ffffff;
+  --modal-cover-radio: 8px;
+  --modal-font: 'JetBrains Mono', monospace;
+  --modal-shadow: 6px 6px 0 #1b1f27;
+}
+
+/* ── Home: Walkman translúcido neo-tech ── */
+.walkman-home {
+  max-inline-size: 1160px;
+  margin: 0 auto;
+  border: 2px solid #1b1f27;
+  border-radius: 18px;
+  background: #f5f7fa;
+  box-shadow: 10px 10px 0 #159e95;
+  overflow: hidden;
+}
+
+.walkman-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 22px;
+  background: #1b1f27;
+  color: #e8ecf2;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.14em;
+}
+
+.walkman-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+  padding: clamp(24px, 3.8vw, 44px);
+}
+
+.walkman-modos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 16px;
+}
+
+.walkman-modos button,
+.walkman-chip {
+  padding: 5px 11px;
+  border: 2px solid #1b1f27;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1b1f27;
+  font:
+    800 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.08em;
+}
+
+.walkman-modos button {
+  cursor: pointer;
+}
+
+.walkman-modos button.is-active {
+  background: #ff6a2b;
+  color: #ffffff;
+  box-shadow: 2px 2px 0 #1b1f27;
+}
+
+.walkman-home h1 {
+  font-size: clamp(2.2rem, 1.45rem + 2.9vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+}
+
+.walkman-home h1 em {
+  font-style: normal;
+  color: #159e95;
+}
+
+.walkman-intro {
+  color: #576071;
+  font-size: 15px;
+  line-height: 1.65;
+  max-inline-size: 46ch;
+  margin: 0;
+}
+
+.walkman-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-start: 24px;
+}
+
+.walkman-acciones button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  border: 2px solid #1b1f27;
+  background: #ff6a2b;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 4px 4px 0 #1b1f27;
+  cursor: pointer;
+}
+
+.walkman-acciones button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 #1b1f27;
+}
+
+.walkman-acciones button + button {
+  background: #ffffff;
+  color: #1b1f27;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walkman-home *,
+  .walkman-library * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.walkman-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 36px;
+  margin: 28px 0 0;
+  padding-block-start: 16px;
+  border-block-start: 2px dashed #c5cedb;
+}
+
+.walkman-datos div {
+  display: grid;
+  gap: 3px;
+}
+
+.walkman-datos dt {
+  color: #576071;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.1em;
+}
+
+.walkman-datos dd {
+  margin: 0;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+/* ── Reproductor Walkman ── */
+.walkman-reproductor {
+  display: grid;
+  place-items: center;
+}
+
+.walkman-cuerpo {
+  position: relative;
+  inline-size: min(100%, 356px);
+  padding: 20px;
+  border-radius: 22px;
+  border: 3px solid #1b1f27;
+  background: linear-gradient(155deg, rgba(34, 196, 185, 0.28), rgba(21, 158, 149, 0.48));
+  backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    10px 10px 0 #1b1f27;
+  display: grid;
+  gap: 14px;
+}
+
+.walkman-tornillo {
+  position: absolute;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: #c5cedb;
+  border: 1.5px solid #1b1f27;
+}
+
+.walkman-tornillo.is-tl {
+  inset: 8px auto auto 8px;
+}
+.walkman-tornillo.is-tr {
+  inset: 8px 8px auto auto;
+}
+.walkman-tornillo.is-bl {
+  inset: auto auto 8px 8px;
+}
+.walkman-tornillo.is-br {
+  inset: auto 8px 8px auto;
+}
+
+.walkman-marca {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.walkman-marca span {
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+}
+
+.walkman-marca b {
+  font-size: 10px;
+  color: #1b1f27;
+  opacity: 0.8;
+}
+
+.walkman-ventana {
+  padding: 12px;
+  border-radius: 14px;
+  border: 3px solid #1b1f27;
+  background: rgba(27, 31, 39, 0.88);
+  box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+
+.walkman-casete {
+  padding: 12px;
+  border-radius: 10px;
+  background: #2b313d;
+  border: 2px solid #576071;
+  display: grid;
+  gap: 12px;
+}
+
+.walkman-casete-etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 8px 8px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ff6a2b 0 10px, #fff7ed 10px 100%);
+  color: #1b1f27;
+}
+
+.walkman-casete-cover {
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 2px solid #1b1f27;
+  flex: none;
+}
+
+.walkman-casete-texto {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.walkman-casete-texto small {
+  font:
+    700 9px 'JetBrains Mono',
+    monospace;
+  color: #576071;
+}
+
+.walkman-casete-texto strong {
+  font-size: 14px;
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.walkman-casete-texto span {
+  font-size: 11px;
+  color: #576071;
+}
+
+.walkman-carretes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #14171e;
+  border: 2px solid #424a59;
+}
+
+.walkman-carrete {
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 50%;
+  border: 4px dashed #e8ecf2;
+  background: radial-gradient(circle, #ff6a2b 30%, #1b1f27 32%);
+}
+
+.walkman-ventana.is-playing .walkman-carrete {
+  animation: walkman-giro 3.2s linear infinite;
+}
+
+@keyframes walkman-giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.walkman-cinta-puente {
+  flex: 1;
+  block-size: 8px;
+  margin-inline: 10px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(90deg, #3c2a21 0 6px, #251a14 6px 12px);
+}
+
+.walkman-panel-inferior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.walkman-lcd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 2px solid #1b1f27;
+  background: #9fb39f;
+  color: #162218;
+  font:
+    700 11px 'JetBrains Mono',
+    monospace;
+}
+
+.walkman-teclas {
+  display: flex;
+  gap: 6px;
+}
+
+.walkman-teclas button {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 2px solid #1b1f27;
+  background: #e8ecf2;
+  color: #1b1f27;
+  font:
+    800 10px 'JetBrains Mono',
+    monospace;
+  cursor: pointer;
+}
+
+.walkman-teclas button.is-on {
+  background: #ff6a2b;
+  color: #ffffff;
+}
+
+/* ── Biblioteca: estuche de casetes ── */
+.walkman-library {
+  max-inline-size: 1200px;
+  margin: 0 auto;
+  padding-block-end: 48px;
+}
+
+.walkman-lib-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 22px;
+  margin-block-end: 18px;
+  padding-block-end: 14px;
+  border-bottom: 2px solid #1b1f27;
+}
+
+.walkman-lib-kicker {
+  display: inline-block;
+  margin-block-end: 6px;
+  padding: 3px 9px;
+  border: 2px solid #1b1f27;
+  border-radius: 6px;
+  background: #159e95;
+  color: #ffffff;
+  font:
+    800 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.1em;
+}
+
+.walkman-lib-cabecera h1 {
+  font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem);
+  font-weight: 900;
+  margin: 0;
+}
+
+.walkman-lib-cabecera p {
+  margin: 4px 0 0;
+  color: #576071;
+  font-size: 13px;
+}
+
+.app-shell[data-skin='walkman'] .walkman-lib-cabecera .theme-library-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.app-shell[data-skin='walkman'] .walkman-lib-cabecera .theme-library-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 2px solid #1b1f27;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1b1f27;
+  font:
+    700 11px 'JetBrains Mono',
+    monospace;
+  box-shadow: 2px 2px 0 #1b1f27;
+  cursor: pointer;
+}
+
+.app-shell[data-skin='walkman'] .walkman-lib-cabecera .theme-library-nav button:hover,
+.app-shell[data-skin='walkman'] .walkman-lib-cabecera .theme-library-nav button.is-active {
+  background: #ff6a2b;
+  color: #ffffff;
+}
+
+.walkman-mixtapes {
+  display: grid;
+  gap: 8px;
+  margin-block-end: 24px;
+}
+
+.walkman-mixtapes-etiqueta {
+  color: #576071;
+  font:
+    800 10px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.14em;
+}
+
+.walkman-mixtapes-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.walkman-mixtape {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px solid #1b1f27;
+  background: #ffffff;
+  color: #1b1f27;
+  box-shadow: 4px 4px 0 #159e95;
+  cursor: pointer;
+}
+
+.walkman-mixtape:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #ff6a2b;
+}
+
+.walkman-mixtape-indice {
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: #1b1f27;
+  color: #ffffff;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+}
+
+.walkman-mixtape-cover {
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 6px;
+  border: 1.5px solid #1b1f27;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #e8ecf2;
+}
+
+.walkman-mixtape-cover img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.walkman-mixtape-meta {
+  display: grid;
+  text-align: left;
+}
+
+.walkman-mixtape-meta small {
+  color: #576071;
+  font-size: 11px;
+}
+
+/* ── Rejilla de casetes físicos ── */
+.walkman-rejilla {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 20px;
+}
+
+.walkman-casete-card {
+  display: block;
+}
+
+.walkman-casete-carcasa {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2.5px solid #1b1f27;
+  background: linear-gradient(155deg, rgba(34, 196, 185, 0.24), rgba(21, 158, 149, 0.38));
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    5px 5px 0 #1b1f27;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.walkman-casete-card:hover .walkman-casete-carcasa {
+  transform: translate(-2px, -2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    7px 7px 0 #1b1f27;
+}
+
+.walkman-casete-card.is-playing .walkman-casete-carcasa {
+  border-color: #ff6a2b;
+  background: linear-gradient(155deg, rgba(255, 106, 43, 0.22), rgba(21, 158, 149, 0.34));
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    6px 6px 0 #ff6a2b;
+}
+
+.walkman-casete-etiqueta-lib {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 10px 8px;
+  border-radius: 8px;
+  border: 2px solid #1b1f27;
+  background: linear-gradient(180deg, #ff6a2b 0 8px, #fff7ed 8px 100%);
+}
+
+.walkman-casete-portada-btn {
+  inline-size: 88px;
+  block-size: 88px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #1b1f27;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.walkman-casete-portada-btn img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.walkman-casete-datos {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.walkman-casete-fila-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font:
+    700 9px 'JetBrains Mono',
+    monospace;
+  color: #576071;
+}
+
+.walkman-tarjeta-titulo {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  color: #1b1f27;
+  font-weight: 900;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.walkman-tarjeta-artista {
+  color: #576071;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.walkman-cinta-visor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid #1b1f27;
+  background: #1b1f27;
+  color: #e8ecf2;
+  cursor: pointer;
+}
+
+.walkman-mini-carrete {
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  border: 3px dashed #e8ecf2;
+  background: radial-gradient(circle, #ff6a2b 32%, #1b1f27 34%);
+  flex: none;
+}
+
+.walkman-casete-card.is-playing .walkman-mini-carrete {
+  animation: walkman-giro 3s linear infinite;
+}
+
+.walkman-cinta-banda {
+  flex: 1;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(90deg, #3c2a21 0 5px, #251a14 5px 10px);
+  font:
+    800 9px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: #fff7ed;
+}
+
+.walkman-casete-card.is-playing .walkman-cinta-banda {
+  color: #ff6a2b;
+}
+
+.walkman-casete-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 0;
+  border-top: 2px dashed rgba(27, 31, 39, 0.25);
+}
+
+.walkman-guia-huecos {
+  display: flex;
+  gap: 8px;
+}
+
+.walkman-guia-huecos i {
+  display: block;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: #1b1f27;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.walkman-tarjeta-acciones {
+  display: flex;
+  gap: 6px;
+}
+
+@media (max-width: 820px) {
+  .walkman-grid {
+    grid-template-columns: 1fr;
+  }
+}

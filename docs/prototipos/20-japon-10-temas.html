@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sakura Music · 10 temáticas de Japón (mockups completos)</title>
+<style>
+  /* Galería de mockups conceptuales: cada tarjeta es una mini-app navegable. */
+  :root{--page:#0a0c10;--txt:#ecebe6;--mut:#8e93a0;--borde:rgba(255,255,255,.1)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--page);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .cabecera{max-width:1480px;margin:0 auto;padding:44px 30px 20px}
+  .cabecera .kicker{font:10px ui-monospace,Consolas,monospace;letter-spacing:.26em;color:#e8789b;text-transform:uppercase}
+  .cabecera h1{margin:8px 0 6px;font-size:32px;font-weight:600;letter-spacing:-.02em}
+  .cabecera p{margin:0;max-width:760px;color:var(--mut);font-size:12.5px;line-height:1.6}
+  .aviso{display:inline-block;margin-top:14px;padding:6px 10px;border:1px solid rgba(232,120,155,.35);border-radius:6px;color:#e8b6c8;font-size:10.5px}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:22px;max-width:1480px;margin:0 auto;padding:12px 30px 60px}
+  .muestra{border:1px solid var(--borde);border-radius:14px;overflow:hidden;background:#10131a}
+  .etiqueta{display:flex;align-items:baseline;gap:10px;padding:13px 17px;border-bottom:1px solid var(--borde);flex-wrap:wrap}
+  .num{font:10px ui-monospace,Consolas,monospace;color:var(--mut)}
+  .etiqueta h2{margin:0;font-size:15px;font-weight:600}
+  .etiqueta p{margin:0 0 0 auto;font-size:10.5px;color:var(--mut);max-width:52%;line-height:1.3}
+
+  /* Base de la mini-app. Cada tema aporta sus variables de color y forma. */
+  .app{--fondo:#0b0d12;--motivo:none;--panel:rgba(0,0,0,.32);--texto:#eee;--ac:#ff2fb3;--ac2:#25e7ff;
+    --borde-int:rgba(255,255,255,.12);--forma:8px;--portada:linear-gradient(135deg,#333,#111);
+    --bportada:1px solid rgba(255,255,255,.2);--sombra:none;--fuente:'Segoe UI',system-ui,sans-serif;
+    --fuente-titulo:var(--fuente);--kerning:normal;
+    position:relative;height:540px;overflow:hidden;display:flex;flex-direction:column;
+    background:var(--motivo),var(--fondo);color:var(--texto);font-family:var(--fuente)}
+  .app::after{content:attr(data-glifo);position:absolute;right:-6px;bottom:-54px;font:190px/1 serif;opacity:.055;pointer-events:none}
+  .barra-app{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;
+    border-bottom:1px solid var(--borde-int);background:var(--panel);z-index:1}
+  .marca-app{font-size:12px;font-weight:700;white-space:nowrap;letter-spacing:.02em}
+  .marca-app span{font-weight:400;opacity:.65;font-size:10px}
+  .nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .nav button{padding:5px 8px;font:10px var(--fuente);color:inherit;border:1px solid var(--borde-int);
+    border-radius:var(--forma);background:transparent;opacity:.65;cursor:pointer}
+  .nav button:hover{opacity:1}
+  .nav button.activo{opacity:1;color:var(--ac2);border-color:var(--ac)}
+  .contenido{flex:1;overflow:auto;padding:14px;z-index:1;scrollbar-width:thin}
+  .vista{display:none}.vista.activa{display:block}
+  .saludo{font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+  .titulo-grande{margin:3px 0 12px;font:600 20px/1.15 var(--fuente-titulo);letter-spacing:var(--kerning)}
+  .hero{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--borde-int);
+    border-radius:var(--forma);background:var(--panel)}
+  .portada{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;font:30px/1 serif;
+    background:var(--portada);border:var(--bportada);border-radius:var(--forma);box-shadow:var(--sombra)}
+  .hero .datos{min-width:0;flex:1}
+  .hero small{font-size:9px;opacity:.6}
+  .hero b{display:block;margin:2px 0;font:600 13px var(--fuente-titulo);letter-spacing:var(--kerning)}
+  .progreso{height:3px;border-radius:3px;background:rgba(128,128,128,.28);margin-top:8px;overflow:hidden}
+  .progreso i{display:block;height:100%;width:46%;background:var(--ac)}
+  .seccion{margin:14px 0 7px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+  .tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tarjeta{padding:8px;border:1px solid var(--borde-int);border-radius:var(--forma);background:var(--panel)}
+  .cuadro{aspect-ratio:1;display:grid;place-items:center;margin-bottom:6px;font-size:17px;
+    background:var(--portada);border:var(--bportada);border-radius:var(--forma);box-shadow:var(--sombra)}
+  .tarjeta span{display:block;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pills{display:flex;gap:6px;flex-wrap:wrap}
+  .pills span{padding:5px 9px;font-size:9px;border:1px solid var(--borde-int);border-radius:20px;color:var(--ac2)}
+  .herramientas{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+  .herramientas input,.buscador{flex:1;min-width:130px;padding:8px 10px;font-size:10px;color:var(--texto);
+    background:var(--panel);border:1px solid var(--borde-int);border-radius:var(--forma);outline:none}
+  .chip{padding:7px 9px;font-size:9px;border:1px solid var(--borde-int);border-radius:var(--forma);color:var(--ac2)}
+  .carpetas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .carpeta{padding:9px;border:1px solid var(--borde-int);border-radius:var(--forma);background:var(--panel)}
+  .carpeta b{display:block;font-size:10px}.carpeta small{font-size:8px;opacity:.6}
+  .filas{list-style:none;margin:0;padding:0}
+  .fila{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--borde-int)}
+  .mini-cover{width:30px;height:30px;flex:0 0 30px;border-radius:4px;background:var(--portada);
+    border:var(--bportada);box-shadow:var(--sombra)}
+  .txt{display:flex;flex-direction:column;min-width:0;flex:1}
+  .txt b{font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .txt small{font-size:8.5px;opacity:.6}
+  .dur{font:9px ui-monospace,Consolas,monospace;opacity:.6}
+  .etiqueta-desc{padding:3px 6px;font-size:8px;border:1px solid var(--ac);border-radius:4px;color:var(--ac2)}
+  .barra-desc{height:3px;margin-top:5px;border-radius:3px;background:rgba(128,128,128,.28);overflow:hidden}
+  .barra-desc i{display:block;height:100%;background:var(--ac)}
+  .ajuste{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--borde-int);font-size:11px}
+  .ajuste small{font-size:9px;opacity:.65;color:var(--ac2)}
+  .switch{width:30px;height:16px;border-radius:9px;background:rgba(128,128,128,.3);position:relative}
+  .switch i{position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--ac)}
+  .mini{display:flex;align-items:center;gap:9px;padding:8px 12px;border-top:1px solid var(--borde-int);
+    background:var(--panel);z-index:1}
+  .portada-mini{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;font-size:14px;
+    background:var(--portada);border:var(--bportada);border-radius:5px;box-shadow:var(--sombra)}
+  .mini .datos{flex:1;min-width:0}
+  .mini .datos b{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mini .datos small{font-size:8px;opacity:.6}
+  .mini button{width:26px;height:26px;flex:0 0 26px;border-radius:50%;border:1px solid var(--ac);
+    background:transparent;color:var(--ac2);font-size:10px;cursor:pointer}
+
+  /* 01 · Tokio Neón */
+  .tema-neon{--fondo:#05060d;--motivo:radial-gradient(circle at 80% 12%,rgba(37,231,255,.2),transparent 55%),linear-gradient(180deg,rgba(255,47,179,.1),transparent 60%);--panel:rgba(5,6,13,.78);--texto:#f4f1ff;--ac:#ff2fb3;--ac2:#25e7ff;--borde-int:rgba(255,47,179,.3);--forma:3px;--portada:linear-gradient(140deg,#260033,#4b0a55,#00202b);--bportada:1px solid #25e7ff;--sombra:0 0 18px rgba(255,47,179,.38)}
+  /* 02 · Sakura */
+  .tema-sakura{--fondo:#ffe9ef;--motivo:radial-gradient(circle at 85% 12%,#fff 0 22%,rgba(246,185,205,.5) 23% 52%,transparent 53%),linear-gradient(160deg,#fff8f8,#f8d6e2);--panel:rgba(255,255,255,.78);--texto:#633c4a;--ac:#d9648d;--ac2:#b6466f;--borde-int:rgba(160,80,110,.2);--portada:radial-gradient(circle at 34% 28%,#fff,#ffd2e0 42%,#eda7bf);--bportada:1px solid rgba(182,70,111,.4);--fuente-titulo:Georgia,serif}
+  /* 03 · Bosque de bambú */
+  .tema-bambu{--fondo:#132016;--motivo:repeating-linear-gradient(90deg,transparent 0 34px,rgba(90,130,85,.16) 34px 40px,transparent 40px 78px);--panel:rgba(10,25,15,.72);--texto:#e9f0e4;--ac:#6fa36a;--ac2:#c6dfb8;--borde-int:rgba(168,198,154,.22);--portada:repeating-linear-gradient(90deg,#2f5a37 0 12px,#24482b 12px 18px,#3a6b40 18px 30px);--fuente-titulo:Georgia,serif}
+  /* 04 · Anime shōnen */
+  .tema-shonen{--fondo:#201009;--motivo:repeating-linear-gradient(135deg,rgba(255,106,31,.16) 0 10px,transparent 10px 22px),radial-gradient(circle at 20% 80%,rgba(255,210,63,.2),transparent 55%);--panel:rgba(32,16,9,.8);--texto:#fff6ea;--ac:#ff6a1f;--ac2:#ffd23f;--borde-int:rgba(255,210,63,.3);--forma:2px;--portada:radial-gradient(circle at 50% 30%,#ffd23f,#ff6a1f 55%,#7a1e00);--bportada:2px solid #ffe1a8;--fuente-titulo:Impact,'Arial Narrow',sans-serif;--kerning:.02em}
+  /* 05 · Ukiyo-e */
+  .tema-ukiyoe{--fondo:#e4d3b5;--motivo:radial-gradient(ellipse at 15% 115%,transparent 0 38%,rgba(47,95,138,.34) 39% 52%,transparent 53%),repeating-radial-gradient(circle at 15% 115%,transparent 0 18px,rgba(47,95,138,.22) 19px 26px,transparent 27px 40px),linear-gradient(180deg,#efe4cf,#e4d3b5);--panel:rgba(255,252,244,.8);--texto:#26323a;--ac:#2f5f8a;--ac2:#8a5a2b;--borde-int:rgba(47,95,138,.28);--forma:2px;--portada:repeating-linear-gradient(0deg,#2f5f8a 0 14px,#e9dcc2 14px 18px,#3f78a8 18px 32px);--bportada:3px double #b9893c;--fuente-titulo:'Yu Mincho',Georgia,serif}
+  /* 06 · Onsen */
+  .tema-onsen{--fondo:#3a271b;--motivo:repeating-linear-gradient(90deg,#3a271b 0 26px,#332216 26px 28px,#402d1f 28px 56px),radial-gradient(circle at 22% 5%,rgba(255,245,225,.18),transparent 40%);--panel:rgba(30,18,10,.76);--texto:#f6e7d2;--ac:#c98f4b;--ac2:#f1d2a3;--borde-int:rgba(241,210,163,.24);--portada:linear-gradient(155deg,#e8c79a,#a96f38);--bportada:4px solid rgba(60,35,18,.5)}
+  /* 07 · Shibuya */
+  .tema-shibuya{--fondo:#111;--motivo:repeating-linear-gradient(115deg,rgba(10,10,10,.93) 0 30px,rgba(242,214,0,.82) 30px 58px);--panel:rgba(8,8,8,.9);--texto:#f7f5ea;--ac:#ff3b30;--ac2:#f2d600;--borde-int:rgba(242,214,0,.4);--forma:2px;--portada:linear-gradient(180deg,#ff3b30 0 33%,#111 33% 66%,#22c55e 66%);--bportada:2px solid #f2d600;--fuente:'Segoe UI',system-ui,sans-serif;--fuente-titulo:ui-monospace,Consolas,monospace;--kerning:.04em}
+  /* 08 · Tanabata */
+  .tema-tanabata{--fondo:#050a22;--motivo:radial-gradient(circle,#fff 1px,transparent 1px) 0 0/38px 38px,radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1px) 19px 12px/52px 52px,linear-gradient(180deg,#050a22,#142356);--panel:rgba(5,10,34,.76);--texto:#e8f4ff;--ac:#7fd7ff;--ac2:#ff9ec7;--borde-int:rgba(127,215,255,.28);--portada:radial-gradient(circle,#ff9ec7,#7fd7ff 60%,#142356);--bportada:1px solid #7fd7ff;--sombra:0 0 18px rgba(127,215,255,.45)}
+  /* 09 · Pradera Ghibli */
+  .tema-ghibli{--fondo:#8fd0f0;--motivo:linear-gradient(180deg,#8fd0f0 0 55%,#b7dc9a 55% 72%,#57935d 72%);--panel:rgba(255,255,250,.85);--texto:#213a2a;--ac:#3f7d4f;--ac2:#2f6a8c;--borde-int:rgba(63,125,79,.25);--portada:linear-gradient(180deg,#8fd0f0 0 50%,#79b96d 50%);--bportada:3px solid #fff;--sombra:0 8px 18px rgba(30,70,40,.16);--fuente-titulo:Georgia,serif}
+  /* 10 · Sumi-e */
+  .tema-sumie{--fondo:#efe7d9;--motivo:radial-gradient(circle at 50% 50%,transparent 0 120px,rgba(30,25,20,.12) 121px 137px,transparent 138px),linear-gradient(160deg,#efe7d9,#e3d7c1);--panel:rgba(239,231,217,.72);--texto:#26201c;--ac:#221c18;--ac2:#b04430;--borde-int:rgba(40,30,20,.26);--portada:radial-gradient(circle,#3a312a,#171310);--bportada:6px solid rgba(40,30,20,.08);--fuente-titulo:'Yu Mincho',Georgia,serif;--kerning:.08em}
+  /* === Diseños estructurales: cada tema reorganiza la app, no solo recolorea. === */
+  /* 01 · HUD nocturno: letrero vertical, paneles sin redondear, rejilla técnica. */
+  .l-hud::before{content:'東京 夜';position:absolute;right:6px;top:64px;writing-mode:vertical-rl;font:11px/1.2 serif;letter-spacing:.5em;color:var(--ac2);opacity:.6;pointer-events:none}
+  .l-hud .contenido{padding-right:36px}
+  .l-hud .hero{border:0;border-left:3px solid var(--ac);border-radius:0;box-shadow:inset 0 0 20px rgba(37,231,255,.1)}
+  .l-hud .nav button{border-radius:0;border-color:var(--ac2);font-family:ui-monospace,monospace}
+  .l-hud .tarjeta{border-radius:0;border-color:var(--ac2);box-shadow:inset 0 0 14px rgba(37,231,255,.12)}
+  .l-hud .cuadro,.l-hud .pills span{border-radius:0}
+  .l-hud .mini{border-top:2px solid var(--ac)}
+  .l-hud .marca-app{font-family:ui-monospace,monospace;letter-spacing:.1em}
+  /* 02 · Editorial: pestañas subrayadas, portadas circulares, sin cajas. */
+  .l-editorial::before{content:'❀   ❀   ❀';position:absolute;top:58px;left:18px;font-size:16px;color:rgba(217,100,141,.45);letter-spacing:14px;pointer-events:none}
+  .l-editorial .barra-app{background:transparent;border-bottom:0;padding:10px 14px 4px}
+  .l-editorial .nav button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;padding:4px 6px;font-family:Georgia,serif;letter-spacing:.08em}
+  .l-editorial .nav button.activo{border-color:var(--ac);background:transparent}
+  .l-editorial .hero{border:0;background:transparent;padding:0;gap:12px}
+  .l-editorial .hero .portada{width:88px;height:88px;flex-basis:88px;border-radius:50%;box-shadow:0 10px 22px rgba(180,90,120,.25)}
+  .l-editorial .tarjeta{border:0;background:transparent;padding:0;text-align:center}
+  .l-editorial .cuadro{border-radius:50%}
+  .l-editorial .mini{border-radius:20px 20px 0 0}
+  /* 03 · Zen: raíl vertical, columna estrecha y tiras de bambú. */
+  .l-zen{flex-direction:row}
+  .l-zen .barra-app{width:58px;flex:0 0 58px;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:14px 4px;border-bottom:0;border-right:1px solid var(--borde-int)}
+  .l-zen .marca-app{writing-mode:vertical-rl;font-size:11px}
+  .l-zen .nav{flex-direction:column;align-items:center;gap:10px}
+  .l-zen .nav button{writing-mode:vertical-rl;padding:6px 3px;letter-spacing:.12em}
+  .l-zen .hero{flex-direction:column;text-align:center;border:0;border-top:1px solid var(--borde-int);border-bottom:1px solid var(--borde-int);border-radius:0;background:transparent;padding:12px 0}
+  .l-zen .hero .portada{width:66px;height:66px;flex-basis:66px}
+  .l-zen .tarjetas{grid-template-columns:1fr;gap:0}
+  .l-zen .tarjeta{display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--borde-int);border-radius:0;background:transparent;padding:7px 0}
+  .l-zen .cuadro{width:46px;height:46px;flex:0 0 46px;aspect-ratio:auto}
+  /* 04 · Manga: viñetas con sombra dura y tipografía de impacto. */
+  .l-manga .nav button{border:2px solid #111;border-radius:0;font-weight:800;text-transform:uppercase;box-shadow:2px 2px 0 #111}
+  .l-manga .nav button.activo{background:#fff0c9;color:#111}
+  .l-manga .titulo-grande{font-size:23px;text-transform:uppercase;transform:skew(-4deg);text-shadow:3px 3px 0 #111}
+  .l-manga .hero{border:3px solid #111;border-radius:0;box-shadow:5px 5px 0 #111;transform:rotate(-1deg);padding:10px}
+  .l-manga .tarjeta{border:2px solid #111;border-radius:0;box-shadow:3px 3px 0 #111}
+  .l-manga .cuadro{border-radius:0;transform:rotate(2deg)}
+  .l-manga .pills span{border:2px solid #111;border-radius:0;font-weight:800}
+  .l-manga .fila{border-bottom:2px solid rgba(0,0,0,.35)}
+  /* 05 · Grabado: doble filete, papel y láminas rectangulares. */
+  .l-print .barra-app{border-bottom:3px double var(--ac)}
+  .l-print .nav button{border-radius:0;border-color:var(--ac);background:rgba(255,255,255,.45)}
+  .l-print .hero{border:3px double var(--ac);border-radius:0;background:rgba(255,255,255,.5);padding:10px}
+  .l-print .hero .portada{width:90px;height:90px;flex-basis:90px;border-radius:0}
+  .l-print .tarjeta{border-radius:0;border-color:var(--ac);background:rgba(255,255,255,.5)}
+  .l-print .cuadro{border-radius:0}
+  .l-print .pills span{border-radius:0;background:rgba(255,255,255,.45)}
+  .l-print .mini{border-top:3px double var(--ac)}
+  /* 06 · Ryokan: placa de madera, tatami de dos columnas y vapor. */
+  .l-ryokan::before{content:'';position:absolute;top:52px;left:10%;width:80%;height:90px;background:radial-gradient(ellipse at center,rgba(255,245,225,.2),transparent 70%);filter:blur(6px);pointer-events:none}
+  .l-ryokan .nav button{border-radius:8px 8px 0 0;border-bottom:0;background:rgba(60,35,18,.7)}
+  .l-ryokan .hero{border:0;border-left:4px solid var(--ac2);border-radius:0;background:linear-gradient(90deg,rgba(241,210,163,.18),transparent)}
+  .l-ryokan .tarjetas{grid-template-columns:1fr 1fr}
+  .l-ryokan .tarjeta{border:0;border-top:1px solid var(--borde-int);border-bottom:1px solid var(--borde-int);border-radius:0;background:rgba(30,18,10,.35)}
+  .l-ryokan .cuadro{border-radius:3px;aspect-ratio:1.6}
+  .l-ryokan .mini{border-radius:0}
+  /* 07 · Paso peatonal: franja amarilla, tablero de señal y lista apilada. */
+  .l-signal .barra-app{background:#f2d600;color:#111;border-bottom:4px solid #111}
+  .l-signal .marca-app span{opacity:.75}
+  .l-signal .nav button{border:2px solid #111;border-radius:0;color:#111;background:#fff;font-weight:800}
+  .l-signal .nav button.activo{background:#111;color:#f2d600}
+  .l-signal .titulo-grande{display:inline-block;background:#111;color:#f2d600;padding:4px 8px;transform:skew(-3deg)}
+  .l-signal .hero{border:4px solid #111;border-radius:0;box-shadow:6px 6px 0 #111}
+  .l-signal .tarjetas{grid-template-columns:1fr}
+  .l-signal .tarjeta{display:flex;align-items:center;gap:8px;border:0;border-left:6px solid var(--ac);border-radius:0;padding:5px}
+  .l-signal .cuadro{width:44px;height:44px;flex:0 0 44px;aspect-ratio:auto;border-radius:0}
+  .l-signal .mini{background:#111;border-top:3px solid #f2d600}
+  /* 08 · Tanabata: tiras de papel colgadas de hilos. */
+  .l-tanzaku::before{content:'';position:absolute;top:0;left:24%;width:1px;height:100%;background:rgba(127,215,255,.3);box-shadow:90px 0 0 rgba(255,158,199,.25),180px 0 0 rgba(127,215,255,.2);pointer-events:none}
+  .l-tanzaku .nav button{border:0;border-bottom:1px solid var(--borde-int);border-radius:0;background:transparent;padding:5px 4px}
+  .l-tanzaku .hero{border:1px dashed var(--ac);border-radius:0;background:rgba(5,10,34,.5);transform:rotate(-1deg)}
+  .l-tanzaku .tarjeta{background:rgba(255,255,255,.06);border:0;border-top:2px solid var(--ac);border-radius:0;padding:6px 5px;text-align:center;transform:rotate(1deg)}
+  .l-tanzaku .cuadro{aspect-ratio:.7;border-radius:0}
+  .l-tanzaku .pills span{border-radius:0;transform:rotate(-2deg)}
+  .l-tanzaku .mini{border-top:1px dashed var(--ac)}
+  /* 09 · Cuento: polaroids inclinadas con nubes y cinta. */
+  .l-storybook::before{content:'';position:absolute;top:46px;left:26px;width:70px;height:18px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:140px 14px 0 -6px rgba(255,255,255,.7);pointer-events:none}
+  .l-storybook .nav button{border:2px dashed rgba(63,125,79,.5);border-radius:18px;background:rgba(255,255,255,.65)}
+  .l-storybook .titulo-grande{text-shadow:2px 2px 0 rgba(255,255,255,.85)}
+  .l-storybook .hero{border:0;border-radius:18px;background:rgba(255,255,255,.5);transform:rotate(-1deg);box-shadow:4px 6px 0 rgba(63,125,79,.2)}
+  .l-storybook .tarjeta{background:#fff;padding:6px;box-shadow:3px 4px 8px rgba(30,70,40,.22);transform:rotate(-2deg)}
+  .l-storybook .tarjeta:nth-child(2){transform:rotate(2deg)}
+  .l-storybook .tarjeta:nth-child(3){transform:rotate(-1deg)}
+  .l-storybook .cuadro{border-radius:4px}
+  .l-storybook .mini{border-radius:14px 14px 0 0}
+  /* 10 · Pergamino: columnas de tinta, filetes finos y círculo Yō en. */
+  .l-scroll .barra-app{flex-direction:column;align-items:flex-start;gap:5px;border-bottom:1px solid rgba(40,30,20,.3);background:transparent}
+  .l-scroll .nav button{border:0;border-radius:0;padding:2px 5px;font-family:'Yu Mincho',Georgia,serif;letter-spacing:.2em;background:transparent}
+  .l-scroll .nav button.activo{border-bottom:2px solid var(--ac);background:transparent}
+  .l-scroll .hero{border:0;border-top:1px solid rgba(40,30,20,.3);border-bottom:1px solid rgba(40,30,20,.3);border-radius:0;background:transparent;padding:10px 0}
+  .l-scroll .hero .portada{width:82px;height:82px;flex-basis:82px;border-radius:50%}
+  .l-scroll .tarjeta{border:0;border-bottom:1px solid rgba(40,30,20,.25);border-radius:0;background:transparent;padding:4px}
+  .l-scroll .cuadro{border-radius:0;box-shadow:none;filter:contrast(.85)}
+  .l-scroll .pills span{border:0;border-bottom:1px solid rgba(40,30,20,.25);border-radius:0}
+  .l-scroll .mini{background:transparent;border-top:1px solid rgba(40,30,20,.3)}
+  /* En el diseño de raíl, el reproductor queda fijo abajo para no comprimirlo. */
+  .l-zen .mini{position:absolute;left:0;right:0;bottom:0;z-index:3}
+  .l-zen .contenido{padding-bottom:56px}
+</style>
+</head>
+<body>
+<header class="cabecera">
+  <div class="kicker">Sakura Music · galería conceptual</div>
+  <h1>Diez miradas de Japón</h1>
+  <p>Cada tarjeta es una mini-app navegable con Inicio, Biblioteca, Búsqueda, Cola y Ajustes. Todos los temas comparten la estructura de la app; cambian color, tipografía, portadas y motivos.</p>
+  <div class="aviso">Mockups HTML · no incluidos en la aplicación · sin dependencias externas</div>
+</header>
+<main class="rejilla" id="rejilla"></main>
+<script>
+  const TEMAS = [
+    {id:'neon',n:'01',nombre:'Tokio Neón',desc:'Ciberpunk · magenta y cian',g:'夜',p:'音',cancion:'Lluvia de neón',artista:'Kikoru · Shibuya',
+      pistas:[['Lluvia de neón','Kikoru','3:58'],['Neón III','Kikoru','3:58'],['Último tren','Aoi','4:12'],['Cian','Mika','2:47']]},
+    {id:'sakura',n:'02',nombre:'Sakura',desc:'Primavera pastel · pétalos',g:'桜',p:'花',cancion:'Pétalos al viento',artista:'Aoi Hana',
+      pistas:[['Pétalos al viento','Aoi Hana','3:21'],['Haru','Aoi','3:21'],['Sakura fade','Mika','4:05'],['Té con leche','Rin','2:58']]},
+    {id:'bambu',n:'03',nombre:'Bosque de bambú',desc:'Naturaleza zen · verde salvia',g:'竹',p:'森',cancion:'Sendero de bambú',artista:'Sora',
+      pistas:[['Sendero de bambú','Sora','5:02'],['Bosque','Sora','5:02'],['Rocío','Yuki','3:33'],['Zen','Haru','4:18']]},
+    {id:'shonen',n:'04',nombre:'Anime shōnen',desc:'Diagonales y halftone · naranja',g:'燃',p:'熱',cancion:'Arde la ciudad',artista:'BLAZE',
+      pistas:[['Arde la ciudad','BLAZE','2:44'],['Combo','BLAZE','2:44'],['Héroe','Kai','3:56'],['Final','Ren','4:30']]},
+    {id:'ukiyoe',n:'05',nombre:'Ukiyo-e',desc:'Grabado Edo · azul y ocre',g:'波',p:'絵',cancion:'La ola',artista:'Utagawa',
+      pistas:[['La ola','Utagawa','3:12'],['Edo','Utagawa','3:12'],['Marea','Hiro','4:44'],['Puerto','Sora','3:30']]},
+    {id:'onsen',n:'06',nombre:'Onsen',desc:'Madera y vapor · ámbar',g:'湯',p:'憩',cancion:'Vapor y cedro',artista:'Ryokan FM',
+      pistas:[['Vapor y cedro','Ryokan FM','4:10'],['Baño','Ryokan FM','4:10'],['Tatami','Yuki','3:22'],['Luna','Haru','5:01']]},
+    {id:'shibuya',n:'07',nombre:'Shibuya',desc:'Cruce peatonal · amarillo y negro',g:'渋',p:'谷',cancion:'Paso de peatones',artista:'Shibuya 109',
+      pistas:[['Paso de peatones','Shibuya 109','2:36'],['Verde','Shibuya 109','2:36'],['Rojo','Kai','3:04'],['Cruce','Ren','3:48']]},
+    {id:'tanabata',n:'08',nombre:'Tanabata',desc:'Estrellas y deseos · azul noche',g:'星',p:'願',cancion:'Deseo en la arena',artista:'Tanabata',
+      pistas:[['Deseo en la arena','Tanabata','3:19'],['Hilo','Tanabata','3:19'],['Estrella','Mika','4:27'],['Papel','Aoi','2:52']]},
+    {id:'ghibli',n:'09',nombre:'Pradera Ghibli',desc:'Anime de campo · cielo y verde',g:'空',p:'風',cancion:'Día de campo',artista:'Totoro Club',
+      pistas:[['Día de campo','Totoro Club','3:44'],['Nubes','Totoro Club','3:44'],['Pradera','Sora','4:02'],['Brisa','Rin','3:15']]},
+    {id:'sumie',n:'10',nombre:'Sumi-e',desc:'Tinta sobre pergamino · minimalismo',g:'墨',p:'円',cancion:'Tinta sobre papel',artista:'Enso',
+      pistas:[['Tinta sobre papel','Enso','4:33'],['Círculo','Enso','4:33'],['Pincel','Hiro','3:08'],['Silencio','Yuki','5:22']]}
+  ];
+  const VISTAS = [['inicio','Inicio'],['biblioteca','Biblioteca'],['buscar','Buscar'],['cola','Cola'],['ajustes','Ajustes']];
+  /* Cada tema elige una estructura distinta de la app. */
+  const LAYOUTS = {neon:'l-hud',sakura:'l-editorial',bambu:'l-zen',shonen:'l-manga',ukiyoe:'l-print',onsen:'l-ryokan',shibuya:'l-signal',tanabata:'l-tanzaku',ghibli:'l-storybook',sumie:'l-scroll'};
+
+  function filas(pistas, modo){
+    return pistas.map(function(p){
+      const extra = modo==='descarga' ? '<span class="etiqueta-desc">Descargando</span>' : '';
+      const barra = modo==='descarga' ? '<div class="barra-desc"><i style="width:'+ (p[2]==='4:12'?'64':'28') +'%"></i></div>' : '';
+      return '<li class="fila"><span class="mini-cover"></span><span class="txt"><b>'+p[0]+'</b><small>'+p[1]+'</small>'+barra+'</span>'+extra+'<span class="dur">'+p[2]+'</span></li>';
+    }).join('');
+  }
+
+  function vistas(t){
+    return [
+      '<section class="vista activa" data-v="inicio">'+
+        '<div class="saludo">Buenas noches</div><h3 class="titulo-grande">Tu música, tu mundo</h3>'+
+        '<div class="hero"><div class="portada">'+t.p+'</div><div class="datos"><small>Continuar escuchando</small><b>'+t.cancion+'</b><small>'+t.artista+'</small><div class="progreso"><i></i></div></div></div>'+
+        '<div class="seccion">Recientes</div><div class="tarjetas">'+
+          t.pistas.slice(1).map(function(p){return '<div class="tarjeta"><div class="cuadro">'+t.p+'</div><span>'+p[0]+'</span></div>';}).join('')+
+        '</div><div class="seccion">Estado de ánimo</div><div class="pills"><span>Relax</span><span>Foco</span><span>Noche</span><span>Energía</span></div>'+
+      '</section>',
+      '<section class="vista" data-v="biblioteca">'+
+        '<div class="herramientas"><input placeholder="Filtrar biblioteca"><span class="chip">Canciones</span><span class="chip">Álbumes</span></div>'+
+        '<div class="seccion">Carpetas</div><div class="carpetas">'+
+          '<div class="carpeta"><b>Favoritos</b><small>128 pistas</small></div>'+
+          '<div class="carpeta"><b>Descargas</b><small>42 pistas</small></div>'+
+          '<div class="carpeta"><b>Colección</b><small>316 pistas</small></div>'+
+        '</div><div class="seccion">Canciones</div><ul class="filas">'+filas(t.pistas)+'</ul>'+
+      '</section>',
+      '<section class="vista" data-v="buscar">'+
+        '<div class="herramientas"><input class="buscador" placeholder="Buscar en YouTube…"></div>'+
+        '<div class="seccion">Resultados</div><ul class="filas">'+filas(t.pistas,'descarga')+'</ul>'+
+      '</section>',
+      '<section class="vista" data-v="cola">'+
+        '<div class="seccion">Descargas activas</div><ul class="filas">'+filas(t.pistas.slice(0,2),'descarga')+'</ul>'+
+        '<div class="seccion">En cola</div><ul class="filas">'+filas(t.pistas.slice(2))+'</ul>'+
+      '</section>',
+      '<section class="vista" data-v="ajustes">'+
+        '<div class="ajuste"><span>Tema visual</span><small>'+t.nombre+'</small></div>'+
+        '<div class="ajuste"><span>Partículas</span><span class="switch"><i></i></span></div>'+
+        '<div class="ajuste"><span>Calidad de audio</span><small>Alta · 320 kbps</small></div>'+
+        '<div class="ajuste"><span>Herramientas de descarga</span><small>yt-dlp · FFmpeg</small></div>'+
+        '<div class="ajuste"><span>Estilo del reproductor</span><small>Completo</small></div>'+
+      '</section>'
+    ].join('');
+  }
+
+  function tarjeta(t){
+    return '<article class="muestra">'+
+      '<div class="etiqueta"><span class="num">'+t.n+'</span><h2>'+t.nombre+'</h2><p>'+t.desc+'</p></div>'+
+      '<div class="app tema-'+t.id+' '+LAYOUTS[t.id]+'" data-glifo="'+t.g+'">'+
+        '<div class="barra-app"><div class="marca-app">桜 <span>Sakura</span></div><nav class="nav">'+
+          VISTAS.map(function(v,i){return '<button data-v="'+v[0]+'"'+(i===0?' class="activo"':'')+'>'+v[1]+'</button>';}).join('')+
+        '</nav></div><div class="contenido">'+vistas(t)+'</div>'+
+        '<div class="mini"><div class="portada-mini">'+t.p+'</div><div class="datos"><b>'+t.cancion+'</b><small>'+t.artista+'</small></div><button>▶</button></div>'+
+      '</div></article>';
+  }
+
+  document.getElementById('rejilla').innerHTML = TEMAS.map(tarjeta).join('');
+  document.querySelectorAll('.muestra').forEach(function(m){
+    m.querySelectorAll('.nav button').forEach(function(b){
+      b.onclick = function(){
+        m.querySelectorAll('.nav button').forEach(function(x){x.classList.toggle('activo',x===b);});
+        m.querySelectorAll('.vista').forEach(function(s){s.classList.toggle('activa',s.dataset.v===b.dataset.v);});
+        m.querySelector('.contenido').scrollTop = 0;
+      };
+    });
+  });
+</script>
+</body>
+</html>

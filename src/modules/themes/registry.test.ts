@@ -3,7 +3,17 @@ import type { ThemeMode } from '../../types';
 import { SKINS, skinDe } from './registry';
 
 describe('registro de skins', () => {
-  const ids = ['arcade', 'dragon', 'herbario', 'kawaii', 'observatorio', 'zine'];
+  const ids = [
+    'arcade',
+    'dragon',
+    'herbario',
+    'kawaii',
+    'kissaten',
+    'observatorio',
+    'tanabata',
+    'walkman',
+    'zine',
+  ];
 
   it('los temas registrados tienen Home y Library propias', () => {
     expect(Object.keys(SKINS).sort()).toEqual(ids);
@@ -22,6 +32,9 @@ describe('registro de skins', () => {
       'herbario',
       'dragon',
       'observatorio',
+      'kissaten',
+      'walkman',
+      'tanabata',
     ] as ThemeMode[]) {
       expect(skinDe(id)).toBe(SKINS[id]);
     }

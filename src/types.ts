@@ -162,7 +162,16 @@ export interface ToolProgress {
 }
 
 /** Los temas oficiales, implementados como skins registrados. */
-export type ThemeMode = 'kawaii' | 'arcade' | 'zine' | 'herbario' | 'dragon' | 'observatorio';
+export type ThemeMode =
+  | 'kawaii'
+  | 'arcade'
+  | 'zine'
+  | 'herbario'
+  | 'dragon'
+  | 'observatorio'
+  | 'kissaten'
+  | 'walkman'
+  | 'tanabata';
 
 export interface ThemeOption {
   id: string;

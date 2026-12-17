@@ -3,6 +3,8 @@
 La pestaña **Biblioteca** lista su música local, la mantiene al día y te deja
 encontrarla rápido. El reproductor vive abajo; esta página es su catálogo.
 
+> Estado actual: 9 temas propios. Las cifras anteriores (3, 6, 14, 18, 21) son históricas; el catálogo vigente se lista en docs/manual/apariencia.md.
+
 ## Primer escaneo
 
 La primera vez (o con la caché borrada), la app recorre la carpeta que seleccionó
@@ -37,7 +39,7 @@ escaneo lo reconstruye desde los archivos. No se pierde música ni tags.
 ## Las nueve vistas (vista genérica, fallback para importados)
 
 Estas nueve vistas son las de `LibraryTab`. Hoy ningún tema oficial las usa:
-quedan como **fallback para temas importados**. Los **21 temas propios** tienen
+quedan como **fallback para temas importados**. Los **9 temas propios** tienen
 una biblioteca estructural propia en lugar de este switcher; en Estudio los canales llevan fader y medidor VU; Sakura muestra un jardín
 hanami, Loto rollos de seda, La Gran Ola estampas apaisadas, Tocadiscos 3D una
 estantería y Karesansui piedras sobre arena.
@@ -96,7 +98,7 @@ La pestaña **Listas** de la navegación guarda sus listas en SQLite (tablas
 `playlists` y `playlist_tracks`). Podés **crear**, renombrar y borrar listas,
 agregar pistas desde la biblioteca, quitarlas y reordenarlas con las flechas.
 Cada lista se persiste entre sesiones y cada tema le da su propio estilo al
-panel (los 21 temas propios tienen variantes explícitas).
+panel (los 9 temas propios tienen variantes explícitas).
 
 ## Borrado con Deshacer
 

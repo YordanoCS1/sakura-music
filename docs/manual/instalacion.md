@@ -4,6 +4,8 @@ Sakura Music 2.0 es una app de escritorio Tauri. La compilás con Node + Rust y
 guardás todo lo suyo en la carpeta de datos del usuario
 (`AppData/Local/com.sakura.music` en Windows). No necesitás Python.
 
+> Estado actual: 9 temas propios. Las cifras anteriores (3, 6, 14, 18, 21) son históricas; el catálogo vigente se lista en docs/manual/apariencia.md.
+
 ## Lo que necesitás
 
 | Requisito | Para qué | Cómo se resuelve |
@@ -82,7 +84,7 @@ nuevo. No perdés tags ni audio.
    descargue su primera canción en el formato que prefiera.
 4. En **Cola** vea el porcentaje, velocidad y ETA; al terminar, la canción
    aparece sola en Biblioteca.
-5. En **Ajustes** seleccione uno de los 21 temas y ajuste los efectos visuales;
+5. En **Ajustes** seleccione uno de los 9 temas y ajuste los efectos visuales;
    en **Ajustes → Sistema** puede verificar la base y vaciar la papelera.
 
 ## Control remoto desde el celular

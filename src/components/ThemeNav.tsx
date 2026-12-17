@@ -22,14 +22,19 @@ const ITEMS: { id: AppTab; label: string }[] = [
   { id: 'settings', label: 'Ajustes' },
 ];
 
-const GLIFOS: Partial<Record<ThemeMode, string>> = {
+export const GLIFOS: Partial<Record<ThemeMode, string>> = {
   kawaii: '♡',
   arcade: '★',
   zine: '✦',
   herbario: '❧',
   dragon: '龍',
   observatorio: '◎',
+  kissaten: '◉',
+  walkman: '▶',
+  tanabata: '星',
 };
+
+const SPRITES_NAV: Partial<Record<ThemeMode, string>> = {};
 
 /**
  * Barra superior de los temas propios. Reemplaza el sidebar y la cabecera
@@ -68,7 +73,15 @@ export default function ThemeNav({
       aria-label="Navegación principal"
     >
       <span className="theme-nav-glifo" aria-hidden="true">
-        {GLIFOS[theme] ?? '桜'}
+        {SPRITES_NAV[theme] ? (
+          <img
+            src={SPRITES_NAV[theme]}
+            alt=""
+            style={{ width: 32, height: 32, imageRendering: 'pixelated' }}
+          />
+        ) : (
+          (GLIFOS[theme] ?? '桜')
+        )}
       </span>
       <span className="theme-nav-name">SAKURA</span>
 

@@ -1,0 +1,685 @@
+/* Tanabata · cielo estrellado, hilos suspensos y tiras de papel tanzaku. */
+
+.app-shell[data-skin='tanabata'] {
+  --m3-surface: #050a22;
+  --m3-surface-card: #0d1838;
+  --m3-on-surface: #e8f4ff;
+  --m3-on-surface-muted: #a9c3dd;
+  --m3-primary: #7fd7ff;
+  --space-text: #e8f4ff;
+  --space-muted: #a9c3dd;
+  --space-border: rgba(127, 215, 255, 0.28);
+  --tema-accent: #7fd7ff;
+  --tema-accent-soft: rgba(127, 215, 255, 0.14);
+  --tema-texto: #e8f4ff;
+  --tema-texto-suave: #a9c3dd;
+  --tema-linea: rgba(127, 215, 255, 0.28);
+  --set-on-accent-base: #050a22;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(127, 215, 255, 0.18), transparent 38%),
+    radial-gradient(circle at 84% 10%, rgba(255, 158, 199, 0.14), transparent 34%),
+    linear-gradient(180deg, #050a22, #142356);
+  color: #e8f4ff;
+}
+
+.app-shell[data-skin='tanabata'] .theme-modal {
+  --modal-fondo: #050a22;
+  --modal-panel: #0d1838;
+  --modal-borde: rgba(127, 215, 255, 0.28);
+  --modal-texto: #e8f4ff;
+  --modal-suave: #a9c3dd;
+  --modal-accento: #7fd7ff;
+  --modal-on-accent: #050a22;
+  --modal-radio: 2px;
+  --modal-input: #050a22;
+  --modal-cover-radio: 2px;
+  --modal-font: 'Cormorant Garamond', Georgia, serif;
+  --modal-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Home: festival de deseos suspendidos ── */
+.tanabata-home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 460px;
+  padding: clamp(24px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 4vw, 54px);
+  align-items: center;
+  border: 1px dashed rgba(127, 215, 255, 0.38);
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(5, 10, 34, 0.55), rgba(20, 35, 86, 0.38));
+}
+
+.tanabata-cielo,
+.tanabata-hilos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.tanabata-cielo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, #fff 1px, transparent 1px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.6) 1px, transparent 1px);
+  background-size:
+    38px 38px,
+    52px 52px;
+  background-position:
+    0 0,
+    19px 12px;
+  opacity: 0.42;
+}
+
+.tanabata-cielo i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 12px 3px rgba(127, 215, 255, 0.7);
+  animation: tanabata-brillo 3.4s ease-in-out infinite;
+}
+.tanabata-cielo i:nth-child(1) {
+  left: 8%;
+  top: 18%;
+}
+.tanabata-cielo i:nth-child(2) {
+  left: 34%;
+  top: 10%;
+  animation-delay: -0.7s;
+}
+.tanabata-cielo i:nth-child(3) {
+  left: 62%;
+  top: 22%;
+  animation-delay: -1.4s;
+}
+.tanabata-cielo i:nth-child(4) {
+  left: 78%;
+  top: 12%;
+  animation-delay: -2.1s;
+}
+.tanabata-cielo i:nth-child(5) {
+  left: 52%;
+  top: 72%;
+  animation-delay: -2.8s;
+}
+.tanabata-cielo i:nth-child(6) {
+  left: 90%;
+  top: 66%;
+  animation-delay: -1.9s;
+}
+
+.tanabata-hilos span {
+  position: absolute;
+  top: -10%;
+  width: 1px;
+  height: 120%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(127, 215, 255, 0.34),
+    rgba(255, 158, 199, 0.24),
+    transparent
+  );
+}
+.tanabata-hilos span:nth-child(1) {
+  left: 29%;
+}
+.tanabata-hilos span:nth-child(2) {
+  left: 51%;
+}
+.tanabata-hilos span:nth-child(3) {
+  left: 73%;
+}
+
+.tanabata-kicker {
+  margin: 0 0 12px;
+  color: #7fd7ff;
+  font:
+    700 10px 'JetBrains Mono',
+    Consolas,
+    monospace;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.tanabata-copia h1 {
+  margin: 0 0 14px;
+  color: #e8f4ff;
+  font:
+    400 clamp(30px, 4vw, 46px) / 1.08 'Cormorant Garamond',
+    Georgia,
+    serif;
+  letter-spacing: -0.01em;
+}
+.tanabata-copia h1 em {
+  color: #ff9ec7;
+  font-style: normal;
+  text-shadow: 0 0 22px rgba(255, 158, 199, 0.55);
+}
+.tanabata-intro {
+  max-width: 44ch;
+  margin: 0 0 20px;
+  color: #a9c3dd;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.tanabata-acciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tanabata-acciones button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #7fd7ff;
+  border-radius: 0;
+  background: rgba(127, 215, 255, 0.12);
+  color: #e8f4ff;
+  font:
+    600 11px 'JetBrains Mono',
+    Consolas,
+    monospace;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.tanabata-acciones button:first-child {
+  background: #7fd7ff;
+  color: #050a22;
+}
+.tanabata-acciones button:hover {
+  box-shadow: 0 0 18px rgba(127, 215, 255, 0.45);
+}
+.tanabata-acciones button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tanabata-escena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  gap: 18px;
+  align-items: start;
+}
+.tanabata-papeles {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  padding-top: 26px;
+}
+.tanabata-vacio {
+  color: #a9c3dd;
+  font-size: 12px;
+}
+
+.tanabata-tanzaku {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 104px;
+  min-height: 196px;
+  padding: 14px 8px 12px;
+  border: 0;
+  border-top: 2px solid #7fd7ff;
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(20, 35, 86, 0.9));
+  color: #e8f4ff;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
+  transform: rotate(-1deg);
+  animation: tanabata-balance 6s ease-in-out infinite;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.tanabata-tanzaku-1 {
+  transform: rotate(2deg);
+  animation-delay: -2s;
+}
+.tanabata-tanzaku-2 {
+  transform: rotate(-2deg);
+  animation-delay: -4s;
+}
+.tanabata-papeles .tanabata-tanzaku {
+  cursor: pointer;
+}
+.tanabata-papeles .tanabata-tanzaku:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 0 18px rgba(127, 215, 255, 0.4);
+}
+.tanabata-papeles .tanabata-hilo {
+  display: none;
+}
+.tanabata-papeles .tanabata-tanzaku::before,
+.tanabata-cuerda .tanabata-tanzaku .tanabata-hilo {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -26px;
+  width: 1px;
+  height: 26px;
+  background: rgba(127, 215, 255, 0.5);
+}
+
+.tanabata-sello {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #ff9ec7;
+  color: #ff9ec7;
+  font:
+    12px/1 'Yu Mincho',
+    'Hiragino Mincho ProN',
+    serif;
+}
+.tanabata-papel-cover {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  overflow: hidden;
+  border: 1px solid rgba(127, 215, 255, 0.65);
+  background: radial-gradient(circle at 50% 40%, #ff9ec7, #7fd7ff 60%, #142356);
+  color: #fff;
+  font-size: 22px;
+}
+.tanabata-papel-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tanabata-tanzaku strong {
+  max-width: 100%;
+  overflow: hidden;
+  color: #e8f4ff;
+  font:
+    600 11px/1.25 'Cormorant Garamond',
+    Georgia,
+    serif;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tanabata-tanzaku small {
+  color: #a9c3dd;
+  font-size: 9px;
+  text-align: center;
+}
+
+.tanabata-destacado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border: 1px dashed rgba(255, 158, 199, 0.45);
+  background: rgba(5, 10, 34, 0.62);
+  text-align: center;
+  transform: rotate(1deg);
+}
+.tanabata-destacado > small {
+  color: #ff9ec7;
+  font:
+    700 8px 'JetBrains Mono',
+    Consolas,
+    monospace;
+  letter-spacing: 0.2em;
+}
+.tanabata-disco {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  overflow: hidden;
+  border: 1px solid #7fd7ff;
+  border-radius: 50%;
+  box-shadow: 0 0 24px rgba(127, 215, 255, 0.45);
+  background: radial-gradient(circle, #ff9ec7, #7fd7ff 60%, #142356);
+  color: #fff;
+  font:
+    28px/1 'Yu Mincho',
+    serif;
+}
+.tanabata-disco img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tanabata-destacado > strong {
+  color: #e8f4ff;
+  font:
+    600 13px/1.2 'Cormorant Garamond',
+    Georgia,
+    serif;
+}
+.tanabata-destacado > span {
+  color: #a9c3dd;
+  font-size: 9px;
+}
+
+/* ── Biblioteca: deseos colgados de una cuerda ── */
+.tanabata-library {
+  padding: clamp(16px, 3vw, 34px);
+}
+.tanabata-lib-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.tanabata-lib-cabecera h1 {
+  margin: 0 0 4px;
+  color: #e8f4ff;
+  font:
+    400 clamp(26px, 3.2vw, 38px) / 1.1 'Cormorant Garamond',
+    Georgia,
+    serif;
+}
+.tanabata-lib-cabecera p:last-child {
+  margin: 0;
+  color: #a9c3dd;
+  font-size: 12px;
+}
+
+.app-shell[data-skin='tanabata'] .tanabata-lib-cabecera .theme-library-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+.app-shell[data-skin='tanabata'] .tanabata-lib-cabecera .theme-library-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px dashed rgba(127, 215, 255, 0.45);
+  border-radius: 0;
+  background: rgba(5, 10, 34, 0.6);
+  color: #a9c3dd;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
+  cursor: pointer;
+}
+.app-shell[data-skin='tanabata'] .tanabata-lib-cabecera .theme-library-nav button:hover {
+  border-color: #7fd7ff;
+  color: #e8f4ff;
+}
+.app-shell[data-skin='tanabata'] .tanabata-lib-cabecera .theme-library-nav button.is-active {
+  border: 1px solid #7fd7ff;
+  color: #050a22;
+  background: #7fd7ff;
+}
+.app-shell[data-skin='tanabata'] .tanabata-lib-cabecera .theme-library-nav button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.tanabata-nudos {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding-top: 18px;
+}
+.tanabata-nudo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 132px;
+  padding: 8px 12px;
+  border: 1px solid rgba(127, 215, 255, 0.32);
+  border-radius: 0;
+  background: rgba(20, 35, 86, 0.62);
+  color: #e8f4ff;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+.tanabata-nudo:hover {
+  border-color: #7fd7ff;
+  box-shadow: 0 0 14px rgba(127, 215, 255, 0.3);
+}
+.tanabata-nudo-hilo {
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  width: 1px;
+  height: 18px;
+  background: rgba(127, 215, 255, 0.45);
+}
+.tanabata-nudo-cover {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border: 1px solid #7fd7ff;
+  border-radius: 50%;
+}
+.tanabata-nudo strong {
+  font:
+    600 11px 'Cormorant Garamond',
+    Georgia,
+    serif;
+}
+.tanabata-nudo small {
+  width: 100%;
+  color: #a9c3dd;
+  font-size: 9px;
+}
+
+.tanabata-cuerda {
+  list-style: none;
+  margin: 0;
+  padding: 26px 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px 18px;
+  justify-content: flex-start;
+  border-top: 1px dashed rgba(127, 215, 255, 0.35);
+}
+.tanabata-cuerda .tanabata-tanzaku {
+  width: 134px;
+  min-height: 258px;
+  padding: 16px 10px 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(5, 10, 34, 0.92));
+  cursor: default;
+}
+.tanabata-cuerda .tanabata-tanzaku:hover {
+  transform: rotate(0deg);
+}
+.tanabata-cuerda .tanabata-tanzaku.is-playing {
+  border-top-color: #ff9ec7;
+  box-shadow: 0 0 22px rgba(255, 158, 199, 0.45);
+}
+.tanabata-num {
+  color: #7fd7ff;
+  font:
+    9px 'JetBrains Mono',
+    Consolas,
+    monospace;
+}
+.tanabata-cover {
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #7fd7ff;
+  border-radius: 0;
+  background: #0d1838;
+  cursor: pointer;
+}
+.tanabata-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tanabata-titulo {
+  max-width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: #e8f4ff;
+  font:
+    600 13px/1.2 'Cormorant Garamond',
+    Georgia,
+    serif;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tanabata-titulo:hover {
+  color: #7fd7ff;
+}
+.tanabata-artista {
+  color: #a9c3dd;
+  font-size: 9px;
+  text-align: center;
+}
+.tanabata-acciones {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin-top: auto;
+}
+.tanabata-acciones button {
+  border: 1px solid rgba(127, 215, 255, 0.32);
+  border-radius: 0;
+  background: rgba(5, 10, 34, 0.6);
+  color: #7fd7ff;
+}
+
+/* ── Buscar y Ajustes: los mismos hilos y papeles del festival ── */
+.tsearch.tema-tanabata .tsearch-hero {
+  border: 1px dashed rgba(127, 215, 255, 0.5);
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(5, 10, 34, 0.72), rgba(20, 35, 86, 0.4));
+}
+.tsearch.tema-tanabata .tsearch-glifo {
+  border: 1px dashed #ff9ec7;
+  border-radius: 0;
+  background: rgba(255, 158, 199, 0.08);
+  color: #ff9ec7;
+  animation: tanabata-brillo 3s ease-in-out infinite;
+}
+.tsearch.tema-tanabata .tsearch-hero-copy h1,
+.tsearch.tema-tanabata .tsearch-subhead h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+}
+.tsearch.tema-tanabata .tsearch-form,
+.tsearch.tema-tanabata .tsearch-descarga,
+.tsearch.tema-tanabata .tsearch-card {
+  border: 0;
+  border-top: 2px solid #7fd7ff;
+  border-radius: 0;
+  background: rgba(20, 35, 86, 0.62);
+  color: #e8f4ff;
+}
+.tsearch.tema-tanabata .tsearch-form input,
+.tsearch.tema-tanabata .tsearch-form select {
+  border: 1px dashed rgba(127, 215, 255, 0.45);
+  border-radius: 0;
+  background: #050a22;
+  color: #e8f4ff;
+}
+
+.app-shell[data-skin='tanabata'] .settings-view {
+  background:
+    radial-gradient(circle at 14% 8%, rgba(255, 158, 199, 0.12), transparent 34%),
+    linear-gradient(180deg, #050a22, #142356);
+  color: #e8f4ff;
+}
+.app-shell[data-skin='tanabata'] .settings-nav {
+  border-color: rgba(127, 215, 255, 0.28);
+  background: rgba(5, 10, 34, 0.72);
+}
+.app-shell[data-skin='tanabata'] .settings-nav-glifo,
+.app-shell[data-skin='tanabata'] .settings-tema-chip {
+  border: 1px dashed #ff9ec7;
+  border-radius: 0;
+  color: #ff9ec7;
+}
+
+/* Los hilos respiran; se detienen con movimiento reducido. */
+@keyframes tanabata-hilo {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleY(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+.tanabata-hilo,
+.tanabata-nudo-hilo {
+  transform-origin: top;
+  animation: tanabata-hilo 3.4s ease-in-out infinite;
+}
+.tanabata-nudo-hilo {
+  animation-delay: -1.2s;
+}
+
+@keyframes tanabata-balance {
+  0%,
+  100% {
+    transform: rotate(-1deg) translateY(0);
+  }
+  50% {
+    transform: rotate(1.5deg) translateY(3px);
+  }
+}
+@keyframes tanabata-brillo {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell[data-skin='tanabata'] *,
+  .app-shell[data-skin='tanabata'] *::before,
+  .app-shell[data-skin='tanabata'] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .tanabata-home {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tanabata-escena {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tanabata-destacado {
+    width: min(100%, 240px);
+    justify-self: center;
+  }
+}

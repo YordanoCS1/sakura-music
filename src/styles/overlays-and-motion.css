@@ -861,6 +861,285 @@
   background: linear-gradient(145deg, rgba(139, 92, 246, 0.3), rgba(70, 20, 90, 0.5));
 }
 
+/* --- Arcade: marquesina de neón magenta y cian --- */
+.cover-full[data-skin='arcade'] {
+  --cf-bg: #1b0f2b;
+  --cf-fg: #fff3fb;
+  --cf-soft: #c9a8dd;
+  --cf-accent: #ff3d9a;
+  --cf-card: rgba(70, 15, 80, 0.55);
+  --cf-line: rgba(255, 61, 154, 0.5);
+  --cf-radius: 6px;
+  --cf-enter: cf-salto;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 61, 154, 0.45), transparent 38%),
+    radial-gradient(circle at 82% 78%, rgba(77, 232, 255, 0.3), transparent 40%), #1b0f2b;
+}
+.cover-full[data-skin='arcade'] .cover-full-halo {
+  background: conic-gradient(from 40deg, #ff3d9a, #4de8ff, #ff3d9a);
+  opacity: 0.4;
+}
+.cover-full[data-skin='arcade'] .cover-full-art {
+  border: 2px solid #4de8ff;
+  box-shadow:
+    0 0 0 6px rgba(255, 61, 154, 0.2),
+    0 0 60px rgba(255, 61, 154, 0.45);
+}
+.cover-full[data-skin='arcade'] .cover-full-copy h1 {
+  font-family: Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.cover-full[data-skin='arcade'] .cover-full-card {
+  border: 1px solid rgba(255, 61, 154, 0.5);
+  background: linear-gradient(145deg, rgba(255, 61, 154, 0.22), rgba(20, 8, 35, 0.7));
+}
+
+/* --- Zine: collage de papel con sombra dura --- */
+.cover-full[data-skin='zine'] {
+  --cf-bg: #14100f;
+  --cf-fg: #ffe14d;
+  --cf-soft: #e8d9cf;
+  --cf-accent: #ff2e88;
+  --cf-card: #f7f3ed;
+  --cf-line: #14100f;
+  --cf-radius: 0px;
+  --cf-enter: cf-salto;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 18px, rgba(255, 46, 136, 0.08) 18px 22px),
+    radial-gradient(circle at 20% 15%, rgba(255, 225, 77, 0.22), transparent 40%), #14100f;
+}
+.cover-full[data-skin='zine'] .cover-full-halo {
+  background: conic-gradient(from 20deg, #ff2e88, #ffe14d, #2e5bff, #ff2e88);
+  opacity: 0.35;
+}
+.cover-full[data-skin='zine'] .cover-full-art {
+  border: 4px solid #f7f3ed;
+  border-radius: 0;
+  box-shadow: 10px 10px 0 #ff2e88;
+  transform: rotate(-2deg);
+}
+.cover-full[data-skin='zine'] .cover-full-copy h1 {
+  font-weight: 900;
+  text-transform: uppercase;
+  text-shadow: 4px 4px 0 #ff2e88;
+}
+.cover-full[data-skin='zine'] .cover-full-card {
+  color: #14100f;
+  border: 3px solid #14100f;
+  box-shadow: 6px 6px 0 #ffe14d;
+  transform: rotate(1deg);
+}
+
+/* --- Herbario: ficha prensada, verde salvia y sello --- */
+.cover-full[data-skin='herbario'] {
+  --cf-bg: #16342c;
+  --cf-fg: #f2f3e9;
+  --cf-soft: #b9c9b4;
+  --cf-accent: #94ab8b;
+  --cf-card: rgba(20, 52, 44, 0.7);
+  --cf-line: rgba(148, 171, 139, 0.45);
+  --cf-radius: 2px;
+  --cf-enter: cf-salto;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 26px, rgba(242, 243, 233, 0.04) 26px 27px),
+    linear-gradient(160deg, #16342c, #0d211b);
+}
+.cover-full[data-skin='herbario'] .cover-full-halo {
+  background: radial-gradient(circle, #94ab8b, transparent 65%);
+  opacity: 0.3;
+}
+.cover-full[data-skin='herbario'] .cover-full-art {
+  border: 1px solid #94ab8b;
+  border-radius: 2px;
+  box-shadow: 0 0 0 6px rgba(148, 171, 139, 0.12);
+}
+.cover-full[data-skin='herbario'] .cover-full-copy h1 {
+  font-family: 'Palatino Linotype', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+.cover-full[data-skin='herbario'] .cover-full-card {
+  border: 1px solid rgba(148, 171, 139, 0.5);
+  background: rgba(13, 33, 27, 0.65);
+}
+
+/* --- Dragón: tinta, cinabrio y oro --- */
+.cover-full[data-skin='dragon'] {
+  --cf-bg: #111413;
+  --cf-fg: #f2ead8;
+  --cf-soft: #b8b09d;
+  --cf-accent: #c9a227;
+  --cf-card: rgba(20, 20, 19, 0.75);
+  --cf-line: rgba(201, 162, 39, 0.5);
+  --cf-radius: 2px;
+  --cf-enter: cf-salto;
+  background:
+    radial-gradient(circle at 78% 18%, rgba(201, 162, 39, 0.22), transparent 40%),
+    linear-gradient(160deg, #1a1d1b, #0a0c0b);
+}
+.cover-full[data-skin='dragon'] .cover-full-halo {
+  background: conic-gradient(from 30deg, #c9a227, #c1272d, #c9a227);
+  opacity: 0.28;
+}
+.cover-full[data-skin='dragon'] .cover-full-art {
+  border: 3px double #c9a227;
+  border-radius: 0;
+  box-shadow: 0 0 30px rgba(201, 162, 39, 0.35);
+}
+.cover-full[data-skin='dragon'] .cover-full-copy h1 {
+  font-family: 'Yu Mincho', 'SimSun', serif;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+.cover-full[data-skin='dragon'] .cover-full-card {
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  background: linear-gradient(145deg, rgba(201, 162, 39, 0.14), rgba(10, 12, 11, 0.8));
+}
+
+/* --- Observatorio: carta estelar y latón --- */
+.cover-full[data-skin='observatorio'] {
+  --cf-bg: #0d1b2a;
+  --cf-fg: #e7edf2;
+  --cf-soft: #9fb6c9;
+  --cf-accent: #c8a45c;
+  --cf-card: rgba(16, 34, 52, 0.72);
+  --cf-line: rgba(200, 164, 92, 0.45);
+  --cf-radius: 12px;
+  --cf-enter: cf-salto;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(200, 164, 92, 0.22), transparent 38%),
+    radial-gradient(circle at 85% 75%, rgba(76, 156, 214, 0.2), transparent 42%), #0d1b2a;
+}
+.cover-full[data-skin='observatorio'] .cover-full-halo {
+  background: radial-gradient(
+    circle,
+    #c8a45c 0 28%,
+    transparent 29% 40%,
+    #4c9cd6 41% 55%,
+    transparent 56%
+  );
+  opacity: 0.4;
+}
+.cover-full[data-skin='observatorio'] .cover-full-art {
+  border: 2px solid #c8a45c;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 8px rgba(200, 164, 92, 0.1),
+    0 0 45px rgba(200, 164, 92, 0.3);
+}
+.cover-full[data-skin='observatorio'] .cover-full-copy h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.cover-full[data-skin='observatorio'] .cover-full-card {
+  border: 1px solid rgba(200, 164, 92, 0.4);
+  background: rgba(16, 34, 52, 0.7);
+}
+
+/* --- Kissaten: nogal, latón y ámbar --- */
+.cover-full[data-skin='kissaten'] {
+  --cf-bg: #1a120d;
+  --cf-fg: #f3e7d3;
+  --cf-soft: #b9a48c;
+  --cf-accent: #e89c3c;
+  --cf-card: rgba(38, 26, 19, 0.75);
+  --cf-line: rgba(232, 156, 60, 0.45);
+  --cf-radius: 10px;
+  --cf-enter: cf-salto;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 24px, rgba(255, 214, 165, 0.025) 24px 26px),
+    radial-gradient(circle at 20% 15%, rgba(232, 156, 60, 0.25), transparent 40%), #1a120d;
+}
+.cover-full[data-skin='kissaten'] .cover-full-halo {
+  background: conic-gradient(from 40deg, #e89c3c, #8a3b25, #e89c3c);
+  opacity: 0.35;
+}
+.cover-full[data-skin='kissaten'] .cover-full-art {
+  border: 4px solid #e89c3c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px rgba(138, 59, 37, 0.35);
+}
+.cover-full[data-skin='kissaten'] .cover-full-copy h1 {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  font-weight: 400;
+}
+.cover-full[data-skin='kissaten'] .cover-full-card {
+  border: 1px solid rgba(232, 156, 60, 0.45);
+  background: linear-gradient(145deg, rgba(232, 156, 60, 0.16), rgba(38, 26, 19, 0.8));
+}
+
+/* --- Walkman: carcasa clara, cinta y LCD --- */
+.cover-full[data-skin='walkman'] {
+  --cf-bg: #e8ecf2;
+  --cf-fg: #1b1f27;
+  --cf-soft: #5c6b7d;
+  --cf-accent: #159e95;
+  --cf-card: rgba(255, 255, 255, 0.8);
+  --cf-line: rgba(21, 158, 149, 0.45);
+  --cf-radius: 8px;
+  --cf-enter: cf-salto;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(21, 158, 149, 0.04) 3px 4px),
+    linear-gradient(160deg, #f4f7fb, #d9e1ea);
+}
+.cover-full[data-skin='walkman'] .cover-full-halo {
+  background: conic-gradient(from 20deg, #159e95, #ff6a2b, #159e95);
+  opacity: 0.28;
+}
+.cover-full[data-skin='walkman'] .cover-full-art {
+  border: 3px solid #1b1f27;
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 rgba(255, 106, 43, 0.6);
+}
+.cover-full[data-skin='walkman'] .cover-full-copy h1 {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.cover-full[data-skin='walkman'] .cover-full-card {
+  color: #1b1f27;
+  border: 2px solid #1b1f27;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+/* --- Tanabata: cielo estrellado, hilos y papel --- */
+.cover-full[data-skin='tanabata'] {
+  --cf-bg: #050a22;
+  --cf-fg: #e8f4ff;
+  --cf-soft: #a9c3dd;
+  --cf-accent: #7fd7ff;
+  --cf-card: rgba(5, 10, 34, 0.72);
+  --cf-line: rgba(127, 215, 255, 0.4);
+  --cf-radius: 2px;
+  --cf-enter: cf-salto;
+  background:
+    radial-gradient(circle, #fff 1px, transparent 1px) 0 0/38px 38px,
+    radial-gradient(circle at 78% 16%, rgba(255, 158, 199, 0.28), transparent 40%),
+    linear-gradient(180deg, #050a22, #142356);
+}
+.cover-full[data-skin='tanabata'] .cover-full-halo {
+  background: conic-gradient(from 40deg, #7fd7ff, #ff9ec7, #7fd7ff);
+  opacity: 0.32;
+}
+.cover-full[data-skin='tanabata'] .cover-full-art {
+  border: 1px dashed #7fd7ff;
+  border-radius: 0;
+  box-shadow: 0 0 30px rgba(127, 215, 255, 0.4);
+  transform: rotate(-1deg);
+}
+.cover-full[data-skin='tanabata'] .cover-full-copy h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+.cover-full[data-skin='tanabata'] .cover-full-card {
+  border-top: 2px solid #7fd7ff;
+  border-radius: 0;
+  background: rgba(20, 35, 86, 0.65);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cover-full-escena {
     animation: none !important;

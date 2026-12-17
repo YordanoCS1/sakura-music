@@ -402,7 +402,7 @@ test('los temas propios usan vistas propias sin el selector de 9 vistas', async 
     },
     {
       id: 'dragon',
-      nombre: 'Dragón chino',
+      nombre: 'Santuario del Dragón',
       home: '.dragon-home',
       lib: '[data-library="dragon"]',
     },
@@ -681,13 +681,14 @@ test('la galería de temas aplica una apariencia', async ({ page }) => {
 
   const galeria = page.getByRole('dialog', { name: 'Galería de temas' });
   await expect(galeria).toBeVisible();
-  await expect(galeria.locator('.galeria-tema')).toHaveCount(6);
+  await expect(galeria.locator('.galeria-tema')).toHaveCount(9);
   await galeria.locator('.galeria-tema', { hasText: 'Kawaii Arcade' }).click();
   await expect(page.locator('.app-shell')).toHaveAttribute('data-skin', 'arcade');
   await expect(galeria).toHaveCount(0);
 });
 
-test('los seis temas conservan home y biblioteca propias', async ({ page }) => {
+test('los nueve temas conservan home y biblioteca propias', async ({ page }) => {
+  test.setTimeout(90_000);
   const temas = [
     { id: 'kawaii', home: '.tama-home', lib: '[data-library="kawaii"]' },
     { id: 'arcade', home: '.arcade-home', lib: '[data-library="arcade"]' },
@@ -695,6 +696,9 @@ test('los seis temas conservan home y biblioteca propias', async ({ page }) => {
     { id: 'herbario', home: '.herbario-home', lib: '[data-library="herbario"]' },
     { id: 'dragon', home: '.dragon-home', lib: '[data-library="dragon"]' },
     { id: 'observatorio', home: '.observatorio-home', lib: '[data-library="observatorio"]' },
+    { id: 'kissaten', home: '.kissaten-home', lib: '[data-library="kissaten"]' },
+    { id: 'walkman', home: '.walkman-home', lib: '[data-library="walkman"]' },
+    { id: 'tanabata', home: '.tanabata-home', lib: '[data-library="tanabata"]' },
   ];
   for (const tema of temas) {
     await page.addInitScript((id) => localStorage.setItem('sakura_theme', id), tema.id);
@@ -1064,6 +1068,9 @@ test('cada tema dibuja su cola con una estructura propia', async ({ page }) => {
     ['herbario', '.cq-herbario'],
     ['dragon', '.cq-dragon'],
     ['observatorio', '.cq-observatorio'],
+    ['kissaten', '.cq-observatorio'],
+    ['walkman', '.cq-arcade'],
+    ['tanabata', '.cq-tanabata'],
   ];
   for (const [tema, selector] of disenos) {
     await page.evaluate((id) => localStorage.setItem('sakura_theme', id), tema);
@@ -1205,6 +1212,86 @@ test('el panel ahora suena muestra detalles, album y artista', async ({ page }) 
   await expect(panel.locator('.np-lista-item')).toHaveCount(3);
   await panel.getByRole('tab', { name: /Artista/ }).click();
   await expect(panel.locator('.np-lista-item')).toHaveCount(3);
+});
+
+test('el panel ahora suena usa el glifo propio en los nueve temas', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.addInitScript(() => {
+    const tracks = [
+      {
+        id: 'panel-1',
+        path: 'Disco\\panel-1.flac',
+        title: 'Pista de prueba',
+        artist: 'Artista',
+        album: 'Álbum',
+        album_artist: 'Artista',
+        track_number: 1,
+        duration: 200,
+        duration_str: '3:20',
+        format: 'FLAC',
+        bitrate_kbps: 912,
+        cover_url: null,
+        year: 2024,
+        genre: 'Jazz',
+        file_size: 1000,
+      },
+    ];
+    const respuestas: Record<string, unknown> = {
+      check_downloader_tools: {
+        ytdlp_available: false,
+        ffmpeg_available: false,
+        ytdlp_path: null,
+        ffmpeg_path: null,
+      },
+      get_cached_library: tracks,
+      search_library_fts: [],
+      remote_is_enabled: false,
+      get_app_info: { engine: 'Tauri 2.0', rust_version: 'rustc', tracks_loaded: 1 },
+      get_default_music_dir: null,
+      get_download_queue: [],
+    };
+    const w = window as unknown as {
+      __TAURI_INTERNALS__: Record<string, unknown>;
+      __TAURI_EVENT_PLUGIN_INTERNALS__: Record<string, unknown>;
+    };
+    w.__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener: () => {} };
+    w.__TAURI_INTERNALS__ = {
+      metadata: { currentWindow: { label: 'main' } },
+      invoke: async (cmd: string) => respuestas[cmd] ?? null,
+      transformCallback: () => 1,
+      unregisterCallback: () => {},
+      convertFileSrc: (p: string) => p,
+    };
+  });
+
+  const glifos: Record<string, string> = {
+    kawaii: '◕',
+    arcade: '★',
+    zine: '✦',
+    herbario: '❧',
+    dragon: '龍',
+    observatorio: '◎',
+    kissaten: '◉',
+    walkman: '▶',
+    tanabata: '星',
+  };
+  await page.goto('/');
+  await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+  for (const [id, glifo] of Object.entries(glifos)) {
+    await page.evaluate((tema) => localStorage.setItem('sakura_theme', tema), id);
+    await page.reload();
+    await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+    await page.getByRole('tab', { name: /Biblioteca/ }).click();
+    await page
+      .getByRole('button', { name: /Reproducir/ })
+      .first()
+      .click();
+    await page.locator('.npr-cover').click();
+    const panel = page.getByRole('dialog', { name: 'Ahora reproduciendo' });
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('.np-panel-glifo')).toHaveText(glifo);
+    await expect(page.locator(`.np-panel.tema-${id}`)).toHaveCount(1);
+  }
 });
 
 test('cada tema usa sus propios iconos de navegacion', async ({ page }) => {

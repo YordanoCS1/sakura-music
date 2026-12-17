@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import type { HomeSkinProps } from '../../contrato';
 
-export default function ZineHome({ tracks, getCoverSrc, onNavigate }: HomeSkinProps) {
+export default function ZineHome({ trackCount, tracks, getCoverSrc, onNavigate }: HomeSkinProps) {
   const destacada = tracks[0];
   return (
     <div className="zine-home">
@@ -34,15 +34,26 @@ export default function ZineHome({ tracks, getCoverSrc, onNavigate }: HomeSkinPr
                 )}
               </span>
               <span className="zine-destacada-texto">
-                <small>RECORTE DE PORTADA</small>
+                <small>RECORTE DE PORTADA · Nº 01</small>
                 <strong>{destacada.title}</strong>
                 <em>{destacada.artist}</em>
+                <span className="zine-destacada-sello">
+                  {destacada.format || 'FLAC'} · {destacada.duration_str || '3:20'}
+                </span>
+              </span>
+              <span className="zine-destacada-cta" aria-hidden="true">
+                SONAR →
               </span>
             </button>
           )}
         </div>
         <div className="zine-arte" aria-hidden="true">
           <svg viewBox="0 0 420 420" role="presentation">
+            <defs>
+              <pattern id="zine-halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="1.4" fill="#14100f" opacity="0.14" />
+              </pattern>
+            </defs>
             <rect
               x="20"
               y="18"
@@ -52,6 +63,7 @@ export default function ZineHome({ tracks, getCoverSrc, onNavigate }: HomeSkinPr
               stroke="#14100f"
               strokeWidth="6"
             />
+            <rect x="24" y="22" width="372" height="376" fill="url(#zine-halftone)" />
             <circle cx="250" cy="180" r="108" fill="#ff2e88" stroke="#14100f" strokeWidth="7" />
             <path
               d="M42 92 L150 60 L162 148 L54 178 Z"
@@ -71,6 +83,30 @@ export default function ZineHome({ tracks, getCoverSrc, onNavigate }: HomeSkinPr
               stroke="#14100f"
               strokeWidth="6"
             />
+            <text
+              x="130"
+              y="296"
+              textAnchor="middle"
+              fill="#fffdf8"
+              fontFamily="monospace"
+              fontSize="13"
+              fontWeight="900"
+              transform="rotate(-9 130 296)"
+            >
+              {trackCount} PISTAS
+            </text>
+            <text
+              x="336"
+              y="314"
+              textAnchor="middle"
+              fill="#14100f"
+              fontFamily="monospace"
+              fontSize="12"
+              fontWeight="900"
+              transform="rotate(-11 336 314)"
+            >
+              SIDE A
+            </text>
             <g stroke="#14100f" strokeWidth="5" fill="none">
               <circle cx="106" cy="120" r="22" />
               <path d="M96 120 h20 M106 110 v20" />
@@ -107,6 +143,13 @@ export default function ZineHome({ tracks, getCoverSrc, onNavigate }: HomeSkinPr
               fill="#14100f"
               opacity=".82"
               transform="rotate(-4 300 362)"
+            />
+            <path
+              d="M36 44 H384"
+              stroke="#14100f"
+              strokeWidth="2"
+              strokeDasharray="6 6"
+              opacity="0.35"
             />
             <text
               x="40"

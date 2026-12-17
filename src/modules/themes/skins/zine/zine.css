@@ -120,16 +120,31 @@
 }
 
 .zine-destacada-cover {
-  inline-size: 58px;
-  block-size: 58px;
+  position: relative;
+  inline-size: 166px;
+  block-size: 166px;
   flex: none;
-  border: 4px solid #14100f;
+  border: 6px solid #14100f;
   background: #ff2e88;
   color: #fffdf8;
   display: grid;
   place-items: center;
-  overflow: hidden;
+  overflow: visible;
   font-size: 22px;
+  rotate: -4deg;
+  box-shadow: 5px 5px 0 #14100f;
+}
+
+.zine-destacada-cover::after {
+  content: '';
+  position: absolute;
+  inset: -12px auto auto 50%;
+  inline-size: 74px;
+  block-size: 20px;
+  translate: -50% 0;
+  background: #f2d477;
+  rotate: 3deg;
+  border: 1px solid #14100f;
 }
 
 .zine-destacada-cover img {
@@ -141,6 +156,8 @@
 .zine-destacada-texto {
   display: flex;
   flex-direction: column;
+  gap: 3px;
+  flex: 1;
   min-inline-size: 0;
 }
 
@@ -153,7 +170,7 @@
 
 .zine-destacada-texto strong {
   font:
-    900 16px 'Fraunces Variable',
+    900 18px 'Fraunces Variable',
     serif;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -162,9 +179,33 @@
 
 .zine-destacada-texto em {
   font:
-    10px 'JetBrains Mono',
+    11px 'JetBrains Mono',
     monospace;
   font-style: normal;
+}
+
+.zine-destacada-sello {
+  display: inline-block;
+  align-self: flex-start;
+  margin-block-start: 6px;
+  padding: 2px 7px;
+  background: #14100f;
+  color: #ffe14d;
+  font:
+    700 9px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.08em;
+}
+
+.zine-destacada-cta {
+  padding: 6px 10px;
+  border: 3px solid #14100f;
+  background: #fffdf8;
+  color: #14100f;
+  font:
+    900 10px 'JetBrains Mono',
+    monospace;
+  flex: none;
 }
 
 .zine-arte {

@@ -55,6 +55,15 @@ const ARCHIVOS_DE_PROYECTO = [
   'src/themes/themeIcons.ts',
   'src/themes/customThemes.ts',
   'src/components/CoverFullscreen.tsx',
+  'src/modules/themes/registry.test.ts',
+  'src/components/ThemeNav.tsx',
+  'src/components/NowPlayingPanel.tsx',
+  'src/components/queue/cuerpos.ts',
+  'src/components/ThemeQueue.tsx',
+  'scripts/generar_paletas.mjs',
+  'src/themes/styles/barras-unicas.css',
+  'e2e/app.spec.ts',
+  'e2e/visuals.spec.ts',
 ];
 const respaldo = new Map(ARCHIVOS_DE_PROYECTO.map((ruta) => [ruta, readFileSync(ruta, 'utf-8')]));
 
@@ -109,7 +118,6 @@ export default function ${pascal}Home({ trackCount, onNavigate }: HomeSkinProps)
 export default function ${pascal}Library({
   vistaTracks,
   navCarpetas,
-  selectorCarpetas,
   vacio,
   acciones,
   portadaDe,
@@ -121,7 +129,6 @@ export default function ${pascal}Library({
         <h1>${nombre}</h1>
         {navCarpetas}
       </header>
-      {selectorCarpetas}
       {vistaTracks.length === 0 ? (
         vacio
       ) : (
@@ -203,6 +210,19 @@ function reemplazar(contenido, patron, reemplazo, descripcion) {
   return resultado;
 }
 
+/** Inserta una entrada antes del cierre de la sección que empieza en `marca`. */
+function insertarEnSeccion(contenido, marca, texto, cierre, descripcion) {
+  const inicio = contenido.indexOf(marca);
+  if (inicio < 0) {
+    throw new Error(`No se encontró la sección ${descripcion}. Revisá la guía.`);
+  }
+  const fin = contenido.indexOf(cierre, inicio);
+  if (fin < 0) {
+    throw new Error(`No se encontró el cierre de ${descripcion}. Revisá la guía.`);
+  }
+  return contenido.slice(0, fin) + texto + contenido.slice(fin);
+}
+
 function registrarEnArchivos() {
   // 1. Unión de tipos: agrega el id al final.
   parchear('src/types.ts', (s) =>
@@ -236,7 +256,7 @@ function registrarEnArchivos() {
     s = reemplazar(
       s,
       /(export const TEMAS_CON_VISTAS_PROPIAS: ThemeMode\[\] = \[[^\]]*)\];/,
-      (_, lista) => `${lista}, '${id}'];`,
+      (_, lista) => `${lista}  '${id}',\n];`,
       'TEMAS_CON_VISTAS_PROPIAS',
     );
     s = reemplazar(
@@ -246,15 +266,14 @@ function registrarEnArchivos() {
         `${cuerpo}  { id: '${id}', nombre: '${nombre}', descripcion: 'Skin nueva' },\n${cierre}`,
       'TEMAS_DISPONIBLES',
     );
-    // THEME_GLOWS es Record<string, …>. Se inserta tras la entrada de zine; como
-    // en SKINS, la clave con guion necesita identificador entre comillas (los
-    // mapas tienen valores distintos, así que se reutiliza el import).
-    return reemplazar(
+    // THEME_GLOWS es Record<string, …> y su última entrada cambia con cada skin:
+    // se inserta antes del cierre de la sección, no después de una clave fija.
+    return insertarEnSeccion(
       s,
-      /(  zine: \{\n[\s\S]*?\n  \},\n)(\};)/,
-      (_, zine, cierre) =>
-        `${zine}  '${id}': {\n    glow1: 'bg-neutral-300/20',\n    glow2: 'bg-neutral-500/15',\n    accent: 'from-neutral-400 to-neutral-600',\n    badge: 'bg-neutral-400/15 text-neutral-900 border-neutral-500/30',\n  },\n${cierre}`,
-      'THEME_GLOWS.zine',
+      'export const THEME_GLOWS',
+      `\n  '${id}': {\n    glow1: 'bg-neutral-300/20',\n    glow2: 'bg-neutral-500/15',\n    accent: 'from-neutral-400 to-neutral-600',\n    badge: 'bg-neutral-400/15 text-neutral-900 border-neutral-500/30',\n  },`,
+      '\n};',
+      'THEME_GLOWS',
     );
   });
 
@@ -276,7 +295,7 @@ function registrarEnArchivos() {
     return reemplazar(
       s,
       /export const TEMAS_PROPIOS = new Set\(\[([^\]]*)\]\);/,
-      (_, lista) => `export const TEMAS_PROPIOS = new Set([${lista}, '${id}']);`,
+      (_, lista) => `export const TEMAS_PROPIOS = new Set([${lista}  '${id}',\n]);`,
       'TEMAS_PROPIOS',
     );
   });
@@ -303,13 +322,13 @@ function registrarEnArchivos() {
     s = reemplazar(
       s,
       /const ARQUETIPOS: Arquetipo\[\] = \[([^\]]*)\];/,
-      (_, lista) => `const ARQUETIPOS: Arquetipo[] = [${lista}, '${id}'];`,
+      (_, lista) => `const ARQUETIPOS: Arquetipo[] = [${lista}  '${id}',\n];`,
       'ARQUETIPOS',
     );
     return reemplazar(
       s,
       /const TEMAS_OFICIALES: ThemeMode\[\] = \[([^\]]*)\];/,
-      (_, lista) => `const TEMAS_OFICIALES: ThemeMode[] = [${lista}, '${id}' as ThemeMode];`,
+      (_, lista) => `const TEMAS_OFICIALES: ThemeMode[] = [${lista}  '${id}' as ThemeMode,\n];`,
       'TEMAS_OFICIALES',
     );
   });
@@ -324,8 +343,87 @@ function registrarEnArchivos() {
     ),
   );
 
-  // 8. El CSS viaja dentro de la skin: `skins/<id>/index.ts` es quien importa
-  //    `./<id>.css`, así que App.css no se toca.
+  // 8. Tests: el registro y la galería deben incluir el tema nuevo.
+  parchear('src/modules/themes/registry.test.ts', (s) => {
+    s = insertarEnSeccion(s, 'const ids = [', `\n    '${id}',`, '\n  ];', 'ids de skins');
+    return reemplazar(
+      s,
+      /('tanabata',)(\n    \] as ThemeMode\[\]\))/,
+      `$1\n      '${id}'$2`,
+      'lista del catálogo en registry.test.ts',
+    );
+  });
+  parchear('e2e/app.spec.ts', (s) => {
+    s = reemplazar(
+      s,
+      /\.galeria-tema'\)\)\.toHaveCount\(9\)/,
+      ".galeria-tema')).toHaveCount(10)",
+      'número de temas en la galería',
+    );
+    s = reemplazar(
+      s,
+      /los nueve temas conservan home y biblioteca propias/,
+      'los diez temas conservan home y biblioteca propias',
+      'título del E2E de temas',
+    );
+    return insertarEnSeccion(
+      s,
+      'const temas = [',
+      `\n    { id: '${id}', home: '.${id}-home', lib: '[data-library="${id}"]' },`,
+      '\n  ];',
+      'lista de temas del E2E',
+    );
+  });
+  parchear('e2e/visuals.spec.ts', (s) =>
+    insertarEnSeccion(
+      s,
+      'const temas = [',
+      `\n  { id: '${id}', home: '.${id}-home', lib: '[data-library="${id}"]', pistas: '[data-track-id]' },`,
+      '\n];',
+      'lista de temas del loop visual',
+    ),
+  );
+
+  // 9. Glifos de las barras y del panel «Ahora suena».
+  for (const ruta of ['src/components/ThemeNav.tsx', 'src/components/NowPlayingPanel.tsx']) {
+    parchear(ruta, (s) =>
+      reemplazar(s, /  zine: '✦',\n/, `  zine: '✦',\n  '${id}': '✳',\n`, `GLIFOS de ${ruta}`),
+    );
+  }
+
+  // 10. Cola, paleta derivada y estilos mínimos de cabecera/reproductor.
+  parchear('src/components/queue/cuerpos.ts', (s) => {
+    s = reemplazar(
+      s,
+      /(  tanabata: QueueObservatorio,\n)/,
+      `$1  '${id}': QueueObservatorio,\n`,
+      'CUERPOS',
+    );
+    return insertarEnSeccion(
+      s,
+      'export const TEXTOS',
+      `\n  '${id}': {\n    glifo: '✳',\n    etiqueta: 'NUEVA · MOTOR RUST',\n    titulo: 'Descargas en cola',\n    nota: 'Cada pista espera su turno con yt-dlp + ffmpeg.',\n  },`,
+      '\n};',
+      'TEXTOS',
+    );
+  });
+  parchear('src/components/ThemeQueue.tsx', (s) =>
+    insertarEnSeccion(s, 'const BASE_CSS', `\n  '${id}': 'tema-observatorio',`, '\n};', 'BASE_CSS'),
+  );
+  parchear('scripts/generar_paletas.mjs', (s) =>
+    insertarEnSeccion(s, 'const ACENTOS', `\n  '${id}': '#888888',`, '\n};', 'ACENTOS'),
+  );
+  parchear('src/themes/styles/barras-unicas.css', (s) =>
+    reemplazar(
+      s,
+      /$/,
+      `\n/* ${nombre}: estilos mínimos; reemplazar por la identidad de la skin. */\n.app-shell[data-skin='${id}'] .npr-shell {\n  border-color: #888888;\n}\n`,
+      'barras-unicas.css',
+    ),
+  );
+
+  // 11. El CSS viaja dentro de la skin: `skins/<id>/index.ts` es quien importa
+  //     `./<id>.css`, así que App.css no se toca.
 }
 
 /** Falla si un CSS importado no existe o el proyecto ya no compila. */

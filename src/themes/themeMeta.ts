@@ -7,6 +7,9 @@ export const SWATCHES: Partial<Record<string, string>> = {
   observatorio: '#c8a45c',
   dragon: '#c9a227',
   herbario: '#3f6b52',
+  kissaten: '#e89c3c',
+  walkman: '#ff6a2b',
+  tanabata: '#7fd7ff',
 };
 
 export const PREVIEWS: Partial<Record<string, [string, string, string]>> = {
@@ -16,6 +19,9 @@ export const PREVIEWS: Partial<Record<string, [string, string, string]>> = {
   observatorio: ['#0d1b2a', '#c8a45c', '#e7edf2'],
   dragon: ['#111413', '#c9a227', '#f2ead8'],
   herbario: ['#dfe5d8', '#94ab8b', '#16342c'],
+  kissaten: ['#1a120d', '#e89c3c', '#f3e7d3'],
+  walkman: ['#e8ecf2', '#159e95', '#ff6a2b'],
+  tanabata: ['#050a22', '#7fd7ff', '#e8f4ff'],
 };
 
 export const GLIFOS: Partial<Record<string, string>> = {
@@ -25,6 +31,9 @@ export const GLIFOS: Partial<Record<string, string>> = {
   observatorio: '◎',
   dragon: '龍',
   herbario: '❧',
+  kissaten: '◉',
+  walkman: '▶',
+  tanabata: '星',
 };
 
 /** Los temas oficiales, todos con vistas estructurales propias. */
@@ -35,4 +44,7 @@ export const TEMAS_PROPIOS = new Set([
   'herbario',
   'dragon',
   'observatorio',
+  'kissaten',
+  'walkman',
+  'tanabata',
 ]);

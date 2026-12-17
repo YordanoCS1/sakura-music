@@ -1,0 +1,320 @@
+
+crate sakura_desktop_lib
+├── struct AppInfo: pub
+├── fn abrir_archivo: pub(crate)
+├── fn abrir_carpeta: pub(crate)
+├── fn allow_track_paths: pub(crate)
+├── fn backup_database: pub(crate)
+├── fn borrar_registro_descargas: pub(crate)
+├── fn cancel_all_downloads: pub(crate)
+├── fn cancel_download: pub(crate)
+├── fn carpeta_de_descargas: pub(crate)
+├── mod catalog: pub
+│   ├── struct CatalogAlbum: pub
+│   ├── struct CatalogAlbumTrack: pub
+│   ├── struct CatalogCandidate: pub
+│   ├── async fn get_json: pub(self)
+│   ├── async fn http_client: pub(self)
+│   ├── fn itunes_hd: pub(self)
+│   ├── async fn open_catalog_album: pub
+│   ├── async fn open_deezer_album: pub(self)
+│   ├── async fn open_itunes_album: pub(self)
+│   ├── async fn open_musicbrainz_album: pub(self)
+│   ├── async fn search_catalog_albums: pub
+│   ├── async fn search_catalog_songs: pub
+│   ├── async fn search_deezer_albums: pub(self)
+│   ├── async fn search_deezer_songs: pub(self)
+│   ├── async fn search_itunes_albums: pub(self)
+│   ├── async fn search_itunes_songs: pub(self)
+│   ├── async fn search_musicbrainz_albums: pub(self)
+│   ├── async fn search_musicbrainz_songs: pub(self)
+│   └── fn urlencoding: pub(self)
+├── fn check_downloader_tools: pub(crate)
+├── fn cleanup_temp_covers: pub(crate)
+├── fn clear_download_history: pub(crate)
+├── fn clear_library_cache: pub(crate)
+├── fn copiar_arbol: pub(crate)
+├── fn create_playlist: pub(crate)
+├── fn current_memory_usage: pub(crate) #[cfg(windows)]
+├── fn delete_library_track: pub(crate)
+├── fn delete_playlist: pub(crate)
+├── fn delete_track_lyrics: pub(crate)
+├── fn doctor_database: pub(crate)
+├── mod downloader: pub
+│   ├── struct DownloadManager: pub
+│   │   ├── fn acquire: pub
+│   │   ├── fn cancel: pub
+│   │   ├── fn cancel_all: pub
+│   │   ├── fn finish: pub
+│   │   ├── fn is_cancelled: pub
+│   │   ├── fn new: pub
+│   │   ├── fn register_job: pub(self)
+│   │   ├── fn register_pid: pub
+│   │   ├── fn release: pub
+│   │   ├── fn set_max_concurrent: pub
+│   │   └── fn unregister_pid: pub
+│   ├── struct DownloadProgressEvent: pub
+│   ├── struct DownloaderStatus: pub
+│   ├── struct LineasTolerantes: pub(self)
+│   │   └── fn new: pub(self)
+│   ├── struct ManagerInner: pub(self)
+│   ├── struct OnlineSearchEvent: pub
+│   ├── struct OnlineSearchResult: pub
+│   ├── struct PlaylistInfo: pub
+│   ├── struct PlaylistItemEvent: pub
+│   ├── fn binary_name: pub(self)
+│   ├── fn configure_ytdlp_temp_dir: pub(self)
+│   ├── fn emit_progress: pub(self)
+│   ├── fn es_error_formato: pub(self)
+│   ├── fn es_transitorio: pub(self)
+│   ├── fn estado_de_error: pub(self)
+│   ├── fn execute_download: pub
+│   ├── fn extract_video_id: pub
+│   ├── fn filtrar_ids_archivo: pub(self)
+│   ├── fn find_downloaded_file: pub(self)
+│   ├── fn find_ffmpeg_binary: pub
+│   ├── fn find_ytdlp_binary: pub
+│   ├── fn get_status: pub
+│   ├── fn guardar_historial: pub(self)
+│   ├── fn incrustar_portada: pub(self)
+│   ├── fn kill_pid: pub(self) #[cfg(windows)]
+│   ├── fn mensaje_error: pub(self)
+│   ├── fn nombre_descarga: pub(self)
+│   ├── fn nueva_command: pub(self)
+│   ├── fn parse_progress_line: pub(self)
+│   ├── fn parse_result_line: pub(self)
+│   ├── fn portada_hd: pub(self)
+│   ├── fn quitar_ids_archivo: pub
+│   ├── fn resolve_playlist: pub
+│   ├── fn run_download: pub(self)
+│   ├── fn ruta_archive: pub(self)
+│   ├── fn search_youtube: pub
+│   ├── fn vaciar_archivo_descargas: pub
+│   ├── fn which_binary: pub(self) #[cfg(windows)]
+│   └── fn ya_descargado: pub(self)
+├── fn empty_trash: pub(crate)
+├── fn exportar_biblioteca: pub(crate)
+├── fn get_app_info: pub(crate)
+├── fn get_cached_library: pub(crate)
+├── fn get_default_music_dir: pub(crate)
+├── fn get_download_queue: pub(crate)
+├── fn get_playlist: pub(crate)
+├── fn get_system_logs: pub(crate)
+├── fn guardar_imagen: pub(crate)
+├── fn importar_biblioteca: pub(crate)
+├── async fn install_downloader_tools: pub(crate)
+├── fn leer_imagen_base64: pub(crate)
+├── mod library_db: pub
+│   ├── struct Borrado: pub
+│   ├── struct DatabaseInfo: pub
+│   ├── struct DoctorResultado: pub
+│   ├── struct DownloadHistoryItem: pub
+│   ├── struct ScanEntry: pub
+│   ├── fn backup_a: pub
+│   ├── fn backup_database: pub
+│   ├── fn borrar_historial_por_urls: pub
+│   ├── fn cached_tracks: pub
+│   ├── fn clear: pub
+│   ├── fn clear_download_history: pub
+│   ├── fn consulta_fts: pub(self)
+│   ├── fn crear_backup: pub(self)
+│   ├── fn create_schema: pub(crate)
+│   ├── fn database_info: pub
+│   ├── fn delete_track: pub
+│   ├── fn delete_track_on: pub(self)
+│   ├── fn doctor: pub
+│   ├── fn doctor_detallado: pub
+│   ├── fn empty_trash: pub
+│   ├── fn import_tracks: pub
+│   ├── fn initialize: pub
+│   ├── fn insert_legacy_cache: pub(self)
+│   ├── fn list_download_history: pub
+│   ├── fn mover_archivo: pub(self)
+│   ├── fn open_connection: pub(crate)
+│   ├── fn podar_backups: pub(self)
+│   ├── fn read_entry: pub(crate)
+│   ├── fn read_tracks: pub(self)
+│   ├── fn restore_deleted_track: pub
+│   ├── fn root_desde: pub(self)
+│   ├── fn root_path: pub
+│   ├── fn scan_needed: pub
+│   ├── fn search_tracks: pub
+│   ├── fn search_tracks_on: pub
+│   ├── fn sync_scan: pub
+│   ├── fn sync_scan_on: pub(self)
+│   ├── fn tamano_base: pub(self)
+│   ├── fn track_by_id: pub
+│   ├── fn trash_count: pub
+│   ├── fn upsert_on: pub(crate)
+│   ├── fn upsert_track: pub
+│   ├── fn vacuum_database: pub
+│   ├── fn validar_archivo_de_biblioteca: pub
+│   ├── fn validar_portada_temporal: pub
+│   └── fn validar_scope: pub(self)
+├── fn library_scan_needed: pub(crate)
+├── mod library_watcher: pub
+│   ├── struct LibraryWatcher: pub
+│   │   ├── fn new: pub
+│   │   └── fn watch: pub
+│   └── struct WatcherState: pub(self)
+├── fn list_download_history: pub(crate)
+├── fn list_playlists: pub(crate)
+├── mod logging: pub
+│   ├── fn escribir: pub(self)
+│   ├── fn hora: pub(self)
+│   ├── fn info: pub
+│   ├── fn read_logs: pub
+│   ├── fn redactar: pub(self)
+│   └── fn warn: pub
+├── mod lyrics: pub
+│   ├── struct LrclibTrack: pub(self)
+│   ├── struct LyricLine: pub
+│   ├── struct LyricsSearchResult: pub
+│   ├── fn archivo_de_letras: pub(self)
+│   ├── fn codificar: pub(self)
+│   ├── fn delete_for: pub
+│   ├── fn desde_json: pub(self)
+│   ├── fn logging_info: pub(self)
+│   ├── fn parse_lrc: pub
+│   ├── fn parsear_tiempo: pub(self)
+│   ├── fn read_for: pub
+│   ├── fn save_for: pub
+│   └── async fn search_online: pub
+├── mod paths: pub
+│   ├── fn bin_dir: pub
+│   ├── fn cache_file: pub
+│   ├── fn cover_thumbs_dir: pub
+│   ├── fn covers_dir: pub
+│   ├── fn data_dir: pub
+│   ├── fn ensure_data_dir: pub
+│   ├── fn init: pub
+│   ├── fn library_db_file: pub
+│   ├── fn log_file: pub
+│   ├── fn queue_file: pub
+│   └── fn trash_dir: pub
+├── fn permitir_redescarga: pub(crate)
+├── fn playlist_add_tracks: pub(crate)
+├── fn playlist_remove_track: pub(crate)
+├── fn playlist_reorder: pub(crate)
+├── mod playlists: pub
+│   ├── struct Playlist: pub
+│   ├── struct PlaylistDetail: pub
+│   ├── fn add_tracks: pub
+│   ├── fn ahora: pub(self)
+│   ├── fn create: pub
+│   ├── fn delete: pub
+│   ├── fn detail: pub
+│   ├── fn get: pub
+│   ├── fn leer_playlist: pub(self)
+│   ├── fn list: pub
+│   ├── fn remove_track: pub
+│   ├── fn rename: pub
+│   └── fn reorder: pub
+├── fn preparar_directorio_datos: pub(crate)
+├── fn prepare_library_watch: pub(crate)
+├── mod queue: pub
+│   ├── struct PersistedDownload: pub
+│   ├── fn is_active_status: pub(self)
+│   ├── fn load_queue: pub
+│   ├── fn reconcile_status: pub
+│   └── fn save_queue: pub
+├── fn read_lyrics: pub(crate)
+├── mod remote: pub
+│   ├── struct Remote: pub
+│   ├── enum RemoteCommand: pub
+│   ├── struct RemoteState: pub
+│   ├── fn a_valor: pub(self)
+│   ├── fn abrir_sesion: pub(self)
+│   ├── fn archivo_seguro: pub(self)
+│   ├── fn arg: pub(self)
+│   ├── fn arg_opcional: pub(self)
+│   ├── fn atender: pub(self)
+│   ├── fn biblioteca_json: pub(self)
+│   ├── fn buscar_dist: pub(self)
+│   ├── fn cookie_token: pub(self)
+│   ├── fn decodificar_url: pub(self)
+│   ├── fn emitir: pub(self)
+│   ├── fn generar_pin: pub(self)
+│   ├── fn generar_token: pub(self)
+│   ├── fn iniciar: pub
+│   ├── fn ip_local: pub
+│   ├── fn json_o_vacio: pub(self)
+│   ├── fn leer_directo: pub(self)
+│   ├── fn mime: pub(self)
+│   ├── fn pagina: pub(self)
+│   ├── fn pagina_login: pub(self)
+│   ├── fn parametro: pub(self)
+│   ├── fn pin_actual: pub
+│   ├── fn puente: pub(self)
+│   ├── fn remote: pub
+│   ├── fn responder: pub(self)
+│   ├── fn responder_bytes: pub(self)
+│   ├── fn responder_extra: pub(self)
+│   ├── fn responder_invoke: pub
+│   ├── fn semilla: pub(self)
+│   ├── fn servir_archivo_datos: pub(self)
+│   ├── fn servir_cover: pub(self)
+│   ├── fn servir_estatico: pub(self)
+│   ├── fn sesion_valida: pub(self)
+│   └── fn set_activo: pub
+├── fn remote_is_enabled: pub(crate)
+├── fn remote_local_ip: pub(crate)
+├── fn remote_pin: pub(crate)
+├── fn remote_responder: pub(crate)
+├── fn remote_set_enabled: pub(crate)
+├── fn remote_update_state: pub(crate)
+├── fn rename_playlist: pub(crate)
+├── fn resolve_playlist: pub(crate)
+├── fn restore_deleted_track: pub(crate)
+├── fn run: pub
+├── fn save_download_queue: pub(crate)
+├── fn save_temp_cover: pub(crate)
+├── fn save_track_lyrics: pub(crate)
+├── fn scan_library: pub(crate)
+├── mod scanner: pub
+│   ├── struct BatchUpdateResult: pub
+│   ├── struct ScannedTrack: pub
+│   ├── fn cover_extension: pub(self)
+│   ├── fn detect_image_ext: pub
+│   ├── fn ensure_cover_thumbnail: pub(self)
+│   ├── fn extract_cover_art: pub(self)
+│   ├── fn file_fingerprint: pub
+│   ├── fn fnv1a_128: pub(self)
+│   ├── fn format_duration: pub(self)
+│   ├── fn list_audio_files: pub
+│   ├── fn scan_audio_file: pub
+│   ├── fn update_batch_tags: pub
+│   ├── fn update_track_tags: pub
+│   ├── fn write_atomic: pub
+│   ├── fn write_atomic_with_retries: pub(self)
+│   └── fn write_cover_thumbnail: pub(self)
+├── fn search_library_fts: pub(crate)
+├── async fn search_lyrics: pub(crate)
+├── fn search_online: pub(crate)
+├── fn set_download_concurrency: pub(crate)
+├── fn start_download: pub(crate)
+├── mod tools: pub
+│   ├── struct ToolProgress: pub
+│   ├── struct ToolStatus: pub
+│   ├── fn datos_de: pub(self)
+│   ├── async fn descargar: pub(self)
+│   ├── fn destino: pub(self)
+│   ├── fn estado: pub(self)
+│   ├── fn estados: pub
+│   ├── fn extraer_ffmpeg: pub(self)
+│   ├── async fn instalar: pub
+│   ├── fn nombre_binario: pub(self)
+│   └── fn verificar_hash: pub(self)
+├── fn tools_status: pub(crate)
+├── fn trash_count: pub(crate)
+├── fn update_batch_metadata: pub(crate)
+├── fn update_track_metadata: pub(crate)
+├── fn vacuum_database: pub(crate)
+├── mod validacion: pub
+│   ├── fn cantidad: pub
+│   ├── fn numero: pub
+│   ├── fn ruta: pub
+│   ├── fn texto: pub
+│   └── fn texto_opcional: pub
+├── fn validar_edicion: pub(crate)
+└── fn validar_lote: pub(crate)

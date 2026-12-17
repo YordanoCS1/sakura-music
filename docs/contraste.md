@@ -4,6 +4,8 @@ Revisión del 2026-11-20 sobre los **14 temas originales**. Los cinco primeros t
 de la interfaz debe superar **4.5:1** contra su superficie; los textos grandes
 pueden conformarse con 3:1, pero aquí se exige el criterio estricto.
 
+> Estado actual: 9 temas propios. Las cifras anteriores (3, 6, 14, 18, 21) son históricas; el catálogo vigente se lista en docs/manual/apariencia.md.
+
 ## Método
 
 Script de auditoría que lee `src/App.css`, extrae por tema las variables
