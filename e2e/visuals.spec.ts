@@ -169,3 +169,49 @@ test('cola y panel ahora suena por tema', async ({ page }) => {
     await page.screenshot({ path: `test-results/referencia-${tema.id}-panel.png` });
   }
 });
+
+test('buscar y ajustes por tema', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto('/');
+  await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+
+  for (const tema of temas) {
+    await page.evaluate((id) => localStorage.setItem('sakura_theme', id), tema.id);
+    await page.reload();
+    await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+
+    await page.getByRole('tab', { name: /Buscar/ }).click();
+    await expect(page.locator('.tsearch')).toBeVisible();
+    await page.waitForTimeout(200);
+    await page.screenshot({ path: `test-results/referencia-${tema.id}-search.png` });
+
+    await page.getByRole('tab', { name: /Ajustes/ }).click();
+    await expect(page.locator('.settings-view')).toBeVisible();
+    await page.waitForTimeout(200);
+    await page.screenshot({ path: `test-results/referencia-${tema.id}-settings.png` });
+  }
+});
+
+test('foco visible en los nueve temas', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto('/');
+  await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+
+  for (const tema of temas) {
+    await page.evaluate((id) => localStorage.setItem('sakura_theme', id), tema.id);
+    await page.reload();
+    await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+
+    const boton = page.locator('.theme-nav-tabs button').first();
+    await boton.focus();
+    const foco = await boton.evaluate((elemento) => {
+      const estilo = getComputedStyle(elemento);
+      return {
+        estilo: estilo.outlineStyle,
+        ancho: parseFloat(estilo.outlineWidth),
+      };
+    });
+    expect(foco.estilo, `${tema.id}: estilo de foco`).not.toBe('none');
+    expect(foco.ancho, `${tema.id}: grosor de foco`).toBeGreaterThan(0);
+  }
+});
