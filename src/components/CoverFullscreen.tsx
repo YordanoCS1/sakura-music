@@ -41,7 +41,7 @@ export const COLORES: Record<string, [string, string, string]> = {
   arcade: ['#1b0f2b', '#ff3d9a', '#4de8ff'],
   zine: ['#14100f', '#ff2e88', '#ffe14d'],
   observatorio: ['#0d1b2a', '#c8a45c', '#e7edf2'],
-  dragon: ['#111413', '#c9a227', '#f2ead8'],
+  dragon: ['#0e0d0b', '#b23a2e', '#efe4cc'],
   herbario: ['#16342c', '#94ab8b', '#f2f3e9'],
   kissaten: ['#1a120d', '#e89c3c', '#f3e7d3'],
   walkman: ['#e8ecf2', '#159e95', '#ff6a2b'],

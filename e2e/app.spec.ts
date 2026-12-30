@@ -1315,23 +1315,37 @@ test('cada tema usa sus propios iconos de navegacion', async ({ page }) => {
 });
 
 test('el glifo del splash hace handoff continuo con la navegacion', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('sakura_theme', 'kawaii'));
-  await page.goto('/');
+  test.setTimeout(120_000);
+  const glifos: Record<string, string> = {
+    kawaii: '♡',
+    arcade: '★',
+    zine: '✦',
+    herbario: '❧',
+    dragon: '龍',
+    observatorio: '◎',
+    kissaten: '◉',
+    walkman: '▶',
+    tanabata: '星',
+  };
+  for (const [tema, glifo] of Object.entries(glifos)) {
+    await page.addInitScript((id) => localStorage.setItem('sakura_theme', id), tema);
+    await page.goto('/');
 
-  await expect(page.locator('#sakura-splash')).toBeVisible();
-  const nombre = await page
-    .locator('.splash-label')
-    .evaluate((el) => getComputedStyle(el).viewTransitionName);
-  expect(nombre).toBe('sakura-glifo');
+    await expect(page.locator('#sakura-splash')).toBeVisible();
+    const nombre = await page
+      .locator('.splash-label')
+      .evaluate((el) => getComputedStyle(el).viewTransitionName);
+    expect(nombre, `${tema}: transición del glifo`).toBe('sakura-glifo');
 
-  await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
-  await expect(page.locator('.theme-nav-glifo')).toHaveText('♡');
+    await expect(page.locator('#sakura-splash')).toBeHidden({ timeout: 8_000 });
+    await expect(page.locator('.theme-nav-glifo'), `${tema}: glifo de la nav`).toHaveText(glifo);
 
-  await expect
-    .poll(async () =>
-      page.evaluate(() => document.documentElement.classList.contains('splash-handoff')),
-    )
-    .toBe(false);
+    await expect
+      .poll(async () =>
+        page.evaluate(() => document.documentElement.classList.contains('splash-handoff')),
+      )
+      .toBe(false);
+  }
 });
 
 test('el splash de arranque adopta el tema guardado', async ({ page }) => {

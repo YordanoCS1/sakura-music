@@ -9,7 +9,7 @@ const ACENTOS = {
   arcade: '#ff3d9a',
   zine: '#ff2e88',
   herbario: '#3f6b52',
-  dragon: '#c9a227',
+  dragon: '#b23a2e',
   observatorio: '#c8a45c',
   kissaten: '#e89c3c',
   walkman: '#ff6a2b',
