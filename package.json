@@ -25,7 +25,7 @@
     "launcher": "cargo build --release --manifest-path launcher/Cargo.toml && (if not exist bin mkdir bin) && copy /Y launcher\\target\\release\\sakura-launcher.exe bin\\sakura-launcher.exe"
   },
   "dependencies": {
-    "@tanstack/react-virtual": "^3.14.26",
+    "@tanstack/react-virtual": "^3.15.4",
     "@tauri-apps/api": "^2",
     "@tauri-apps/plugin-dialog": "^2.8.4",
     "@tauri-apps/plugin-notification": "^2.8.1",
