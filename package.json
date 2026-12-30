@@ -21,7 +21,8 @@
     "pipeline": "npm run check && npm run test:e2e && cargo fmt --check --manifest-path src-tauri/Cargo.toml && cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings && cargo test --manifest-path src-tauri/Cargo.toml",
     "clean:cargo": "node scripts/limpiar_cache_rust.mjs",
     "paletas": "node scripts/generar_paletas.mjs",
-    "skin:nueva": "node scripts/nueva-skin.mjs"
+    "skin:nueva": "node scripts/nueva-skin.mjs",
+    "launcher": "cargo build --release --manifest-path launcher/Cargo.toml && (if not exist bin mkdir bin) && copy /Y launcher\\target\\release\\sakura-launcher.exe bin\\sakura-launcher.exe"
   },
   "dependencies": {
     "@tanstack/react-virtual": "^3.14.26",

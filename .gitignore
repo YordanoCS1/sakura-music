@@ -52,3 +52,5 @@ src-tauri/crash.txt
 crash.txt
 .codegraphy/*
 .codemap/*
+bin/
+launcher/target/

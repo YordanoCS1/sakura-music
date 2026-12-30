@@ -1,13 +1,11 @@
 @echo off
 title Sakura Music
 cd /d "%~dp0"
-echo ==============================================
-echo   Iniciando Sakura Music (Desktop Nativo)
-echo ==============================================
-echo.
-npm run tauri dev
-if %errorlevel% neq 0 (
-    echo.
-    echo Ocurrio un error al ejecutar Sakura Music.
-    pause
+if exist "bin\sakura-launcher.exe" (
+  start "" "bin\sakura-launcher.exe"
+  exit /b 0
 )
+echo Sakura Music: no se encontro el lanzador nativo.
+echo Compilelo con: npm run launcher
+echo.
+pause

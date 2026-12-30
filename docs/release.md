@@ -28,7 +28,23 @@ El CI de GitHub ejecuta lo mismo en Windows, macOS y Linux. No publice si alguna
 
 ## 3. Distribución
 
-El repo no genera instaladores (`bundle.active` es `false` en `tauri.conf.json`). Para probar la app en local:
+El repo no genera instaladores (`bundle.active` es `false` en `tauri.conf.json`). Hay dos formas de arrancar la app:
+
+```powershell
+npm run launcher          # compila bin/sakura-launcher.exe (lanzador nativo)
+bin\sakura-launcher.exe   # abre el ejecutable compilado, sin Node ni npm
+bin\sakura-launcher.exe --dev   # modo desarrollo (requiere Node y Rust)
+```
+
+El lanzador es un binario Rust sin dependencias (`launcher/`): busca `sakura-desktop.exe` junto a él, en una carpeta `app/` o en `src-tauri/target/release/`, y muestra un aviso en español si no lo encuentra o falla el arranque. No instala nada, no descarga nada, no tiene actualizador ni firma y no modifica el registro. Para que la ventana Tauri funcione se necesita el runtime WebView2, ya incluido en Windows 10 y 11.
+
+Para compilar el ejecutable de la app y probar el arranque autónomo:
+
+```powershell
+npm run tauri build
+```
+
+Para desarrollar sin compilar el binario de producción:
 
 ```powershell
 npm run tauri dev

@@ -1,0 +1,9 @@
+[package]
+name = "sakura-launcher"
+version = "2.0.0"
+edition = "2021"
+description = "Lanzador nativo de Sakura Music sin instalador ni dependencias externas"
+
+[[bin]]
+name = "sakura-launcher"
+path = "src/main.rs"
